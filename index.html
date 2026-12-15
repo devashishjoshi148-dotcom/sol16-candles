@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sol.16 Candles – Natural soy candles, hand poured with love</title>
+<meta name="description" content="Sol.16 Candles: natural soy wax candles hand poured in small batches by Sonal Luna. Flower bouquets, bowl and jar candles, sculptural pillars. Order on WhatsApp.">
+<meta name="claude:search" content="A professional online candle shop for Sol.16 Candles. Hero with logo, shop grid with category filters and photo galleries, cart drawer that sends the order on WhatsApp, how-to-order steps, founder story and Instagram link. Warm cream and brown palette.">
+<meta property="og:title" content="Sol.16 Candles – Natural soy candles, hand poured with love">
+<meta property="og:description" content="Natural soy wax candles hand poured in small batches. Order on WhatsApp.">
+<meta property="og:image" content="img/p8.jpg">
+<meta name="theme-color" content="#5e3a22">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{
+ --cream:#f7f1ea;--sand:#efe4d8;--paper:#fffdfa;--ink:#3b2416;--brown:#5e3a22;--muted:#7d604c;--line:#e3d4c5;--gold:#b88a5c;--wa:#1f8f4e;
+ --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;
+ --pad:clamp(1.1rem,4.5vw,4rem);--max:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 1.05rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font-family:var(--sans);cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;letter-spacing:-.005em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font:600 .74rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:999px;padding:.95rem 1.7rem;font:500 .95rem/1 var(--sans);letter-spacing:.04em;text-decoration:none;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-dark{background:var(--brown);color:var(--paper)}
+.btn-dark:hover{background:var(--ink)}
+.btn-line{background:transparent;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn-line:hover{background:var(--brown);color:var(--paper)}
+.btn-wa{background:var(--wa);color:#fff}
+
+/* announcement + header */
+.announce{background:var(--brown);color:var(--sand);text-align:center;font-size:.82rem;letter-spacing:.08em;padding:.55rem 1rem;padding-top:calc(.55rem + env(safe-area-inset-top,0px))}
+header{position:sticky;top:0;z-index:30;background:rgba(247,241,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+.brand{font:600 1.55rem/1 var(--serif);letter-spacing:.02em;text-decoration:none;color:var(--brown)}
+.brand small{display:block;font:500 .6rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+.links{display:flex;gap:1.3rem;font-size:.92rem;letter-spacing:.06em}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.cartbtn{display:flex;align-items:center;gap:.55rem;background:var(--brown);color:var(--paper);border:0;border-radius:999px;padding:.6rem 1.1rem;font-size:.9rem}
+.cartbtn .n{background:var(--paper);color:var(--brown);border-radius:999px;min-width:1.4rem;height:1.4rem;display:grid;place-items:center;font-size:.78rem;font-weight:600}
+@media (max-width:980px){.links{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding:clamp(2.5rem,7vw,6rem) 0 clamp(3rem,7vw,6rem)}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5.4rem);margin:1.1rem 0 1.3rem;color:var(--ink)}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:var(--muted);font-size:1.12rem;max-width:30rem;margin:0 0 2rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.heroart{position:relative}
+.heroart .main{border-radius:200px 200px 22px 22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -30px rgba(59,36,22,.45)}
+.heroart .main img{width:100%;height:100%;object-fit:cover}
+.heroart .badge{position:absolute;left:-1.5rem;bottom:2rem;width:min(210px,48%);background:var(--paper);padding:.8rem;border-radius:16px;box-shadow:0 18px 40px -18px rgba(59,36,22,.4)}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.heroart{order:-1;max-width:460px;margin:0 auto;width:100%}.heroart .badge{left:-.4rem}}
+
+/* trust strip */
+.trust{background:var(--paper);border-block:1px solid var(--line)}
+.trust ul{list-style:none;margin:0 auto;padding:1.4rem var(--pad);max-width:var(--max);display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.trust li{display:flex;align-items:center;gap:.75rem;font-size:.92rem;color:var(--muted)}
+.trust b{display:block;color:var(--ink);font-weight:500}
+.ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sand);display:grid;place-items:center;color:var(--brown)}
+.ic svg{width:18px;height:18px}
+@media (max-width:820px){.trust ul{grid-template-columns:1fr 1fr}}
+
+/* section heads */
+section.block{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.2rem;margin-bottom:2.2rem}
+.head h2{font-size:clamp(2.2rem,4.6vw,3.4rem);margin-top:.7rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:.5rem 1.05rem;font-size:.88rem;letter-spacing:.03em}
+.chip:hover{border-color:var(--brown);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:var(--paper)}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:clamp(1rem,2vw,1.8rem)}
+.card{background:var(--paper);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(59,36,22,.45)}
+.pic{position:relative;aspect-ratio:1/1;background:var(--tint,#f1e7dc);overflow:hidden}
+.pic img{width:100%;height:100%;transition:transform .5s}
+.card:hover .pic img{transform:scale(1.04)}
+.tag{position:absolute;left:12px;top:12px;background:rgba(255,253,250,.92);color:var(--brown);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:.35rem .65rem;border-radius:999px}
+.dots{position:absolute;right:10px;bottom:10px;display:flex;gap:.35rem}
+.dots button{width:30px;height:30px;border-radius:50%;border:0;background:rgba(59,36,22,.55);color:#fff;font-size:1rem;line-height:1}
+.info{padding:1.15rem 1.25rem 1.35rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.info h3{font-size:1.5rem}
+.info p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.5;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:.9rem;gap:.6rem}
+.price{font:600 1.1rem/1 var(--sans);color:var(--ink)}
+.add{background:var(--brown);color:var(--paper);border:0;border-radius:999px;padding:.65rem 1.15rem;font-size:.86rem;letter-spacing:.03em}
+.add:hover{background:var(--ink)}
+.add.done{background:var(--wa)}
+
+/* how to order */
+.how{background:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;counter-reset:s}
+.step{background:var(--paper);border-radius:20px;padding:2rem 1.7rem;border:1px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);font:500 2.6rem/1 var(--serif);color:var(--gold);display:block;margin-bottom:1rem}
+.step h3{font-size:1.5rem;margin-bottom:.4rem}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* founder */
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.photos{position:relative;padding:0 0 3rem 0}
+.photos .stall{border-radius:22px;overflow:hidden;aspect-ratio:4/5}
+.photos .stall img{width:100%;height:100%;object-fit:cover}
+.photos .me{position:absolute;right:-1rem;bottom:0;width:44%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--cream);box-shadow:0 18px 40px -20px rgba(59,36,22,.5)}
+.photos .me img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.story h2{font-size:clamp(2.2rem,4.6vw,3.4rem);margin:.7rem 0 1.2rem}
+.story p{color:var(--muted);margin:0 0 1.1rem;max-width:34rem}
+.sign{font:italic 500 1.7rem/1 var(--serif);color:var(--brown);margin-top:1.5rem}
+.sign small{display:block;font:500 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:.5rem;font-style:normal}
+@media (max-width:820px){.story{grid-template-columns:1fr}.photos{max-width:440px;margin:0 auto;width:100%}.photos .me{right:-.3rem}}
+
+/* insta band */
+.band{background:var(--brown);color:var(--sand);text-align:center;padding:clamp(3.5rem,8vw,5.5rem) var(--pad)}
+.band h2{font-size:clamp(2rem,4.6vw,3.2rem);color:var(--paper);margin:.8rem 0 1rem}
+.band p{max-width:34rem;margin:0 auto 2rem;color:#dcc8b4}
+.band .btn-line{color:var(--paper);box-shadow:inset 0 0 0 1.5px var(--sand)}
+.band .btn-line:hover{background:var(--paper);color:var(--brown)}
+
+footer{background:var(--ink);color:#c9b39e;font-size:.92rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem;padding:3.5rem 0 2.5rem}
+footer h4{font:600 .74rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 1rem}
+footer a{text-decoration:none}footer a:hover{color:var(--paper)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+footer .brand{color:var(--paper)}
+.copy{border-top:1px solid rgba(255,255,255,.1);padding:1.3rem 0 calc(1.3rem + env(safe-area-inset-bottom,0px));font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}@media (max-width:520px){.fgrid{grid-template-columns:1fr}}
+
+/* floating whatsapp */
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 25px -8px rgba(0,0,0,.4)}
+.fab svg{width:28px;height:28px}
+.fab{transition:transform .2s}.fab:hover{transform:scale(1.08)}
+.fab.ig{bottom:calc(86px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.fab.ig svg{width:26px;height:26px}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(30,18,10,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--paper);z-index:41;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:calc(1.3rem + env(safe-area-inset-top,0px)) 1.5rem calc(1.3rem + env(safe-area-inset-bottom,0px))}
+aside.on{transform:none}
+.ah{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:1rem}
+.ah h2{font-size:1.9rem}
+.x{background:none;border:0;font-size:1.8rem;color:var(--ink);line-height:1}
+.items{flex:none;padding:.5rem 0}
+aside .scroll{flex:1;overflow:auto;margin-right:-.6rem;padding-right:.6rem}
+.empty{color:var(--muted);text-align:center;margin-top:3rem}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:.9rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
+.line img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--sand)}
+.line b{font:500 1.2rem/1.1 var(--serif);display:block}
+.qty{display:flex;align-items:center;gap:.55rem;margin-top:.4rem}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink)}
+.rm{background:none;border:0;color:var(--muted);font-size:.8rem;text-decoration:underline;padding:0;margin-top:.3rem}
+.lp{text-align:right;font-weight:500}
+.total{display:flex;justify-content:space-between;font-weight:600;font-size:1.15rem;padding:1rem 0 .3rem}
+.fine{color:var(--muted);font-size:.82rem;margin:0 0 1rem}
+.checkout{width:100%}
+.checkout:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.note{color:var(--muted);font-size:.88rem;margin:.7rem 0 0;min-height:1.3em;text-align:center}
+
+/* toolbar */
+.tools{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.sort{appearance:none;border:1px solid var(--line);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237d604c'/%3E%3C/svg%3E") no-repeat right .9rem center;border-radius:999px;padding:.5rem 2.2rem .5rem 1rem;font:400 .88rem var(--sans);color:var(--ink)}
+.pic img{cursor:zoom-in}
+
+/* quick view */
+dialog.qv{border:0;padding:0;border-radius:24px;max-width:min(920px,94vw);width:100%;background:var(--paper);color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+dialog.qv::backdrop{background:rgba(30,18,10,.55)}
+.qvg{display:grid;grid-template-columns:1.1fr 1fr}
+.qvimg{background:var(--tint,#f1e7dc);aspect-ratio:1;position:relative}
+.qvimg img{width:100%;height:100%}
+.thumbs{position:absolute;left:12px;bottom:12px;display:flex;gap:.4rem}
+.thumbs button{width:48px;height:48px;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;background:var(--paper)}
+.thumbs button[aria-current="true"]{border-color:var(--brown)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.qvb{padding:clamp(1.5rem,4vw,2.6rem);display:flex;flex-direction:column;gap:.8rem}
+.qvb h3{font-size:2.3rem}
+.qvb .price{font-size:1.35rem}
+.qvb p{color:var(--muted);margin:0}
+.qvb ul{margin:.3rem 0;padding-left:1.1rem;color:var(--muted);font-size:.92rem}
+.qvx{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:var(--paper);font-size:1.5rem;color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.qvb .ctas{margin-top:auto}
+@media (max-width:720px){.qvg{grid-template-columns:1fr}.qvb h3{font-size:1.9rem}}
+
+/* custom orders */
+.custom{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.custom h2{font-size:clamp(2.2rem,4.6vw,3.4rem);margin:.7rem 0 1rem}
+.custom>div>p{color:var(--muted);margin:0 0 1.4rem}
+.uses{display:flex;flex-wrap:wrap;gap:.5rem}
+.uses span{background:var(--sand);border-radius:999px;padding:.45rem .9rem;font-size:.85rem;color:var(--brown)}
+form.card-f{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(1.3rem,3vw,2rem);display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fld{display:flex;flex-direction:column;gap:.35rem;font-size:.82rem;letter-spacing:.04em;color:var(--muted)}
+.fld.full{grid-column:1/-1}
+.fld input,.fld select,.fld textarea{font:400 .98rem var(--sans);color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;width:100%}
+.fld textarea{resize:vertical;min-height:90px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--gold);background:var(--paper)}
+form.card-f .btn{grid-column:1/-1}
+@media (max-width:820px){.custom{grid-template-columns:1fr}}
+@media (max-width:480px){form.card-f{grid-template-columns:1fr}}
+
+/* care */
+.care{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.tip{padding:1.6rem;border-radius:20px;background:var(--paper);border:1px solid var(--line)}
+.tip .ic{margin-bottom:1rem;width:44px;height:44px}
+.tip h3{font-size:1.4rem;margin-bottom:.35rem}
+.tip p{margin:0;color:var(--muted);font-size:.93rem}
+.warn{margin-top:1.5rem;font-size:.9rem;color:var(--muted);text-align:center}
+@media (max-width:900px){.care{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.care{grid-template-columns:1fr}}
+
+/* faq */
+.faqw{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4rem)}
+.faqw h2{font-size:clamp(2.2rem,4.6vw,3.4rem);margin:.7rem 0 1rem}
+.faqw>div>p{color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;font:500 1.3rem/1.3 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 1.6rem/1 var(--sans);color:var(--gold);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
+@media (max-width:820px){.faqw{grid-template-columns:1fr}}
+
+/* checkout form in drawer */
+.ship{display:grid;gap:.6rem;margin-bottom:.9rem}
+.ship .fld input,.ship .fld textarea{padding:.6rem .8rem;font-size:.92rem}
+.ship .fld textarea{min-height:56px}
+.ship summary{font:500 .95rem var(--sans)}
+.ship details{border:0;padding:.2rem 0}
+.ship details:first-child{border:0}
+.err{color:#a3372a;font-size:.82rem;min-height:1em;margin:0}
+
+/* reviews */
+.rvw{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.rvw h2{font-size:clamp(2.2rem,4.6vw,3.4rem);margin:.7rem 0 1rem}
+.rvw>div>p{color:var(--muted);margin:0 0 1.2rem}
+.perks{list-style:none;padding:0;margin:0;display:grid;gap:.6rem;color:var(--muted);font-size:.95rem}
+.perks li::before{content:"✦";color:var(--gold);margin-right:.6rem}
+.stars{display:flex;gap:.25rem;grid-column:1/-1}
+.stars button{background:none;border:0;padding:0;font-size:2rem;line-height:1;color:var(--line);transition:color .15s,transform .15s}
+.stars button.on{color:var(--gold)}
+.stars button:hover{transform:scale(1.12)}
+@media (max-width:820px){.rvw{grid-template-columns:1fr}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="announce">Hand poured in small batches · Order easily on WhatsApp</div>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#top">SOL.16<small>Natural soy candles</small></a>
+  <nav class="links" aria-label="Main"><a href="#shop">Shop</a><a href="#order">How to order</a><a href="#custom">Custom orders</a><a href="#care">Candle care</a><a href="#story">Our story</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <button class="cartbtn" id="open" aria-label="Open cart">Cart <span class="n" id="count">0</span></button>
+ </div>
+</header>
+
+<main id="top">
+ <section class="wrap hero">
+  <div class="rv">
+   <span class="eyebrow">Hand poured · Home fragrance · With love</span>
+   <h1>Candles that make a house feel like <em>home.</em></h1>
+   <p>Natural soy wax candles, poured by hand in small batches. Flower bouquets, bowls, jars and sculptural pieces for gifting and for you.</p>
+   <div class="ctas"><a class="btn btn-dark" href="#shop">Shop the collection</a><a class="btn btn-line" href="#story">Meet the maker</a></div>
+  </div>
+  <div class="heroart rv">
+   <div class="main"><img src="img/p8.jpg" alt="Sunflower Bloom jar candle"></div>
+   <div class="badge"><img src="img/logo.png" alt="Sol.16 Natural Soy Candles logo"></div>
+  </div>
+ </section>
+
+ <div class="trust">
+  <ul>
+   <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span><span><b>Natural soy wax</b>Clean, slow burn</span></li>
+   <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 11V6a2 2 0 0 1 4 0v5m0-1V4a2 2 0 0 1 4 0v7m0-2a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-2-3a2 2 0 0 1 3-2l1 1"/></svg></span><span><b>Hand poured</b>Small batches</span></li>
+   <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg></span><span><b>Made for gifting</b>Lovingly packed</span></li>
+   <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.5z"/></svg></span><span><b>Order on WhatsApp</b>Quick &amp; personal</span></li>
+  </ul>
+ </div>
+
+ <section class="block" id="shop">
+  <div class="wrap">
+   <div class="head rv">
+    <div><span class="eyebrow">The collection</span><h2>Shop candles</h2></div>
+    <div class="tools"><div class="filters" id="filters" role="group" aria-label="Filter by category"></div><select class="sort" id="sort" aria-label="Sort"><option value="">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
+   </div>
+   <div class="grid" id="grid"></div>
+  </div>
+ </section>
+
+ <section class="block how" id="order">
+  <div class="wrap">
+   <div class="head rv"><div><span class="eyebrow">Simple &amp; personal</span><h2>How to order</h2></div></div>
+   <div class="steps">
+    <div class="step rv"><h3>Pick your candles</h3><p>Browse the collection and add the ones you love to your cart.</p></div>
+    <div class="step rv"><h3>Send on WhatsApp</h3><p>Tap “Order on WhatsApp”. Your order and total are written for you, just hit send.</p></div>
+    <div class="step rv"><h3>We confirm &amp; pour</h3><p>We reply to confirm the details and delivery, then pack your candles with care.</p></div>
+   </div>
+  </div>
+ </section>
+
+<section class="block" id="custom">
+  <div class="wrap custom">
+   <div class="rv">
+    <span class="eyebrow">Gifting &amp; events</span>
+    <h2>Custom &amp; bulk orders</h2>
+    <p>Planning a wedding, a festival, a baby shower or corporate gifts? Tell us what you have in mind: colours, quantity, packaging or a special message. We'll reply on WhatsApp with options and a quote.</p>
+    <div class="uses"><span>Diwali &amp; festivals</span><span>Wedding favours</span><span>Return gifts</span><span>Birthdays</span><span>Corporate gifting</span><span>Baby shower</span></div>
+   </div>
+   <form class="card-f rv" id="customForm" novalidate>
+    <label class="fld">Your name<input name="name" required autocomplete="name"></label>
+    <label class="fld">Occasion<select name="occasion"><option>Festival / Diwali</option><option>Wedding</option><option>Birthday</option><option>Return gifts</option><option>Corporate gifting</option><option>Baby shower</option><option>Something else</option></select></label>
+    <label class="fld">Quantity (approx.)<input name="qty" inputmode="numeric" placeholder="e.g. 25"></label>
+    <label class="fld">Needed by<input name="date" type="date"></label>
+    <label class="fld full">Which candles or ideas?<textarea name="msg" placeholder="e.g. Peony bouquets in pastel colours with a thank-you tag"></textarea></label>
+    <p class="err full" id="customErr"></p>
+    <button class="btn btn-wa" type="submit">Send request on WhatsApp</button>
+   </form>
+  </div>
+ </section>
+
+ <section class="block how" id="care">
+  <div class="wrap">
+   <div class="head rv"><div><span class="eyebrow">Get the most from every candle</span><h2>Candle care</h2></div></div>
+   <div class="care">
+    <div class="tip rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>First burn matters</h3><p>Let the wax melt all the way to the edge on the first light, usually 2–3 hours. This stops tunnelling.</p></div>
+    <div class="tip rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l12 16M14 4l-4 6"/></svg></span><h3>Trim the wick</h3><p>Trim wicks to about 5 mm before each burn for a clean, steady flame with less soot.</p></div>
+    <div class="tip rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Burn up to 4 hours</h3><p>Don't burn longer than 4 hours at a time. Let it cool, trim, then relight.</p></div>
+    <div class="tip rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h3>Avoid drafts</h3><p>Keep away from fans, open windows and AC vents so the candle burns evenly.</p></div>
+    <div class="tip rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/><path d="M4 4l16 16"/></svg></span><h3>Never leave it alone</h3><p>Always blow out a candle before leaving the room. Keep away from children, pets and anything that can catch fire.</p></div>
+    <div class="tip rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><h3>Decor pieces</h3><p>Flower and sculptural candles are delicate. Place them on a heat-safe plate and store away from sunlight.</p></div>
+   </div>
+   <p class="warn rv">Stop using a container candle when about 1 cm of wax is left at the bottom.</p>
+  </div>
+ </section>
+
+ <section class="block" id="story">
+  <div class="wrap story">
+   <div class="photos rv">
+    <div class="stall"><img src="img/stall.jpg" alt="Sol.16 Candles at a market stall"></div>
+    <div class="me"><img src="img/sonal.jpg" alt="Sonal Luna, founder of Sol.16 Candles"></div>
+   </div>
+   <div class="rv">
+    <span class="eyebrow">Meet the maker</span>
+    <h2>Made by Sonal Luna</h2>
+    <p>Sol.16 Candles was founded by Sonal Luna. Every candle is hand poured in small batches with natural soy wax, with love.</p>
+    <p>From flower bouquets to bowls, jars and sculptural pieces, each one is made to bring a little warmth to your home or to someone you love.</p>
+    <div class="sign">Sonal Luna<small>Founder, Sol.16 Candles</small></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="block" id="reviews">
+  <div class="wrap rvw">
+   <div class="rv">
+    <span class="eyebrow">Customer love</span>
+    <h2>Loved your candle? Tell us!</h2>
+    <p>We're a small, handmade brand and every review means the world to us. Share your experience and help others find their perfect candle.</p>
+    <ul class="perks"><li>Takes less than a minute</li><li>Sent straight to us on WhatsApp</li><li>Add a photo of your candle in the chat if you like</li></ul>
+   </div>
+   <form class="card-f rv" id="reviewForm" novalidate>
+    <div class="stars" role="radiogroup" aria-label="Your rating" id="stars"></div>
+    <label class="fld">Your name<input name="name" autocomplete="name"></label>
+    <label class="fld">Which candle?<select name="candle" id="revItem"></select></label>
+    <label class="fld full">Your review<textarea name="msg" placeholder="What did you love about it?"></textarea></label>
+    <p class="err full" id="revErr"></p>
+    <button class="btn btn-dark" type="submit">Send my review</button>
+   </form>
+  </div>
+ </section>
+
+ <section class="block how" id="faq">
+  <div class="wrap faqw">
+   <div class="rv"><span class="eyebrow">Good to know</span><h2>Frequently asked questions</h2><p>Can't find your answer? Message us on WhatsApp and we'll help.</p></div>
+   <div class="rv">
+    <details><summary>How do I place an order?</summary><p>Add candles to your cart, fill in your delivery details and tap “Order on WhatsApp”. Your order is sent to us as a message and we reply to confirm.</p></details>
+    <details><summary>How do I pay?</summary><p>Once we confirm your order on WhatsApp, we share the payment details with you there.</p></details>
+    <details><summary>Do you deliver to my city?</summary><p>Send us your city and pincode with your order. We'll confirm delivery options and charges on WhatsApp before you pay.</p></details>
+    <details><summary>What wax do you use?</summary><p>Our candles are made with natural soy wax and hand poured in small batches.</p></details>
+    <details><summary>Can I choose colours or make a custom candle?</summary><p>Yes, ask us! Use the custom order form above or message us with your idea, colours and quantity.</p></details>
+    <details><summary>Do you take bulk or gifting orders?</summary><p>Yes. For weddings, festivals, return gifts and corporate gifting, send a custom request and we'll get back with options.</p></details>
+    <details><summary>Can I add a gift message?</summary><p>Yes. Add your note in the “Gift message” box at checkout and we'll include it.</p></details>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" id="contact">
+  <span class="eyebrow">Say hello</span>
+  <h2>Questions, gifts or bulk orders?</h2>
+  <p>Message us on WhatsApp or follow along on Instagram for new candles and behind-the-scenes.</p>
+  <div class="ctas" style="justify-content:center">
+   <a class="btn btn-wa" id="waLink" target="_blank" rel="noopener">Chat on WhatsApp</a>
+   <a class="btn btn-line" href="https://www.instagram.com/sol.16candles" target="_blank" rel="noopener">@sol.16candles</a>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap fgrid">
+  <div><a class="brand" href="#top">SOL.16<small>Natural soy candles</small></a><p style="margin-top:1rem;max-width:22rem">Hand poured · Home fragrance · With love.</p></div>
+  <div><h4>Shop</h4><ul id="fcats"></ul></div>
+  <div><h4>Help</h4><ul><li><a href="#order">How to order</a></li><li><a href="#custom">Custom &amp; bulk orders</a></li><li><a href="#care">Candle care</a></li><li><a href="#reviews">Write a review</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a id="waLink2" target="_blank" rel="noopener">WhatsApp: +91 70163 16947</a></li><li><a href="https://www.instagram.com/sol.16candles" target="_blank" rel="noopener">Instagram: @sol.16candles</a></li></ul></div>
+ </div>
+ <div class="wrap copy"><span>© 2026 Sol.16 Candles. All rights reserved.</span><span>Founded by Sonal Luna</span></div>
+</footer>
+
+<a class="fab ig" href="https://www.instagram.com/sol.16candles" target="_blank" rel="noopener" aria-label="Follow Sol.16 Candles on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></a>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg></a>
+
+<dialog class="qv" id="qv" aria-label="Product details"><button class="qvx" id="qvx" aria-label="Close">×</button><div class="qvg" id="qvg"></div></dialog>
+<div class="scrim" id="scrim"></div>
+<aside id="drawer" aria-label="Your cart" aria-hidden="true">
+ <div class="ah"><h2>Your cart</h2><button class="x" id="close" aria-label="Close cart">×</button></div>
+ <div class="scroll"><div class="items" id="items"></div>
+ <div class="total"><span>Subtotal</span><span id="total">₹0</span></div>
+ <form class="ship" id="ship" novalidate>
+  <label class="fld">Full name<input name="name" autocomplete="name"></label>
+  <label class="fld">Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+  <label class="fld">Delivery address<textarea name="addr" autocomplete="street-address"></textarea></label>
+  <label class="fld">City &amp; pincode<input name="city" autocomplete="postal-code"></label>
+  <details><summary>🎁 Add a gift message (optional)</summary><label class="fld" style="margin-top:.5rem">Gift message<textarea name="gift"></textarea></label></details>
+  <p class="err" id="shipErr"></p>
+ </form>
+ <p class="fine">Delivery charges and payment details are confirmed with you on WhatsApp.</p>
+ </div>
+ <button class="btn btn-wa checkout" id="checkout">Order on WhatsApp</button>
+ <p class="note" id="note" role="status"></p>
+</aside>
+
+<script>
+const CUR='₹', WA_NUMBER='917016316947';
+const PRODUCTS=[
+ {id:'p1',name:'Maro',fam:'Bowls & jars',price:799,tint:'#f3e3e3',imgs:['img/p1.jpg'],desc:'A hand-poured bowl candle with a pink bow and three wooden wicks.'},
+ {id:'p2',name:'Strawberry Mug',fam:'Bowls & jars',price:999,tint:'#f3e3e3',imgs:['img/p2.jpg'],desc:'A hand-poured candle in a ceramic mug with a strawberry design.'},
+ {id:'p8',name:'Sunflower Bloom',fam:'Bowls & jars',price:899,tint:'#efe0cf',imgs:['img/p8.jpg'],desc:'An artisanal scented candle in a glass jar, topped with a sunflower. Net weight 249 g.'},
+ {id:'p3',name:'Peony Bloom Bouquet',fam:'Flower bouquets',price:449,tint:'#f6dede',imgs:['img/p3a.jpg','img/p3b.jpg','img/p3c.jpg'],desc:'A peony-shaped candle wrapped in a paper cone with dried flowers.'},
+ {id:'p4',name:'Dahlia Bloom Bouquet',fam:'Flower bouquets',price:499,tint:'#e6dcf0',imgs:['img/p4a.jpg','img/p4b.jpg'],desc:'A purple dahlia-shaped candle in a paper cone with dried flowers.'},
+ {id:'p5',name:'Sunflower Bouquet',fam:'Flower bouquets',price:449,tint:'#f7e6b8',imgs:['img/p5.jpg'],desc:'A sunflower-shaped candle in a paper cone with dried flowers.'},
+ {id:'p6',name:'Daisy Duo Bouquet',fam:'Flower bouquets',price:399,tint:'#efe3cc',imgs:['img/p6.jpg'],desc:'Two daisy candles in a paper cone with dried flowers.'},
+ {id:'p7',name:'Diya Flower Candle',fam:'Flower bouquets',price:349,tint:'#f3dcd2',imgs:['img/p7.jpg'],desc:'A flower candle set in a painted clay diya, packed in a gift box.'},
+ {id:'p9',name:'Sculptural Pillar',fam:'Sculptural',price:549,tint:'#f1e0e0',fit:'contain',imgs:['img/p9a.jpg','img/p9b.jpg'],desc:'A tall ribbed pillar candle with a fluted base. Shown in yellow and coral.'},
+ {id:'p10',name:'Bubble Cube',fam:'Sculptural',price:299,tint:'#ece8e2',fit:'contain',imgs:['img/p10.jpg'],desc:'A cube candle made of rounded bubbles. Shown in coral and green.'},
+ {id:'p11',name:'Cactus Candle',fam:'Sculptural',price:349,tint:'#ece8e2',fit:'contain',imgs:['img/p11.jpg'],desc:'A ribbed cactus-shaped candle.'},
+ {id:'p12',name:'Fluted Pillar',fam:'Sculptural',price:349,tint:'#ece8e2',fit:'contain',imgs:['img/p12.jpg'],desc:'A short ribbed pillar candle with a pointed top. Shown in orange and blue.'}
+];
+const $=id=>document.getElementById(id);
+const fmt=n=>CUR+n.toLocaleString('en-IN');
+const wa=t=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
+let cart={},fam='All',slide={},sort='';
+try{cart=JSON.parse(localStorage.getItem('sol16cart')||'{}')||{}}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem('sol16cart',JSON.stringify(cart))}catch(e){}};
+
+['waLink','waLink2','fab'].forEach(id=>$(id).href=wa('Hi Sol.16 Candles! I have a question.'));
+const fams=['All',...new Set(PRODUCTS.map(p=>p.fam))];
+$('fcats').innerHTML=fams.slice(1).map(f=>`<li><a href="#shop" data-f="${f}">${f}</a></li>`).join('');
+
+function filters(){$('filters').innerHTML=fams.map(f=>`<button class="chip" aria-pressed="${f===fam}" data-f="${f}">${f}</button>`).join('')}
+function grid(){
+ let list=PRODUCTS.filter(p=>fam==='All'||p.fam===fam);if(sort)list=[...list].sort((a,b)=>sort==='lo'?a.price-b.price:b.price-a.price);
+ $('grid').innerHTML=list.map(p=>{
+  const i=slide[p.id]||0,n=p.imgs.length;
+  return `<article class="card">
+  <div class="pic" style="--tint:${p.tint}"><img src="${p.imgs[i]}" alt="${p.name} candle" data-qv="${p.id}" loading="lazy" style="object-fit:${p.fit||'cover'}">
+   <span class="tag">${p.fam}</span>
+   ${n>1?`<div class="dots"><button data-prev="${p.id}" aria-label="Previous photo">‹</button><button data-next="${p.id}" aria-label="Next photo">›</button></div>`:''}</div>
+  <div class="info"><h3><a href="#" data-qv="${p.id}" style="text-decoration:none">${p.name}</a></h3><p>${p.desc}</p>
+   <div class="row"><span class="price">${fmt(p.price)}</span><button class="add" data-add="${p.id}">Add to cart</button></div></div>
+ </article>`}).join('');
+}
+function ids(){return Object.keys(cart).filter(id=>cart[id]>0&&PRODUCTS.some(p=>p.id===id))}
+function render(){
+ const list=ids();let total=0;
+ $('count').textContent=list.reduce((s,id)=>s+cart[id],0);
+ $('items').innerHTML=list.length?list.map(id=>{
+  const p=PRODUCTS.find(x=>x.id===id);total+=p.price*cart[id];
+  return `<div class="line"><img src="${p.imgs[0]}" alt=""><div><b>${p.name}</b>
+   <div class="qty"><button data-d="-1" data-id="${id}" aria-label="Remove one">−</button><span>${cart[id]}</span><button data-d="1" data-id="${id}" aria-label="Add one">+</button></div>
+   <button class="rm" data-rm="${id}">Remove</button></div><span class="lp">${fmt(p.price*cart[id])}</span></div>`}).join('')
+  :'<p class="empty">Your cart is empty.<br>Add a candle to get started.</p>';
+ $('total').textContent=fmt(total);
+ $('checkout').disabled=!list.length;
+ save();
+}
+function drawer(on){
+ $('drawer').classList.toggle('on',on);$('scrim').classList.toggle('on',on);
+ $('drawer').setAttribute('aria-hidden',!on);
+ if(on)$('close').focus();
+}
+document.addEventListener('click',e=>{
+ const q=e.target.closest('[data-qv]');if(q){e.preventDefault();openQV(q.dataset.qv);return}
+ const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+ if(d.th){const p=PRODUCTS.find(x=>x.id===d.th);$('qvi').src=p.imgs[d.i];document.querySelectorAll('.thumbs button').forEach(b=>b.setAttribute('aria-current',b===t))}
+ if(d.qadd){cart[d.qadd]=(cart[d.qadd]||0)+1;render();$('qv').close();drawer(true)}
+ if(d.qask){window.open(wa(`Hi Sol.16 Candles! I have a question about ${PRODUCTS.find(x=>x.id===d.qask).name}.`),'_blank','noopener')}
+ if(d.f){fam=d.f;filters();grid();observe()}
+ if(d.next||d.prev){const id=d.next||d.prev,p=PRODUCTS.find(x=>x.id===id),n=p.imgs.length;slide[id]=((slide[id]||0)+(d.next?1:-1)+n)%n;t.closest('.pic').querySelector('img').src=p.imgs[slide[id]]}
+ if(d.add){cart[d.add]=(cart[d.add]||0)+1;render();t.textContent='Added ✓';t.classList.add('done');setTimeout(()=>{t.textContent='Add to cart';t.classList.remove('done')},1400);drawer(true)}
+ if(d.d){cart[d.id]=Math.max(0,(cart[d.id]||0)+Number(d.d));render()}
+ if(d.rm){delete cart[d.rm];render()}
+});
+$('open').onclick=()=>drawer(true);$('close').onclick=()=>{drawer(false);$('open').focus()};$('scrim').onclick=()=>drawer(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
+$('sort').onchange=e=>{sort=e.target.value;grid()};
+function openQV(id){
+ const p=PRODUCTS.find(x=>x.id===id);
+ $('qvg').innerHTML=`<div class="qvimg" style="--tint:${p.tint}"><img id="qvi" src="${p.imgs[0]}" alt="${p.name} candle" style="object-fit:${p.fit||'cover'}">
+  ${p.imgs.length>1?`<div class="thumbs">${p.imgs.map((s,i)=>`<button data-th="${p.id}" data-i="${i}" aria-current="${i===0}" aria-label="Photo ${i+1}"><img src="${s}" alt=""></button>`).join('')}</div>`:''}</div>
+  <div class="qvb"><span class="eyebrow">${p.fam}</span><h3>${p.name}</h3><span class="price">${fmt(p.price)}</span><p>${p.desc}</p>
+  <ul><li>Natural soy wax, hand poured</li><li>Made in small batches, so each piece is a little unique</li><li>Read our candle care tips before the first burn</li></ul>
+  <div class="ctas"><button class="btn btn-dark" data-qadd="${p.id}">Add to cart · ${fmt(p.price)}</button><button class="btn btn-line" data-qask="${p.id}">Ask a question</button></div></div>`;
+ $('qv').showModal();
+}
+$('qvx').onclick=()=>$('qv').close();
+$('qv').addEventListener('click',e=>{if(e.target===$('qv'))$('qv').close()});
+const SHIPKEY='sol16ship';
+try{const sv=JSON.parse(localStorage.getItem(SHIPKEY)||'{}');for(const k in sv)if($('ship').elements[k])$('ship').elements[k].value=sv[k]}catch(e){}
+$('ship').addEventListener('input',()=>{$('shipErr').textContent='';const f=$('ship').elements,o={name:f.name.value,phone:f.phone.value,addr:f.addr.value,city:f.city.value};try{localStorage.setItem(SHIPKEY,JSON.stringify(o))}catch(e){}});
+let rating=0;
+$('revItem').innerHTML=PRODUCTS.map(p=>`<option>${p.name}</option>`).join('')+'<option>Custom order</option>';
+function stars(){$('stars').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${n===rating}" aria-label="${n} star${n>1?'s':''}" class="${n<=rating?'on':''}" data-star="${n}">★</button>`).join('')}
+stars();
+$('stars').onclick=e=>{const b=e.target.closest('[data-star]');if(b){rating=+b.dataset.star;stars();$('revErr').textContent=''}};
+$('reviewForm').onsubmit=e=>{
+ e.preventDefault();const f=e.target.elements;
+ if(!rating){$('revErr').textContent='Please choose a star rating.';return}
+ if(!f.msg.value.trim()){$('revErr').textContent='Please write a few words.';f.msg.focus();return}
+ $('revErr').textContent='';
+ const m=[`Hi Sol.16 Candles! Here's my review:`,`Rating: ${'★'.repeat(rating)}${'☆'.repeat(5-rating)} (${rating}/5)`,`Candle: ${f.candle.value}`];
+ if(f.name.value.trim())m.push(`Name: ${f.name.value.trim()}`);
+ m.push(`Review: ${f.msg.value.trim()}`);
+ window.open(wa(m.join('\n')),'_blank','noopener');
+};
+$('customForm').onsubmit=e=>{
+ e.preventDefault();const f=e.target.elements;
+ if(!f.name.value.trim()){$('customErr').textContent='Please add your name.';f.name.focus();return}
+ $('customErr').textContent='';
+ const m=[`Hi Sol.16 Candles! I'd like a custom / bulk order.`,`Name: ${f.name.value.trim()}`,`Occasion: ${f.occasion.value}`];
+ if(f.qty.value.trim())m.push(`Quantity: ${f.qty.value.trim()}`);
+ if(f.date.value)m.push(`Needed by: ${new Date(f.date.value).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}`);
+ if(f.msg.value.trim())m.push(`Details: ${f.msg.value.trim()}`);
+ window.open(wa(m.join('\n')),'_blank','noopener');
+};
+$('checkout').onclick=()=>{
+ const f=$('ship').elements;
+ const miss=[['name','your name'],['phone','a phone number'],['addr','the delivery address'],['city','city & pincode']].filter(([k])=>!f[k].value.trim());
+ if(miss.length){$('shipErr').textContent='Please add '+miss.map(x=>x[1]).join(', ')+'.';f[miss[0][0]].focus();return}
+ $('shipErr').textContent='';
+ const list=ids();let total=0;
+ const lines=list.map(id=>{const p=PRODUCTS.find(x=>x.id===id);total+=p.price*cart[id];return `• ${p.name} × ${cart[id]} – ${fmt(p.price*cart[id])}`});
+ let msg=`Hi Sol.16 Candles! I’d like to order:\n${lines.join('\n')}\nSubtotal: ${fmt(total)}\n\nName: ${f.name.value.trim()}\nPhone: ${f.phone.value.trim()}\nAddress: ${f.addr.value.trim()}\nCity & pincode: ${f.city.value.trim()}`;
+ if(f.gift.value.trim())msg+=`\nGift message: ${f.gift.value.trim()}`;
+ const url=wa(msg);
+ $('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Open WhatsApp</a> if it didn’t open.`;
+ window.open(url,'_blank','noopener');
+};
+let io;
+function observe(){
+ const els=document.querySelectorAll('.rv:not(.in)');
+ if(!('IntersectionObserver' in window)){els.forEach(x=>x.classList.add('in'));return}
+ io=io||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+ els.forEach(x=>io.observe(x));
+}
+filters();grid();render();observe();
+</script>
+</body>
+</html>
