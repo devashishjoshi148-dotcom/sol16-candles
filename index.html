@@ -583,7 +583,7 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
   <label class="fld">Full name (name + surname)<input name="name" autocomplete="name" placeholder="e.g. Sonal Luna"></label>
   <label class="fld">Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
   <label class="fld">Email (optional)<input name="email" type="email" autocomplete="email" inputmode="email"></label>
-  <label class="fld">Delivery address (with city and PIN code)<textarea name="addr" autocomplete="street-address" placeholder="House no, street, area, city - PIN code"></textarea></label>
+  <label class="fld">Delivery address<textarea name="addr" autocomplete="street-address" placeholder="House no, street, area"></textarea></label>
   <label class="fld">State<select name="state"><option value="">Select state</option></select></label>
   <label class="fld">City<select name="citysel"><option value="">Select state first</option></select></label>
   <label class="fld" id="cityOtherW" hidden>Your city<input name="city" autocomplete="address-level2"></label>
@@ -870,14 +870,8 @@ const cbtn=$('checkout'),cl=cbtn.textContent;cbtn.disabled=true;cbtn.textContent
  if(!cityRec(f.city.value,rec)){const dn=(rec[1]||'').split('|')[0].replace(/\b\w/g,x=>x.toUpperCase());bad(f.pin,'This PIN is not for '+f.city.value);fl(cityEl).classList.add('bad','inv');fl(cityEl).dataset.msg='Check city or PIN code';$('shipErr').textContent='PIN code '+pin0+' is for '+dn+(rec[0]>=0?', '+PD.s[rec[0]]:'')+', not '+f.city.value+'. Please check your city and PIN code.';f.pin.focus();return}
  {const addr=f.addr.value.trim(),cityName=f.city.value.trim(),pin=pin0;
   const ab=m=>{bad(f.addr,m);$('shipErr').textContent=m;f.addr.focus();f.addr.scrollIntoView({behavior:'smooth',block:'center'})};
-  if(addr.length<10||!/[A-Za-zऀ-෿]{3}/.test(addr)){ab('Please write your full address (house no, street, area, city, PIN code).');return}
-  const nums=addr.match(/(?<!\d)\d{6}(?!\d)/g)||[];
-  if(!nums.includes(pin)){ab('Please write the PIN code '+pin+' in your address too.');return}
-  if(nums.some(x=>x!==pin)){ab('Your address has a different PIN code. It must be '+pin+' only.');return}
-  const an=nrm(addr),c0=nrm(cityName),cn=[c0].concat(PD.a[c0]||[]);
-  const dn=(rec[1]?rec[1].split('|'):[]),on=(rec[2]?rec[2].split('|'):[]);
-  const hasCity=cn.some(x=>x.length>=3&&wIn(an,x))||dn.some(d=>d.length>=4&&wIn(an,d))||on.some(o=>o.length>=4&&wIn(an,o));
-  if(!hasCity){ab('Your address must be in '+cityName+'. Please write the city name ('+cityName+') in your address.');return}}
+  if(addr.length<10||!/[A-Za-zऀ-෿]{3}/.test(addr)){ab('Please write your full address (house no, street, area).');return}
+}
  $('shipErr').textContent='';
  const list=ids();let total=0;
  const lines=list.map(id=>{const p=PRODUCTS.find(x=>x.id===id);total+=p.price*cart[id];return `• ${p.name} × ${cart[id]} – ${fmt(p.price*cart[id])}`});
