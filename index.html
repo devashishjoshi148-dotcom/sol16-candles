@@ -3,15 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sol.16 Candles – Natural soy candles, hand poured with love</title>
-<meta name="description" content="Sol.16 Candles: natural soy wax candles hand poured in small batches by Sonal Luna. Flower bouquets, bowl and jar candles, sculptural pillars. Order on WhatsApp.">
+<title>Sol.16 Candles (Sol16) – Natural soy candles in Vadodara</title>
+<meta name="description" content="Sol.16 Candles: natural soy wax candles hand poured in small batches in Vadodara by Sonal Luna. Flower bouquets, bowl and jar candles, sculptural pillars. Order online.">
 <meta name="claude:search" content="A professional online candle shop for Sol.16 Candles. Hero with logo, shop grid with category filters and photo galleries, cart drawer that sends the order on WhatsApp, how-to-order steps, founder story and Instagram link. Warm cream and brown palette.">
 <meta property="og:title" content="Sol.16 Candles – Natural soy candles, hand poured with love">
-<meta property="og:description" content="Natural soy wax candles hand poured in small batches. Order on WhatsApp.">
-<meta property="og:image" content="img/p8.jpg">
+<meta property="og:description" content="Natural soy wax candles hand poured in small batches. Order online.">
+<meta property="og:image" content="https://sol16-candles.vercel.app/img/cover2.jpg">
+<meta property="og:url" content="https://sol16-candles.vercel.app/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://sol16-candles.vercel.app/">
+<meta name="keywords" content="Sol16, Sol.16 Candles, sol16candles, soy candles Vadodara, handmade candles Vadodara, flower bouquet candles, candle gifting Gujarat">
 <meta name="theme-color" content="#5e3a22">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Sol.16 Candles","alternateName":["Sol16","Sol16 Candles","sol16candles"],"description":"Natural soy wax candles, hand poured in small batches in Vadodara, Gujarat.","url":"https://sol16-candles.vercel.app/","image":"https://sol16-candles.vercel.app/img/cover2.jpg","telephone":"+917016316947","founder":{"@type":"Person","name":"Sonal Luna"},"address":{"@type":"PostalAddress","streetAddress":"Town House 24, Alembic West, Gorwa","addressLocality":"Vadodara","addressRegion":"Gujarat","addressCountry":"IN"},"sameAs":["https://www.instagram.com/sol.16candles"]}</script>
 <link rel="icon" href="img/logo.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap">
 <style>
 :root{
  --cream:#f7f1ea;--sand:#efe4d8;--paper:#fffdfa;--ink:#3b2416;--brown:#5e3a22;--muted:#7d604c;--line:#e3d4c5;--gold:#b88a5c;--wa:#1f8f4e;
@@ -50,7 +55,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(247,241,234,.92);backdro
 @media (max-width:980px){.links{display:none}}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding:clamp(2.5rem,7vw,6rem) 0 clamp(3rem,7vw,6rem)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding:clamp(2.5rem,7vw,6rem) var(--pad) clamp(3rem,7vw,6rem);background:#f4e1da;box-shadow:0 0 0 100vmax #f4e1da;clip-path:inset(0 -100vmax)}
 .hero h1{font-size:clamp(2.8rem,6.4vw,5.4rem);margin:1.1rem 0 1.3rem;color:var(--ink)}
 .hero h1 em{color:var(--gold);font-style:italic}
 .hero p{color:var(--muted);font-size:1.12rem;max-width:30rem;margin:0 0 2rem}
@@ -90,7 +95,8 @@ section.block{padding:clamp(3.5rem,8vw,6.5rem) 0}
 .dots{position:absolute;right:10px;bottom:10px;display:flex;gap:.35rem}
 .dots button{width:30px;height:30px;border-radius:50%;border:0;background:rgba(59,36,22,.55);color:#fff;font-size:1rem;line-height:1}
 .info{padding:1.15rem 1.25rem 1.35rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
-.info h3{font-size:1.5rem}
+.info h3{font-size:1.85rem;font-weight:700;letter-spacing:.005em;line-height:1.1}
+.info h3 a{color:var(--ink)}
 .info p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.5;flex:1}
 .row{display:flex;align-items:center;justify-content:space-between;margin-top:.9rem;gap:.6rem}
 .price{font:600 1.1rem/1 var(--sans);color:var(--ink)}
@@ -108,7 +114,59 @@ section.block{padding:clamp(3.5rem,8vw,6.5rem) 0}
 @media (max-width:820px){.steps{grid-template-columns:1fr}}
 
 /* founder */
-.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.photos{display:none}
+.deco{display:block;width:100%;max-width:30rem;height:auto;margin-top:2rem}
+#bill{display:none}
+.thanks{position:fixed;inset:0;z-index:60;background:rgba(30,18,10,.6);display:grid;place-items:center;padding:1rem}
+.thanks[hidden]{display:none}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-16px;width:9px;height:14px;opacity:.95;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+.tbox{position:relative;background:var(--paper);border-radius:24px;max-width:420px;width:100%;padding:2rem 1.5rem 1.6rem;text-align:center;animation:tpop .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes tpop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.tbox h2{font-size:2.2rem;margin:.6rem 0 .3rem}
+.tbox p{color:var(--muted);margin:.2rem 0}
+.tbox{max-height:92vh;overflow:auto}
+.bprev{margin:.9rem 0 .3rem;text-align:left;font-size:.9rem;border:1px dashed var(--line);border-radius:12px;padding:.6rem .8rem;color:var(--ink)}
+.bprev table{width:100%;border-collapse:collapse}.bprev td{padding:.2rem 0}.bprev td:last-child{text-align:right}.bprev .t td{font-weight:600;border-top:1px solid var(--line)}
+.bprev p{margin:.4rem 0 0;font-size:.82rem}
+.tick circle,.tick path{fill:none;stroke:var(--wa);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.tick circle{stroke-dasharray:166;stroke-dashoffset:166;animation:draw .7s .2s ease forwards}
+.tick path{stroke-dasharray:48;stroke-dashoffset:48;animation:draw .4s .8s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.thanks *{animation:none!important}.tick circle,.tick path{stroke-dashoffset:0}.confetti{display:none}}
+@media print{body>*:not(#bill){display:none!important}#bill{display:block!important;font:14px/1.5 Arial,sans-serif;color:#000;padding:24px;max-width:720px;margin:0 auto}#bill h1{font:600 28px Georgia,serif;margin:0;color:#5e3a22}#bill h2{font:600 18px Arial;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.08em}#bill .bsub{margin:2px 0 12px;color:#444;font-size:12px}#bill .bmeta{display:flex;justify-content:space-between;border-top:1px solid #999;border-bottom:1px solid #999;padding:6px 0;margin-bottom:12px}#bill table{width:100%;border-collapse:collapse;margin-top:8px}#bill th,#bill td{border-bottom:1px solid #ccc;padding:6px 4px;text-align:left}#bill th:nth-child(n+2),#bill td:nth-child(n+2){text-align:right}#bill .btot td{font-weight:700;border-top:2px solid #000;border-bottom:0}#bill .bnote{margin-top:18px;font-size:12px;color:#444}}
+.hr{display:flex;align-items:center;gap:.6rem}
+.newlink{display:inline-flex;align-items:center;gap:.4rem;border:1.5px solid var(--gold);color:var(--brown);border-radius:999px;padding:.5rem .85rem;font-size:.84rem;font-weight:500;letter-spacing:.03em;text-decoration:none;white-space:nowrap;background:var(--paper)}
+.newlink::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.newlink:hover{background:var(--gold);color:#fff}
+@media (max-width:380px){.newlink{display:none}}
+.new{position:absolute;right:12px;top:12px;background:var(--brown);color:var(--paper);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:.35rem .65rem;border-radius:999px}
+.stk{display:block;font:500 .74rem/1.2 var(--sans);margin-top:.3rem}
+.stk.in{color:#2a7a4b}.stk.low{color:#b5651d}.stk.out{color:#a3372a}
+.add:disabled{opacity:.45;cursor:not-allowed}
+.tl{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;text-align:center;font-size:.8rem;color:var(--muted)}
+.tl li::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--gold);margin:0 auto .5rem}
+.trkres{grid-column:1/-1;background:var(--sand);border-radius:14px;padding:1rem 1.1rem}
+.trkres[hidden]{display:none}
+.trkres p{margin:0;color:var(--ink);font-size:.95rem}
+@media (max-width:520px){.tl{grid-template-columns:1fr;text-align:left}.tl li{display:flex;align-items:center;gap:.6rem}.tl li::before{margin:0}}
+/* floating button animation */
+@keyframes ring{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.9);opacity:0}}
+@keyframes pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.14)}100%{transform:scale(1);opacity:1}}
+@keyframes wiggle{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-16deg)}88%{transform:rotate(14deg)}92%{transform:rotate(-10deg)}96%{transform:rotate(6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+.fab{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) backwards}
+.fab.call{animation-delay:.1s}.fab.ig{animation-delay:.25s}#fab{animation-delay:.4s}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;z-index:-1;pointer-events:none;animation:ring 2.4s ease-out infinite}
+.fab.call::after{animation-delay:0s}.fab.ig::after{animation-delay:.8s}#fab::after{animation-delay:1.6s}
+.fab.call svg{animation:wiggle 3.6s ease-in-out infinite}
+.fab.ig svg{animation:beat 2.4s ease-in-out infinite}
+#fab svg{animation:bob 2s ease-in-out infinite}
+.fab:hover{transform:scale(1.12)}
+@media (prefers-reduced-motion:reduce){.fab,.fab::after,.fab svg{animation:none!important}}
+.story{display:grid;grid-template-columns:1fr;max-width:46rem;margin:0 auto;gap:clamp(2rem,6vw,5rem);align-items:center}
 .photos{position:relative;padding:0 0 3rem 0}
 .photos .stall{border-radius:22px;overflow:hidden;aspect-ratio:4/5}
 .photos .stall img{width:100%;height:100%;object-fit:cover}
@@ -142,6 +200,8 @@ footer .brand{color:var(--paper)}
 .fab{transition:transform .2s}.fab:hover{transform:scale(1.08)}
 .fab.ig{bottom:calc(86px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
 .fab.ig svg{width:26px;height:26px}
+.fab.call{bottom:calc(154px + env(safe-area-inset-bottom,0px));background:var(--brown)}
+.fab.call svg{width:24px;height:24px}
 
 /* cart drawer */
 .scrim{position:fixed;inset:0;background:rgba(30,18,10,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
@@ -156,7 +216,7 @@ aside .scroll{flex:1;overflow:auto;margin-right:-.6rem;padding-right:.6rem}
 .empty{color:var(--muted);text-align:center;margin-top:3rem}
 .line{display:grid;grid-template-columns:64px 1fr auto;gap:.9rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
 .line img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--sand)}
-.line b{font:500 1.2rem/1.1 var(--serif);display:block}
+.line b{font:700 1.4rem/1.1 var(--serif);display:block}
 .qty{display:flex;align-items:center;gap:.55rem;margin-top:.4rem}
 .qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink)}
 .rm{background:none;border:0;color:var(--muted);font-size:.8rem;text-decoration:underline;padding:0;margin-top:.3rem}
@@ -183,13 +243,13 @@ dialog.qv::backdrop{background:rgba(30,18,10,.55)}
 .thumbs button[aria-current="true"]{border-color:var(--brown)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .qvb{padding:clamp(1.5rem,4vw,2.6rem);display:flex;flex-direction:column;gap:.8rem}
-.qvb h3{font-size:2.3rem}
+.qvb h3{font-size:2.7rem;font-weight:700}
 .qvb .price{font-size:1.35rem}
 .qvb p{color:var(--muted);margin:0}
 .qvb ul{margin:.3rem 0;padding-left:1.1rem;color:var(--muted);font-size:.92rem}
 .qvx{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:var(--paper);font-size:1.5rem;color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .qvb .ctas{margin-top:auto}
-@media (max-width:720px){.qvg{grid-template-columns:1fr}.qvb h3{font-size:1.9rem}}
+@media (max-width:720px){.qvg{grid-template-columns:1fr}.qvb h3{font-size:2.2rem}}
 
 /* custom orders */
 .custom{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
@@ -237,7 +297,37 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 .ship summary{font:500 .95rem var(--sans)}
 .ship details{border:0;padding:.2rem 0}
 .ship details:first-child{border:0}
+.ship[hidden]{display:none}
+.mapbox{border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:var(--sand)}
+.mapbox iframe{width:100%;height:100%;border:0;display:block}
+.fld[hidden]{display:none}
+/* design touches */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:50;pointer-events:none}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b88a5c,#e8a03c);position:relative}
+.prog i::after{content:"";position:absolute;right:-5px;top:-7px;width:10px;height:15px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff3c9,#f4c27a 55%,#e8a03c);box-shadow:0 0 10px 3px rgba(232,160,60,.6);animation:fl 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes fl{0%,100%{transform:scale(1,1) rotate(0)}50%{transform:scale(.92,1.1) rotate(-4deg)}}
+.ticker{overflow:hidden;background:var(--brown);color:var(--sand);padding:.85rem 0;white-space:nowrap}
+.tk{display:inline-flex;animation:tick 32s linear infinite}
+.tk span{display:inline-flex;align-items:center;gap:1.7rem;padding-right:1.7rem;font:500 .78rem var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.tk span::after{content:"\2726";color:var(--gold)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.orn{display:block;margin:0 auto;padding:1rem 0 0;width:min(320px,70%);height:auto}
+.orn path{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.orn.in path{animation:drawl 2s ease forwards}
+.orn.in path:nth-child(n+3){animation-delay:.5s}
+@keyframes drawl{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.tk,.prog i::after{animation:none}.orn path{animation:none!important;stroke-dashoffset:0}}
+.fld select{font:400 .98rem var(--sans);color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;width:100%}
+.pay{border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem .7rem;margin:0;display:grid;gap:.35rem;font-size:.92rem}
+.pay legend{font-size:.82rem;letter-spacing:.04em;color:var(--muted);padding:0 .3rem}
+.pay label{display:flex;gap:.5rem;align-items:center;cursor:pointer}
+.payhint{margin:.2rem 0 0;font-size:.8rem;color:var(--muted)}
 .err{color:#a3372a;font-size:.82rem;min-height:1em;margin:0}
+.fld.bad{color:#b3261e}
+.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:#d93025!important;background:#fdeceb;box-shadow:0 0 0 3px rgba(217,48,37,.15);animation:shk .35s}
+.fld.bad::after{content:"This is required";display:block;font-size:.76rem;margin-top:.25rem;color:#b3261e}
+.fld.bad.inv::after{content:attr(data-msg)}
+@keyframes shk{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 
 /* reviews */
 .rvw{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
@@ -258,12 +348,13 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 </style>
 </head>
 <body>
-<div class="announce">Hand poured in small batches · Order easily on WhatsApp</div>
+<div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+<div class="announce">Made in Vadodara, Gujarat · Hand poured in small batches · Order online</div>
 <header>
  <div class="wrap nav">
   <a class="brand" href="#top">SOL.16<small>Natural soy candles</small></a>
-  <nav class="links" aria-label="Main"><a href="#shop">Shop</a><a href="#order">How to order</a><a href="#custom">Custom orders</a><a href="#care">Candle care</a><a href="#story">Our story</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
-  <button class="cartbtn" id="open" aria-label="Open cart">Cart <span class="n" id="count">0</span></button>
+  <nav class="links" aria-label="Main"><a href="#shop">Shop</a><a href="#order">How to order</a><a href="#custom">Custom orders</a><a href="#track">Track order</a><a href="#enquiry">Enquiry</a><a href="#care">Candle care</a><a href="#story">Our story</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <div class="hr"><a class="newlink" href="#shop" data-f="New arrivals">New arrivals</a><button class="cartbtn" id="open" aria-label="Open cart">Cart <span class="n" id="count">0</span></button></div>
  </div>
 </header>
 
@@ -273,11 +364,10 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
    <span class="eyebrow">Hand poured · Home fragrance · With love</span>
    <h1>Candles that make a house feel like <em>home.</em></h1>
    <p>Natural soy wax candles, poured by hand in small batches. Flower bouquets, bowls, jars and sculptural pieces for gifting and for you.</p>
-   <div class="ctas"><a class="btn btn-dark" href="#shop">Shop the collection</a><a class="btn btn-line" href="#story">Meet the maker</a></div>
+   <div class="ctas"><a class="btn btn-dark" href="#shop">Shop the collection</a><a class="btn btn-line" href="#shop" data-f="New arrivals">New arrivals</a><a class="btn btn-line" href="#story">Meet the maker</a></div>
   </div>
   <div class="heroart rv">
-   <div class="main"><img src="img/p8.jpg" alt="Sunflower Bloom jar candle"></div>
-   <div class="badge"><img src="img/logo.png" alt="Sol.16 Natural Soy Candles logo"></div>
+   <div class="main"><img src="img/cover2.jpg" alt="Sol.16 Natural Soy Candles"></div>
   </div>
  </section>
 
@@ -286,9 +376,11 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
    <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span><span><b>Natural soy wax</b>Clean, slow burn</span></li>
    <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 11V6a2 2 0 0 1 4 0v5m0-1V4a2 2 0 0 1 4 0v7m0-2a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-2-3a2 2 0 0 1 3-2l1 1"/></svg></span><span><b>Hand poured</b>Small batches</span></li>
    <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg></span><span><b>Made for gifting</b>Lovingly packed</span></li>
-   <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.5z"/></svg></span><span><b>Order on WhatsApp</b>Quick &amp; personal</span></li>
+   <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.5z"/></svg></span><span><b>Order online</b>Quick &amp; easy</span></li>
   </ul>
  </div>
+
+ <div class="ticker" aria-hidden="true"><div class="tk"><span>Hand poured</span><span>Natural soy wax</span><span>Made in Vadodara</span><span>Made for gifting</span><span>Small batches</span><span>With love</span><span>Hand poured</span><span>Natural soy wax</span><span>Made in Vadodara</span><span>Made for gifting</span><span>Small batches</span><span>With love</span></div></div>
 
  <section class="block" id="shop">
   <div class="wrap">
@@ -300,12 +392,13 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
   </div>
  </section>
 
+ <svg class="orn rv" viewBox="0 0 240 44" aria-hidden="true"><path pathLength="1" d="M4 30H100"/><path pathLength="1" d="M140 30H236"/><path pathLength="1" d="M120 8c-7 8-10 14-10 20a10 10 0 0 0 20 0c0-6-3-12-10-20z"/><path pathLength="1" d="M110 30c-9 0-16-4-20-10 8 0 15 3 19 8M130 30c9 0 16-4 20-10-8 0-15 3-19 8"/></svg>
  <section class="block how" id="order">
   <div class="wrap">
    <div class="head rv"><div><span class="eyebrow">Simple &amp; personal</span><h2>How to order</h2></div></div>
    <div class="steps">
     <div class="step rv"><h3>Pick your candles</h3><p>Browse the collection and add the ones you love to your cart.</p></div>
-    <div class="step rv"><h3>Send on WhatsApp</h3><p>Tap “Order on WhatsApp”. Your order and total are written for you, just hit send.</p></div>
+    <div class="step rv"><h3>Place your order</h3><p>Add your delivery details, choose how to pay and tap “Place order”. It is sent to us right here.</p></div>
     <div class="step rv"><h3>We confirm &amp; pour</h3><p>We reply to confirm the details and delivery, then pack your candles with care.</p></div>
    </div>
   </div>
@@ -346,22 +439,29 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
   </div>
  </section>
 
+ <svg class="orn rv" viewBox="0 0 240 44" aria-hidden="true"><path pathLength="1" d="M4 30H100"/><path pathLength="1" d="M140 30H236"/><path pathLength="1" d="M120 8c-7 8-10 14-10 20a10 10 0 0 0 20 0c0-6-3-12-10-20z"/><path pathLength="1" d="M110 30c-9 0-16-4-20-10 8 0 15 3 19 8M130 30c9 0 16-4 20-10-8 0-15 3-19 8"/></svg>
  <section class="block" id="story">
   <div class="wrap story">
    <div class="photos rv">
-    <div class="stall"><img src="img/stall.jpg" alt="Sol.16 Candles at a market stall"></div>
-    <div class="me"><img src="img/sonal.jpg" alt="Sonal Luna, founder of Sol.16 Candles"></div>
+    
    </div>
    <div class="rv">
     <span class="eyebrow">Meet the maker</span>
     <h2>Made by Sonal Luna</h2>
-    <p>Sol.16 Candles was founded by Sonal Luna. Every candle is hand poured in small batches with natural soy wax, with love.</p>
+    <p>Sol.16 Candles is a Vadodara based brand, founded by Sonal Luna. Every candle is hand poured in small batches with natural soy wax, with love.</p>
     <p>From flower bouquets to bowls, jars and sculptural pieces, each one is made to bring a little warmth to your home or to someone you love.</p>
     <div class="sign">Sonal Luna<small>Founder, Sol.16 Candles</small></div>
+    <svg class="deco" viewBox="0 0 520 150" role="img" aria-label="Decorative candles and leaves" fill="none" stroke-linecap="round" stroke-linejoin="round">
+     <g stroke="#b88a5c" stroke-width="2"><path d="M20 128H500"/><path d="M130 128c-6-22-20-30-34-34M130 128c6-22 20-30 34-34M130 128v-40"/><path d="M390 128c-6-22-20-30-34-34M390 128c6-22 20-30 34-34M390 128v-40"/></g>
+     <g fill="#efe4d8" stroke="#5e3a22" stroke-width="2.2"><rect x="222" y="72" width="36" height="56" rx="4"/><rect x="268" y="52" width="36" height="76" rx="4"/><rect x="314" y="88" width="28" height="40" rx="4"/><rect x="176" y="96" width="36" height="32" rx="4"/></g>
+     <g stroke="#5e3a22" stroke-width="2"><path d="M240 72v-8M286 52v-8M328 88v-8M194 96v-8"/></g>
+     <g fill="#f4c27a" stroke="#b88a5c" stroke-width="1.8"><path d="M240 62c-6-7-5-13 0-19 5 6 6 12 0 19z"/><path d="M286 42c-6-7-5-13 0-19 5 6 6 12 0 19z"/><path d="M328 78c-5-6-4-11 0-16 4 5 5 10 0 16z"/><path d="M194 86c-5-6-4-11 0-16 4 5 5 10 0 16z"/></g>
+    </svg>
    </div>
   </div>
  </section>
 
+ <svg class="orn rv" viewBox="0 0 240 44" aria-hidden="true"><path pathLength="1" d="M4 30H100"/><path pathLength="1" d="M140 30H236"/><path pathLength="1" d="M120 8c-7 8-10 14-10 20a10 10 0 0 0 20 0c0-6-3-12-10-20z"/><path pathLength="1" d="M110 30c-9 0-16-4-20-10 8 0 15 3 19 8M130 30c9 0 16-4 20-10-8 0-15 3-19 8"/></svg>
  <section class="block" id="reviews">
   <div class="wrap rvw">
    <div class="rv">
@@ -385,14 +485,63 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
   <div class="wrap faqw">
    <div class="rv"><span class="eyebrow">Good to know</span><h2>Frequently asked questions</h2><p>Can't find your answer? Message us on WhatsApp and we'll help.</p></div>
    <div class="rv">
-    <details><summary>How do I place an order?</summary><p>Add candles to your cart, fill in your delivery details and tap “Order on WhatsApp”. Your order is sent to us as a message and we reply to confirm.</p></details>
-    <details><summary>How do I pay?</summary><p>Once we confirm your order on WhatsApp, we share the payment details with you there.</p></details>
-    <details><summary>Do you deliver to my city?</summary><p>Send us your city and pincode with your order. We'll confirm delivery options and charges on WhatsApp before you pay.</p></details>
+    <details><summary>How do I place an order?</summary><p>Add candles to your cart, fill in your delivery details and tap “Place order”. Your order reaches us right away and we call you to confirm.</p></details>
+    <details><summary>How do I pay?</summary><p>Choose UPI, cash on delivery or card / online while placing your order. We call you to confirm.</p></details>
+    <details><summary>Do you deliver to my city?</summary><p>Send us your city and pincode with your order. We'll confirm delivery options and charges by phone before you pay.</p></details>
     <details><summary>What wax do you use?</summary><p>Our candles are made with natural soy wax and hand poured in small batches.</p></details>
     <details><summary>Can I choose colours or make a custom candle?</summary><p>Yes, ask us! Use the custom order form above or message us with your idea, colours and quantity.</p></details>
     <details><summary>Do you take bulk or gifting orders?</summary><p>Yes. For weddings, festivals, return gifts and corporate gifting, send a custom request and we'll get back with options.</p></details>
     <details><summary>Can I add a gift message?</summary><p>Yes. Add your note in the “Gift message” box at checkout and we'll include it.</p></details>
    </div>
+  </div>
+ </section>
+
+ <section class="block how" id="track">
+  <div class="wrap custom">
+   <div class="rv">
+    <span class="eyebrow">Already ordered?</span>
+    <h2>Track your order</h2>
+    <p>Enter the order number you received when you placed your order, with your phone number. We will update you on the status of your candles.</p>
+    <ol class="tl"><li>Order placed</li><li>Confirmed</li><li>Packed</li><li>Out for delivery</li><li>Delivered</li></ol>
+   </div>
+   <form class="card-f rv" id="trackForm" novalidate>
+    <label class="fld full">Order number<input id="trkNo" placeholder="e.g. SOL16-123456" autocomplete="off"></label>
+    <label class="fld full">Phone number<input id="trkPhone" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <p class="err full" id="trkErr"></p>
+    <div class="trkres" id="trkRes" hidden><p id="trkMsg"></p></div>
+    <button class="btn btn-dark" type="submit">Track now</button>
+   </form>
+  </div>
+ </section>
+
+ <section class="block" id="enquiry">
+  <div class="wrap custom">
+   <div class="rv">
+    <span class="eyebrow">Have a question?</span>
+    <h2>Send an enquiry</h2>
+    <p>Want to know about a candle, price, delivery to your city or availability? Fill this short form and it goes straight to us on WhatsApp. We reply personally.</p>
+    <div class="uses"><span>Price &amp; availability</span><span>Delivery</span><span>Colours &amp; scents</span><span>Anything else</span></div>
+   </div>
+   <form class="card-f rv" id="enqForm" novalidate>
+    <label class="fld">Your name<input name="name" autocomplete="name"></label>
+    <label class="fld">Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <label class="fld full">About which candle?<select name="item" id="enqItem"></select></label>
+    <label class="fld full">Your question<textarea name="msg" placeholder="e.g. Is the Peony bouquet available for delivery to Surat?"></textarea></label>
+    <p class="err full" id="enqErr"></p>
+    <button class="btn btn-wa" type="submit">Send enquiry on WhatsApp</button>
+   </form>
+  </div>
+ </section>
+
+ <section class="block how" id="location">
+  <div class="wrap custom">
+   <div class="rv">
+    <span class="eyebrow">Find us</span>
+    <h2>Our location</h2>
+    <p>Town House 24, Alembic West, Gorwa,<br>Vadodara, Gujarat, India</p>
+    <div class="ctas"><a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Alembic+West+Gorwa+Vadodara+Gujarat" target="_blank" rel="noopener">Get directions</a><a class="btn btn-line" href="tel:+917016316947">Call us</a></div>
+   </div>
+   <div class="mapbox rv"><iframe title="Sol.16 Candles location on Google Maps" src="https://www.google.com/maps?q=Alembic+West+Gorwa+Vadodara+Gujarat&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   </div>
  </section>
 
@@ -402,6 +551,7 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
   <p>Message us on WhatsApp or follow along on Instagram for new candles and behind-the-scenes.</p>
   <div class="ctas" style="justify-content:center">
    <a class="btn btn-wa" id="waLink" target="_blank" rel="noopener">Chat on WhatsApp</a>
+   <a class="btn btn-line" href="tel:+917016316947">Call +91 70163 16947</a>
    <a class="btn btn-line" href="https://www.instagram.com/sol.16candles" target="_blank" rel="noopener">@sol.16candles</a>
   </div>
  </section>
@@ -409,50 +559,67 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 
 <footer>
  <div class="wrap fgrid">
-  <div><a class="brand" href="#top">SOL.16<small>Natural soy candles</small></a><p style="margin-top:1rem;max-width:22rem">Hand poured · Home fragrance · With love.</p></div>
+  <div><a class="brand" href="#top">SOL.16<small>Natural soy candles</small></a><p style="margin-top:1rem;max-width:22rem">Hand poured · Home fragrance · With love.</p><p style="margin-top:.6rem">Based in Vadodara, Gujarat, India</p></div>
   <div><h4>Shop</h4><ul id="fcats"></ul></div>
-  <div><h4>Help</h4><ul><li><a href="#order">How to order</a></li><li><a href="#custom">Custom &amp; bulk orders</a></li><li><a href="#care">Candle care</a></li><li><a href="#reviews">Write a review</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-  <div><h4>Contact</h4><ul><li><a id="waLink2" target="_blank" rel="noopener">WhatsApp: +91 70163 16947</a></li><li><a href="https://www.instagram.com/sol.16candles" target="_blank" rel="noopener">Instagram: @sol.16candles</a></li></ul></div>
+  <div><h4>Help</h4><ul><li><a href="#order">How to order</a></li><li><a href="#custom">Custom &amp; bulk orders</a></li><li><a href="#care">Candle care</a></li><li><a href="#reviews">Write a review</a></li><li><a href="#track">Track your order</a></li><li><a href="#location">Find us</a></li><li><a href="#enquiry">Send an enquiry</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="https://www.google.com/maps/search/?api=1&query=Alembic+West+Gorwa+Vadodara" target="_blank" rel="noopener">Address: Town House 24, Alembic West, Gorwa, Vadodara, Gujarat</a></li><li><a href="tel:+917016316947">Call: +91 70163 16947</a></li><li><a id="waLink2" target="_blank" rel="noopener">WhatsApp: +91 70163 16947</a></li><li><a href="https://www.instagram.com/sol.16candles" target="_blank" rel="noopener">Instagram: @sol.16candles</a></li></ul></div>
  </div>
- <div class="wrap copy"><span>© 2026 Sol.16 Candles. All rights reserved.</span><span>Founded by Sonal Luna</span></div>
+ <div class="wrap copy"><span>© 2026 Sol.16 Candles. All rights reserved.</span><span>Vadodara · Founded by Sonal Luna</span></div>
 </footer>
 
+<a class="fab call" href="tel:+917016316947" aria-label="Call Sol.16 Candles"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
 <a class="fab ig" href="https://www.instagram.com/sol.16candles" target="_blank" rel="noopener" aria-label="Follow Sol.16 Candles on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></a>
 <a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg></a>
 
 <dialog class="qv" id="qv" aria-label="Product details"><button class="qvx" id="qvx" aria-label="Close">×</button><div class="qvg" id="qvg"></div></dialog>
+<div id="thanks" class="thanks" hidden role="dialog" aria-modal="true" aria-label="Order placed"></div>
+<div id="bill" aria-hidden="true"></div>
 <div class="scrim" id="scrim"></div>
 <aside id="drawer" aria-label="Your cart" aria-hidden="true">
  <div class="ah"><h2>Your cart</h2><button class="x" id="close" aria-label="Close cart">×</button></div>
  <div class="scroll"><div class="items" id="items"></div>
  <div class="total"><span>Subtotal</span><span id="total">₹0</span></div>
- <form class="ship" id="ship" novalidate>
-  <label class="fld">Full name<input name="name" autocomplete="name"></label>
+ <form class="ship" id="ship" novalidate hidden>
+  <label class="fld">Full name (name + surname)<input name="name" autocomplete="name" placeholder="e.g. Sonal Luna"></label>
   <label class="fld">Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
-  <label class="fld">Delivery address<textarea name="addr" autocomplete="street-address"></textarea></label>
-  <label class="fld">City &amp; pincode<input name="city" autocomplete="postal-code"></label>
+  <label class="fld">Email (optional)<input name="email" type="email" autocomplete="email" inputmode="email"></label>
+  <label class="fld">Delivery address (with city and PIN code)<textarea name="addr" autocomplete="street-address" placeholder="House no, street, area, city - PIN code"></textarea></label>
+  <label class="fld">State<select name="state"><option value="">Select state</option></select></label>
+  <label class="fld">City<select name="citysel"><option value="">Select state first</option></select></label>
+  <label class="fld" id="cityOtherW" hidden>Your city<input name="city" autocomplete="address-level2"></label>
+  <label class="fld">PIN code<input name="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code"></label>
+  <label class="fld" id="areaW" hidden>Your area (as per this PIN code)<select name="area"></select></label>
   <details><summary>🎁 Add a gift message (optional)</summary><label class="fld" style="margin-top:.5rem">Gift message<textarea name="gift"></textarea></label></details>
+  <fieldset class="pay"><legend>Payment</legend>
+   <label><input type="radio" name="pay" value="upi" checked> UPI</label>
+   <label><input type="radio" name="pay" value="cod"> Cash on delivery</label>
+   <label><input type="radio" name="pay" value="online"> Card / online</label>
+   <p class="payhint" id="payHint"></p>
+  </fieldset>
   <p class="err" id="shipErr"></p>
  </form>
- <p class="fine">Delivery charges and payment details are confirmed with you on WhatsApp.</p>
+ <p class="fine">Delivery charges and payment details are confirmed with you by phone.</p>
  </div>
- <button class="btn btn-wa checkout" id="checkout">Order on WhatsApp</button>
+ <button class="btn btn-wa checkout" id="checkout">Place order</button>
  <p class="note" id="note" role="status"></p>
 </aside>
 
 <script>
 const CUR='₹', WA_NUMBER='917016316947';
+const UPI_ID='';          // add your UPI ID here, e.g. name@okhdfcbank
+const ONLINE_PAY_URL='';  // add your Razorpay / payment page link here
+const ORDER_KEY='';       // add your free Web3Forms access key here: orders then arrive on your email, not WhatsApp
 const PRODUCTS=[
  {id:'p1',name:'Maro',fam:'Bowls & jars',price:799,tint:'#f3e3e3',imgs:['img/p1.jpg'],desc:'A hand-poured bowl candle with a pink bow and three wooden wicks.'},
  {id:'p2',name:'Strawberry Mug',fam:'Bowls & jars',price:999,tint:'#f3e3e3',imgs:['img/p2.jpg'],desc:'A hand-poured candle in a ceramic mug with a strawberry design.'},
- {id:'p8',name:'Sunflower Bloom',fam:'Bowls & jars',price:899,tint:'#efe0cf',imgs:['img/p8.jpg'],desc:'An artisanal scented candle in a glass jar, topped with a sunflower. Net weight 249 g.'},
+ {id:'p8',isNew:true,name:'Sunflower Bloom',fam:'Bowls & jars',price:899,tint:'#efe0cf',imgs:['img/p8.jpg'],desc:'An artisanal scented candle in a glass jar, topped with a sunflower. Net weight 249 g.'},
  {id:'p3',name:'Peony Bloom Bouquet',fam:'Flower bouquets',price:449,tint:'#f6dede',imgs:['img/p3a.jpg','img/p3b.jpg','img/p3c.jpg'],desc:'A peony-shaped candle wrapped in a paper cone with dried flowers.'},
- {id:'p4',name:'Dahlia Bloom Bouquet',fam:'Flower bouquets',price:499,tint:'#e6dcf0',imgs:['img/p4a.jpg','img/p4b.jpg'],desc:'A purple dahlia-shaped candle in a paper cone with dried flowers.'},
+ {id:'p4',isNew:true,name:'Dahlia Bloom Bouquet',fam:'Flower bouquets',price:499,tint:'#e6dcf0',imgs:['img/p4a.jpg','img/p4b.jpg'],desc:'A purple dahlia-shaped candle in a paper cone with dried flowers.'},
  {id:'p5',name:'Sunflower Bouquet',fam:'Flower bouquets',price:449,tint:'#f7e6b8',imgs:['img/p5.jpg'],desc:'A sunflower-shaped candle in a paper cone with dried flowers.'},
  {id:'p6',name:'Daisy Duo Bouquet',fam:'Flower bouquets',price:399,tint:'#efe3cc',imgs:['img/p6.jpg'],desc:'Two daisy candles in a paper cone with dried flowers.'},
  {id:'p7',name:'Diya Flower Candle',fam:'Flower bouquets',price:349,tint:'#f3dcd2',imgs:['img/p7.jpg'],desc:'A flower candle set in a painted clay diya, packed in a gift box.'},
- {id:'p9',name:'Sculptural Pillar',fam:'Sculptural',price:549,tint:'#f1e0e0',fit:'contain',imgs:['img/p9a.jpg','img/p9b.jpg'],desc:'A tall ribbed pillar candle with a fluted base. Shown in yellow and coral.'},
- {id:'p10',name:'Bubble Cube',fam:'Sculptural',price:299,tint:'#ece8e2',fit:'contain',imgs:['img/p10.jpg'],desc:'A cube candle made of rounded bubbles. Shown in coral and green.'},
+ {id:'p9',isNew:true,name:'Sculptural Pillar',fam:'Sculptural',price:549,tint:'#f1e0e0',fit:'contain',imgs:['img/p9a.jpg','img/p9b.jpg'],desc:'A tall ribbed pillar candle with a fluted base. Shown in yellow and coral.'},
+ {id:'p10',isNew:true,name:'Bubble Cube',fam:'Sculptural',price:299,tint:'#ece8e2',fit:'contain',imgs:['img/p10.jpg'],desc:'A cube candle made of rounded bubbles. Shown in coral and green.'},
  {id:'p11',name:'Cactus Candle',fam:'Sculptural',price:349,tint:'#ece8e2',fit:'contain',imgs:['img/p11.jpg'],desc:'A ribbed cactus-shaped candle.'},
  {id:'p12',name:'Fluted Pillar',fam:'Sculptural',price:349,tint:'#ece8e2',fit:'contain',imgs:['img/p12.jpg'],desc:'A short ribbed pillar candle with a pointed top. Shown in orange and blue.'}
 ];
@@ -464,20 +631,22 @@ try{cart=JSON.parse(localStorage.getItem('sol16cart')||'{}')||{}}catch(e){cart={
 const save=()=>{try{localStorage.setItem('sol16cart',JSON.stringify(cart))}catch(e){}};
 
 ['waLink','waLink2','fab'].forEach(id=>$(id).href=wa('Hi Sol.16 Candles! I have a question.'));
-const fams=['All',...new Set(PRODUCTS.map(p=>p.fam))];
+const fams=['All','New arrivals',...new Set(PRODUCTS.map(p=>p.fam))];
+// stock: leave blank for In stock, or set stock:'low' (Only a few left) or stock:'out' (Sold out) on a product
+const stk=p=>({low:['low','Only a few left'],out:['out','Sold out']}[p.stock]||['in','In stock']);
 $('fcats').innerHTML=fams.slice(1).map(f=>`<li><a href="#shop" data-f="${f}">${f}</a></li>`).join('');
 
 function filters(){$('filters').innerHTML=fams.map(f=>`<button class="chip" aria-pressed="${f===fam}" data-f="${f}">${f}</button>`).join('')}
 function grid(){
- let list=PRODUCTS.filter(p=>fam==='All'||p.fam===fam);if(sort)list=[...list].sort((a,b)=>sort==='lo'?a.price-b.price:b.price-a.price);
+ let list=PRODUCTS.filter(p=>fam==='All'||p.fam===fam||(fam==='New arrivals'&&p.isNew));if(sort)list=[...list].sort((a,b)=>sort==='lo'?a.price-b.price:b.price-a.price);
  $('grid').innerHTML=list.map(p=>{
-  const i=slide[p.id]||0,n=p.imgs.length;
+  const i=slide[p.id]||0,n=p.imgs.length,[sc,st]=stk(p),out=p.stock==='out';
   return `<article class="card">
   <div class="pic" style="--tint:${p.tint}"><img src="${p.imgs[i]}" alt="${p.name} candle" data-qv="${p.id}" loading="lazy" style="object-fit:${p.fit||'cover'}">
-   <span class="tag">${p.fam}</span>
+   <span class="tag">${p.fam}</span>${p.isNew?'<span class="new">New</span>':''}
    ${n>1?`<div class="dots"><button data-prev="${p.id}" aria-label="Previous photo">‹</button><button data-next="${p.id}" aria-label="Next photo">›</button></div>`:''}</div>
   <div class="info"><h3><a href="#" data-qv="${p.id}" style="text-decoration:none">${p.name}</a></h3><p>${p.desc}</p>
-   <div class="row"><span class="price">${fmt(p.price)}</span><button class="add" data-add="${p.id}">Add to cart</button></div></div>
+   <div class="row"><span class="price">${fmt(p.price)}<small class="stk ${sc}">${st}</small></span><button class="add" data-add="${p.id}" ${out?'disabled':''}>${out?'Sold out':'Add to cart'}</button></div></div>
  </article>`}).join('');
 }
 function ids(){return Object.keys(cart).filter(id=>cart[id]>0&&PRODUCTS.some(p=>p.id===id))}
@@ -503,13 +672,15 @@ document.addEventListener('click',e=>{
  const q=e.target.closest('[data-qv]');if(q){e.preventDefault();openQV(q.dataset.qv);return}
  const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
  if(d.th){const p=PRODUCTS.find(x=>x.id===d.th);$('qvi').src=p.imgs[d.i];document.querySelectorAll('.thumbs button').forEach(b=>b.setAttribute('aria-current',b===t))}
- if(d.qadd){cart[d.qadd]=(cart[d.qadd]||0)+1;render();$('qv').close();drawer(true)}
+ if(d.qadd&&PRODUCTS.find(x=>x.id===d.qadd).stock!=='out'){cart[d.qadd]=(cart[d.qadd]||0)+1;render();$('qv').close();drawer(true)}
  if(d.qask){window.open(wa(`Hi Sol.16 Candles! I have a question about ${PRODUCTS.find(x=>x.id===d.qask).name}.`),'_blank','noopener')}
  if(d.f){fam=d.f;filters();grid();observe()}
  if(d.next||d.prev){const id=d.next||d.prev,p=PRODUCTS.find(x=>x.id===id),n=p.imgs.length;slide[id]=((slide[id]||0)+(d.next?1:-1)+n)%n;t.closest('.pic').querySelector('img').src=p.imgs[slide[id]]}
  if(d.add){cart[d.add]=(cart[d.add]||0)+1;render();t.textContent='Added ✓';t.classList.add('done');setTimeout(()=>{t.textContent='Add to cart';t.classList.remove('done')},1400);drawer(true)}
  if(d.d){cart[d.id]=Math.max(0,(cart[d.id]||0)+Number(d.d));render()}
  if(d.rm){delete cart[d.rm];render()}
+ if(d.bill){printBill()}
+ if(d.dl){downloadBill(d.dl==='share')}
 });
 $('open').onclick=()=>drawer(true);$('close').onclick=()=>{drawer(false);$('open').focus()};$('scrim').onclick=()=>drawer(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
@@ -526,8 +697,110 @@ function openQV(id){
 $('qvx').onclick=()=>$('qv').close();
 $('qv').addEventListener('click',e=>{if(e.target===$('qv'))$('qv').close()});
 const SHIPKEY='sol16ship';
-try{const sv=JSON.parse(localStorage.getItem(SHIPKEY)||'{}');for(const k in sv)if($('ship').elements[k])$('ship').elements[k].value=sv[k]}catch(e){}
-$('ship').addEventListener('input',()=>{$('shipErr').textContent='';const f=$('ship').elements,o={name:f.name.value,phone:f.phone.value,addr:f.addr.value,city:f.city.value};try{localStorage.setItem(SHIPKEY,JSON.stringify(o))}catch(e){}});
+try{const sv=JSON.parse(localStorage.getItem(SHIPKEY)||'{}');for(const k in sv)if(k!=='city'&&$('ship').elements[k])$('ship').elements[k].value=sv[k]}catch(e){}
+$('ship').addEventListener('input',()=>{$('shipErr').textContent='';const f=$('ship').elements,o={name:f.name.value,phone:f.phone.value,addr:f.addr.value,city:f.city.value,pin:f.pin.value,email:f.email.value};try{localStorage.setItem(SHIPKEY,JSON.stringify(o))}catch(e){}});
+const PAYTXT={upi:UPI_ID?'Pay by UPI after you place the order. Send the payment screenshot on WhatsApp.':'We will call you with the UPI details.',cod:'Pay in cash when your order is delivered.',online:ONLINE_PAY_URL?'Pay by card, UPI or net banking on a secure payment page.':'We will call you to share a secure payment link.'};
+function payHint(){$('payHint').textContent=PAYTXT[$('ship').elements.pay.value]}
+$('ship').addEventListener('change',payHint);payHint();
+const INDIA={};('Andaman and Nicobar Islands:Port Blair|Andhra Pradesh:Visakhapatnam,Vijayawada,Guntur,Nellore,Tirupati,Kurnool,Rajahmundry,Kakinada,Kadapa,Anantapur|Arunachal Pradesh:Itanagar,Naharlagun,Pasighat,Tawang|Assam:Guwahati,Silchar,Dibrugarh,Jorhat,Nagaon,Tezpur|Bihar:Patna,Gaya,Bhagalpur,Muzaffarpur,Darbhanga,Purnia,Arrah|Chandigarh:Chandigarh|Chhattisgarh:Raipur,Bhilai,Bilaspur,Korba,Durg,Raigarh|Dadra and Nagar Haveli and Daman and Diu:Daman,Silvassa,Diu|Delhi:New Delhi,Delhi|Goa:Panaji,Margao,Vasco da Gama,Mapusa,Ponda|Gujarat:Vadodara,Ahmedabad,Surat,Rajkot,Gandhinagar,Bhavnagar,Jamnagar,Junagadh,Anand,Nadiad,Bharuch,Ankleshwar,Mehsana,Morbi,Navsari,Vapi,Valsad,Bhuj,Gandhidham,Porbandar,Surendranagar,Godhra,Palanpur,Patan,Amreli|Haryana:Gurugram,Faridabad,Panipat,Ambala,Karnal,Hisar,Rohtak,Sonipat,Yamunanagar,Panchkula|Himachal Pradesh:Shimla,Dharamshala,Solan,Mandi,Kullu,Manali|Jammu and Kashmir:Srinagar,Jammu,Anantnag,Baramulla|Jharkhand:Ranchi,Jamshedpur,Dhanbad,Bokaro,Hazaribagh,Deoghar|Karnataka:Bengaluru,Mysuru,Hubballi,Mangaluru,Belagavi,Kalaburagi,Davangere,Ballari,Shivamogga,Udupi|Kerala:Thiruvananthapuram,Kochi,Kozhikode,Thrissur,Kollam,Kannur,Alappuzha,Palakkad,Kottayam|Ladakh:Leh,Kargil|Lakshadweep:Kavaratti|Madhya Pradesh:Indore,Bhopal,Jabalpur,Gwalior,Ujjain,Sagar,Rewa,Satna,Ratlam|Maharashtra:Mumbai,Pune,Nagpur,Nashik,Thane,Aurangabad,Solapur,Kolhapur,Amravati,Navi Mumbai,Pimpri-Chinchwad,Nanded,Sangli|Manipur:Imphal,Thoubal,Churachandpur|Meghalaya:Shillong,Tura,Jowai|Mizoram:Aizawl,Lunglei,Champhai|Nagaland:Kohima,Dimapur,Mokokchung|Odisha:Bhubaneswar,Cuttack,Rourkela,Berhampur,Sambalpur,Puri|Puducherry:Puducherry,Karaikal|Punjab:Ludhiana,Amritsar,Jalandhar,Patiala,Bathinda,Mohali,Pathankot|Rajasthan:Jaipur,Jodhpur,Udaipur,Kota,Ajmer,Bikaner,Alwar,Bhilwara,Sikar,Pushkar|Sikkim:Gangtok,Namchi,Pelling|Tamil Nadu:Chennai,Coimbatore,Madurai,Tiruchirappalli,Salem,Tiruppur,Erode,Vellore,Tirunelveli,Thanjavur|Telangana:Hyderabad,Secunderabad,Warangal,Nizamabad,Karimnagar,Khammam|Tripura:Agartala,Dharmanagar,Udaipur (Tripura)|Uttar Pradesh:Lucknow,Kanpur,Varanasi,Agra,Prayagraj,Ghaziabad,Noida,Meerut,Bareilly,Aligarh,Moradabad,Gorakhpur,Mathura,Jhansi|Uttarakhand:Dehradun,Haridwar,Rishikesh,Haldwani,Roorkee,Nainital|West Bengal:Kolkata,Howrah,Durgapur,Siliguri,Asansol,Bardhaman,Kharagpur').split('|').forEach(r=>{const i=r.indexOf(':');INDIA[r.slice(0,i)]=r.slice(i+1).split(',')});
+(function(){const f=$('ship').elements,sSel=f.state,cSel=f.citysel;
+ Object.keys(INDIA).forEach(s=>sSel.add(new Option(s,s)));
+ sSel.onchange=()=>{cSel.length=0;f.city.value='';$('cityOtherW').hidden=true;if(!sSel.value){cSel.add(new Option('Select state first',''));return}cSel.add(new Option('Select city',''));INDIA[sSel.value].forEach(c=>cSel.add(new Option(c,c)));cSel.add(new Option('Other (type your city)','__other'))};
+ cSel.onchange=()=>{if(cSel.value==='__other'){f.city.value='';$('cityOtherW').hidden=false;f.city.focus()}else{$('cityOtherW').hidden=true;f.city.value=cSel.value}};
+})();
+$('ship').elements.pin.addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)});
+if(ORDER_KEY)$('checkout').textContent='Place order';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let lastOrder=null;
+const invLogo=new Image();invLogo.src='img/invlogo.jpg';
+function downloadBill(share){
+ const o=lastOrder;if(!o)return;
+ const W=794,ROW=46,extra=Math.max(0,o.items.length-4)*ROW,H=1123+extra;
+ const c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.scale(2,2);
+ const BR='#5c3820',MU='#7a5c48',GD='#c49a6c',BG='#f3ebe3',LN='#e3d4c5',F='Arial,Helvetica,sans-serif';
+ const T=(t,px,py,font,col,al)=>{x.font=font;x.fillStyle=col;x.textAlign=al||'left';x.fillText(t,px,py);x.textAlign='left'};
+ const wrap=(t,w,font)=>{x.font=font;const out=[];let l='';String(t).split(' ').forEach(wd=>{const tt=l?l+' '+wd:wd;if(x.measureText(tt).width>w&&l){out.push(l);l=wd}else l=tt});if(l)out.push(l);return out};
+ const d=o.date,dd=String(d.getDate()).padStart(2,'0')+' / '+String(d.getMonth()+1).padStart(2,'0')+' / '+d.getFullYear();
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);
+ // logo + business details
+ x.fillStyle=BG;x.fillRect(48,48,300,165);
+ if(invLogo.complete&&invLogo.naturalWidth){try{x.drawImage(invLogo,48,48,300,165)}catch(e){}}
+ else T('SOL.16',70,150,'600 54px Georgia,serif',BR);
+ T('INVOICE',746,92,'700 34px '+F,BR,'right');
+ T('SOL.16',746,122,'700 13px '+F,MU,'right');
+ [['Luxury Candles & Gifting'],['Town House 24, Alembic West, Gorwa'],['Vadodara, Gujarat'],['Phone: +91 70163 16947'],['sol16-candles.vercel.app']].forEach((r,k)=>T(r[0],746,142+k*19,'13px '+F,MU,'right'));
+ x.fillStyle=GD;x.fillRect(48,246,698,2);
+ // meta boxes
+ x.fillStyle=BG;x.fillRect(48,268,698,68);x.strokeStyle=LN;x.lineWidth=1;x.strokeRect(48.5,268.5,697,68);
+ const mw=698/4,invNo='SOL16-INV-'+o.no.replace(/\D/g,''),due=o.pay==='cod'?'On delivery':dd;
+ [['Invoice No.',invNo],['Invoice Date',dd],['Due Date',due],['Order ID',o.no]].forEach((m,k)=>{const px=48+k*mw+12;if(k){x.fillStyle=LN;x.fillRect(48+k*mw,268,1,68)}T(m[0],px,294,'700 12.5px '+F,BR);T(m[1],px,316,'12.5px '+F,MU)});
+ // bill / ship
+ x.strokeStyle=LN;x.strokeRect(48.5,356.5,697,150);x.fillStyle=LN;x.fillRect(397,356,1,150);
+ const addr=o.addr+', '+o.city+', '+o.state+' - '+o.pin;
+ const block=(px,title,l1,l2,l3)=>{T(title,px,382,'700 12.5px '+F,BR);T(l1+': '+o.name,px,404,'12.5px '+F,MU);T('Phone: '+o.phone,px,424,'12.5px '+F,MU);if(o.email)T('Email: '+o.email,px,444,'12.5px '+F,MU);wrap(l3+': '+addr,330,'12.5px '+F).slice(0,3).forEach((t,k)=>T(t,px,(o.email?464:444)+k*19,'12.5px '+F,MU))};
+ block(60,'BILL TO','Customer name','','Billing address');block(409,'SHIP TO','Recipient name','','Shipping address');
+ // table
+ let y=526;x.fillStyle=BR;x.fillRect(48,y,698,40);
+ T('#',62,y+25,'700 12.5px '+F,'#fff');T('Product / Description',104,y+25,'700 12.5px '+F,'#fff');T('Qty',470,y+25,'700 12.5px '+F,'#fff','center');T('Unit Price',514,y+25,'700 12.5px '+F,'#fff');T('Amount',634,y+25,'700 12.5px '+F,'#fff');
+ y+=40;
+ o.items.forEach((i,k)=>{x.fillStyle=k%2?'#f6efe8':'#fff';x.fillRect(48,y,698,ROW);x.strokeStyle=LN;x.strokeRect(48.5,y+.5,697,ROW);const my=y+ROW/2+5;
+  T(String(k+1),62,my,'12.5px '+F,'#222');T(i.name,104,my,'13px '+F,'#111');T(String(i.qty),470,my,'13px '+F,'#111','center');T(fmt(i.price),514,my,'13px '+F,'#111');T(fmt(i.price*i.qty),634,my,'13px '+F,'#111');y+=ROW});
+ // payment + totals
+ y+=28;const py=y;
+ const pm=o.pay==='cod'?'Cash on delivery':o.pay==='online'?'Card / online':'UPI',ps=o.pay==='cod'?'Pending (pay on delivery)':'Pending';
+ T('Payment method:',60,py,'700 12.5px '+F,BR);T(pm,170,py,'12.5px '+F,MU);
+ T('Payment status:',60,py+20,'700 12.5px '+F,BR);T(ps,170,py+20,'12.5px '+F,MU);
+ T('Notes:',60,py+40,'700 12.5px '+F,BR);T('Thank you for shopping with SOL.16.',108,py+40,'12.5px '+F,MU);
+ [['Subtotal',fmt(o.total)],['Discount',fmt(0)],['Shipping','To be confirmed'],['Tax / GST (if applicable)','-']].forEach((r,k)=>{const ry=py+4+k*34;T(r[0],424,ry,'13px '+F,MU);T(r[1],730,ry,'13px '+F,MU,'right')});
+ x.fillStyle=GD;x.fillRect(416,py+112,330,1.5);
+ T('GRAND TOTAL',424,py+142,'700 16px '+F,BR);T(fmt(o.total),730,py+142,'700 16px '+F,BR,'right');
+ // footer
+ const fy=Math.max(py+200,H-130);x.fillStyle=LN;x.fillRect(48,fy,698,1);
+ T('Thank you for choosing SOL.16.',60,fy+28,'700 12.5px '+F,BR);T('| sol16-candles.vercel.app | @sol.16candles',272,fy+28,'12.5px '+F,MU);
+ T('This is a computer-generated invoice. Please retain it for your records. Shipping charges, if any, are confirmed separately.',60,fy+50,'11.5px '+F,MU);
+ const bin=atob(c.toDataURL('image/jpeg',0.92).split(',')[1]),img=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)img[k]=bin.charCodeAt(k);
+ const pw=595,ph=Math.round(595*H/W),enc=new TextEncoder(),parts=[],offs=[];let len=0;
+ const add=u=>{parts.push(u);len+=u.length},addS=s=>add(enc.encode(s));
+ const obj=(n,body)=>{offs[n]=len;addS(n+' 0 obj\n'+body+'\nendobj\n')};
+ addS('%PDF-1.4\n');
+ obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+ obj(3,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Contents 4 0 R/Resources<</XObject<</Im0 5 0 R>>>>>>`);
+ const cs=`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;obj(4,`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`);
+ offs[5]=len;addS(`5 0 obj\n<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>\nstream\n`);add(img);addS('\nendstream\nendobj\n');
+ const xr=len;let t='xref\n0 6\n0000000000 65535 f \n';for(let n=1;n<=5;n++)t+=String(offs[n]).padStart(10,'0')+' 00000 n \n';
+ addS(t+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
+ const blob=new Blob(parts,{type:'application/pdf'}),fname=o.no+'-invoice.pdf';
+ if(share&&navigator.canShare){try{const file=new File([blob],fname,{type:'application/pdf'});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Sol.16 Candles invoice'}).catch(()=>{});return}}catch(e){}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function showThanks(){
+ const o=lastOrder;if(!o)return;drawer(false);
+ const cols=['#b88a5c','#5e3a22','#f2b8b0','#1f8f4e','#f4c27a'];
+ let c='';for(let k=0;k<44;k++)c+=`<i style="left:${Math.random()*100}%;background:${cols[k%5]};animation-duration:${2.4+Math.random()*2}s;animation-delay:${Math.random()*1.2}s"></i>`;
+ $('thanks').innerHTML=`<div class="confetti">${c}</div><div class="tbox"><svg class="tick" viewBox="0 0 56 56" width="84" height="84" aria-hidden="true"><circle cx="28" cy="28" r="26.5"/><path d="M16 29l8 8 16-17"/></svg><h2>Thank you, ${esc(o.name.split(' ')[0])}!</h2><p>Your order <b>${esc(o.no)}</b> has been placed.</p><p>Total: <b>${fmt(o.total)}</b></p><div class="bprev"><b>Your invoice</b><table>${o.items.map(i=>`<tr><td>${esc(i.name)}</td><td>×${i.qty}</td><td>${fmt(i.price*i.qty)}</td></tr>`).join('')}<tr class="t"><td colspan="2">Total</td><td>${fmt(o.total)}</td></tr></table><p>Deliver to: ${esc(o.addr)}, ${esc(o.city)}, ${esc(o.state)} - ${esc(o.pin)}</p></div><p>We will contact you to confirm.</p><div class="ctas" style="justify-content:center;margin-top:1rem"><button class="btn btn-dark" data-dl="1">Download invoice</button><button class="btn btn-line" data-dl="share">Share invoice</button><button class="btn btn-line" id="thanksClose">Close</button></div></div>`;
+ $('thanks').hidden=false;
+ $('thanksClose').onclick=()=>{$('thanks').hidden=true};
+ 
+}
+function printBill(){
+ const o=lastOrder;if(!o)return;
+ const rows=o.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${fmt(i.price)}</td><td>${fmt(i.price*i.qty)}</td></tr>`).join('');
+ const payTxt=o.pay==='cod'?'Cash on delivery':o.pay==='online'?'Card / online':'UPI';
+ $('bill').innerHTML=`<h1>Sol.16 Candles</h1><p class="bsub">Natural soy candles · Town House 24, Alembic West, Gorwa, Vadodara, Gujarat · +91 70163 16947</p><h2>Order bill</h2><div class="bmeta"><span>Order no: <b>${esc(o.no)}</b></span><span>Date: ${o.date.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</span></div><p><b>Bill to:</b><br>${esc(o.name)}<br>${esc(o.addr)}<br>${esc(o.city)} - ${esc(o.pin)}<br>Phone: ${esc(o.phone)}</p><table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody>${rows}<tr class="btot"><td colspan="3">Total</td><td>${fmt(o.total)}</td></tr></tbody></table><p>Payment: ${payTxt}</p><p class="bnote">Delivery charges, if any, are confirmed separately. This is an order bill. Thank you for shopping with Sol.16 Candles!</p>`;
+ try{window.print()}catch(e){}
+}
+try{const lo=JSON.parse(localStorage.getItem('sol16last')||'null');if(lo){$('trkNo').value=lo.no;$('trkPhone').value=lo.phone}}catch(e){}
+$('trackForm').onsubmit=e=>{
+ e.preventDefault();const no=$('trkNo').value.trim().toUpperCase(),ph=$('trkPhone').value.trim();
+ if(!no||!ph){$('trkErr').textContent='Please enter your order number and phone number.';return}
+ $('trkErr').textContent='';
+ const m=`Hi Sol.16 Candles! Please update me on my order.\nOrder number: ${no}\nPhone: ${ph}`;
+ const done=()=>{$('trkRes').hidden=false;$('trkMsg').innerHTML=`Request received for order <b>${esc(no)}</b>. We will update you on ${esc(ph)}.`};
+ if(!ORDER_KEY){window.open(wa(m),'_blank','noopener');done();return}
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:ORDER_KEY,subject:'Order status request '+no+' - Sol.16 Candles',from_name:'Sol.16 Candles website',name:'Track order',phone:ph,message:m})})
+  .then(r=>r.json()).then(j=>{if(!j.success)throw new Error('fail');done()})
+  .catch(()=>{$('trkErr').innerHTML='Sorry, could not send. Please call <a href="tel:+917016316947">+91 70163 16947</a>.'});
+};
 let rating=0;
 $('revItem').innerHTML=PRODUCTS.map(p=>`<option>${p.name}</option>`).join('')+'<option>Custom order</option>';
 function stars(){$('stars').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${n===rating}" aria-label="${n} star${n>1?'s':''}" class="${n<=rating?'on':''}" data-star="${n}">★</button>`).join('')}
@@ -553,18 +826,93 @@ $('customForm').onsubmit=e=>{
  if(f.msg.value.trim())m.push(`Details: ${f.msg.value.trim()}`);
  window.open(wa(m.join('\n')),'_blank','noopener');
 };
-$('checkout').onclick=()=>{
+$('enqItem').innerHTML='<option>General question</option>'+PRODUCTS.map(p=>`<option>${p.name}</option>`).join('')+'<option>Custom / bulk order</option>';
+$('enqForm').onsubmit=e=>{
+ e.preventDefault();const f=e.target.elements;
+ if(!f.name.value.trim()){$('enqErr').textContent='Please add your name.';f.name.focus();return}
+ if(!f.msg.value.trim()){$('enqErr').textContent='Please write your question.';f.msg.focus();return}
+ $('enqErr').textContent='';
+ const m=[`Hi Sol.16 Candles! I have an enquiry.`,`Name: ${f.name.value.trim()}`];
+ if(f.phone.value.trim())m.push(`Phone: ${f.phone.value.trim()}`);
+ m.push(`About: ${f.item.value}`,`Question: ${f.msg.value.trim()}`);
+ window.open(wa(m.join('\n')),'_blank','noopener');
+};
+['input','change'].forEach(ev=>$('ship').addEventListener(ev,e=>{const w=e.target.closest&&e.target.closest('.fld');if(w)w.classList.remove('bad','inv')}));
+const PINMAP={'Andaman and Nicobar Islands':['744'],'Andhra Pradesh':['51','52','53'],'Arunachal Pradesh':['790','791','792'],'Assam':['78'],'Bihar':['80','84','85','811','812','813','821','822','823','824','825'],'Chandigarh':['160'],'Chhattisgarh':['49'],'Dadra and Nagar Haveli and Daman and Diu':['396','362'],'Delhi':['11'],'Goa':['403'],'Gujarat':['36','37','38','39'],'Haryana':['12','13'],'Himachal Pradesh':['17'],'Jammu and Kashmir':['18','19'],'Jharkhand':['814','815','816','826','827','828','829','83'],'Karnataka':['56','57','58','59'],'Kerala':['67','68','69'],'Ladakh':['194'],'Lakshadweep':['682'],'Madhya Pradesh':['45','46','47','48'],'Maharashtra':['40','41','42','43','44'],'Manipur':['795'],'Meghalaya':['793','794'],'Mizoram':['796'],'Nagaland':['797','798'],'Odisha':['75','76','77'],'Puducherry':['605','533','673','609'],'Punjab':['14','15'],'Rajasthan':['30','31','32','33','34'],'Sikkim':['737'],'Tamil Nadu':['60','61','62','63','64'],'Telangana':['50'],'Tripura':['799'],'Uttar Pradesh':['20','21','22','23','24','25','26','27','28'],'Uttarakhand':['244','246','247','248','249','262','263'],'West Bengal':['70','71','72','73','74']};
+function pinOk(st,pin){const a=PINMAP[st];return !a||a.some(x=>pin.indexOf(x)===0)}
+let PD=null;
+const nrm=s=>String(s||'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+const wIn=(h,n)=>(' '+h+' ').indexOf(' '+n+' ')>-1;
+async function loadPD(){if(PD)return PD;for(let i=0;i<2&&!PD;i++){try{const r=await fetch('pindata.json');if(!r.ok)throw 0;PD=await r.json()}catch(e){PD=null}}return PD}
+function cityRec(city,rec){const c=nrm(city);if(!c)return false;const ns=[c].concat(PD.a[c]||[]);const ds=rec[1]?rec[1].split('|'):[],os=rec[2]?rec[2].split('|'):[];return ns.some(n=>ds.some(d=>d===n||wIn(d,n))||os.some(o=>o===n||o.indexOf(n+' ')===0))}
+var AIDX;
+async function fillArea(){const f=$('ship').elements,w=$('areaW'),s=f.area,pin=f.pin.value.trim();s.length=0;w.hidden=true;if(!/^\d{6}$/.test(pin))return;await loadPD();if(!PD||!PD.p[pin])return;const rec=PD.p[pin];const os=[...new Set(rec[2].split('|').filter(Boolean))];if(!os.length)os.push(rec[1].split('|')[0]);s.add(new Option('Select your area',''));os.forEach(o=>s.add(new Option(o.replace(/\b\w/g,x=>x.toUpperCase()),o)));if(os.length===1)s.value=os[0];w.hidden=false}
+$('ship').elements.pin.addEventListener('input',fillArea);
+$('checkout').onclick=async()=>{
+ if($('ship').hidden){$('ship').hidden=false;$('checkout').textContent='Confirm & place order';$('note').textContent='Please add your delivery details to finish your order.';$('ship').scrollIntoView({behavior:'smooth',block:'start'});return}
  const f=$('ship').elements;
- const miss=[['name','your name'],['phone','a phone number'],['addr','the delivery address'],['city','city & pincode']].filter(([k])=>!f[k].value.trim());
- if(miss.length){$('shipErr').textContent='Please add '+miss.map(x=>x[1]).join(', ')+'.';f[miss[0][0]].focus();return}
+ const orderNo='SOL16-'+Date.now().toString().slice(-6);
+ const fl=el=>el.closest('.fld');
+ const clr=()=>$('ship').querySelectorAll('.fld.bad').forEach(x=>x.classList.remove('bad','inv'));
+ const bad=(el,msg)=>{const w=fl(el);w.classList.add('bad');if(msg){w.classList.add('inv');w.dataset.msg=msg}};
+ clr();
+ const cityEl=$('cityOtherW').hidden?f.citysel:f.city;
+ const miss=[['name','your name',f.name],['phone','a phone number',f.phone],['addr','the delivery address',f.addr],['state','your state',f.state],['city','your city',cityEl],['pin','a PIN code',f.pin]].filter(([k])=>!f[k].value.trim());
+ if(miss.length){miss.forEach(x=>bad(x[2]));$('shipErr').textContent='Please fill the fields marked in red.';miss[0][2].focus();miss[0][2].scrollIntoView({behavior:'smooth',block:'center'});return}
+ {const w=f.name.value.trim().split(/\s+/);if(w.length<2||!w.every(x=>/^[A-Za-zऀ-෿][A-Za-zऀ-෿.'’-]*$/.test(x))||w[w.length-1].replace(/[.'’-]/g,'').length<2){bad(f.name,'Enter your full name with surname');$('shipErr').textContent='Please enter your full name with surname (letters only), e.g. Sonal Luna.';f.name.focus();return}}
+ if(!/^(?:\+?91|0)?[6-9]\d{9}$/.test(f.phone.value.replace(/[\s-]/g,''))){bad(f.phone,'Enter a valid 10-digit mobile number');$('shipErr').textContent='Please enter a valid 10-digit mobile number.';f.phone.focus();return}
+ if(f.email.value.trim()&&!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(f.email.value.trim())){bad(f.email,'Please enter a valid email');$('shipErr').textContent='Please enter a valid email address.';f.email.focus();return}
+ if(/^[\d\s\-]+$/.test(f.city.value.trim())||!/[A-Za-zऀ-૿]/.test(f.city.value)){bad(f.city,'Enter your city name, not the PIN');$('shipErr').textContent='Please enter your city name, not the PIN code.';f.city.focus();return}
+ if(!/^\d{6}$/.test(f.pin.value.trim())){bad(f.pin,'PIN code must be 6 digits');$('shipErr').textContent='PIN code must be 6 digits.';f.pin.focus();return}
+const cbtn=$('checkout'),cl=cbtn.textContent;cbtn.disabled=true;cbtn.textContent='Checking details…';
+ await loadPD();
+ cbtn.disabled=false;cbtn.textContent=cl;
+ if(!PD){bad(f.pin,'Could not check this PIN code');$('shipErr').textContent='We could not verify your PIN code right now. Please check your internet connection and try again.';return}
+ const pin0=f.pin.value.trim(),rec=PD.p[pin0];
+ if(!rec){bad(f.pin,'This PIN code does not exist');$('shipErr').textContent='PIN code '+pin0+' does not exist. Please check it.';f.pin.focus();return}
+ if(rec[0]>=0&&PD.s[rec[0]]!==f.state.value){bad(f.pin,'This PIN is not in '+f.state.value);bad(f.state);fl(f.state).classList.add('inv');fl(f.state).dataset.msg='Check state or PIN code';$('shipErr').textContent='PIN code '+pin0+' belongs to '+PD.s[rec[0]]+', not '+f.state.value+'. Please check your state and PIN code.';f.pin.focus();return}
+ if(!cityRec(f.city.value,rec)){const dn=(rec[1]||'').split('|')[0].replace(/\b\w/g,x=>x.toUpperCase());bad(f.pin,'This PIN is not for '+f.city.value);fl(cityEl).classList.add('bad','inv');fl(cityEl).dataset.msg='Check city or PIN code';$('shipErr').textContent='PIN code '+pin0+' is for '+dn+(rec[0]>=0?', '+PD.s[rec[0]]:'')+', not '+f.city.value+'. Please check your city and PIN code.';f.pin.focus();return}
+ {const addr=f.addr.value.trim(),cityName=f.city.value.trim(),pin=pin0;
+  const ab=m=>{bad(f.addr,m);$('shipErr').textContent=m;f.addr.focus();f.addr.scrollIntoView({behavior:'smooth',block:'center'})};
+  if(addr.length<10||!/[A-Za-zऀ-෿]{3}/.test(addr)){ab('Please write your full address (house no, street, area, city, PIN code).');return}
+  const nums=addr.match(/(?<!\d)\d{6}(?!\d)/g)||[];
+  if(!nums.includes(pin)){ab('Please write the PIN code '+pin+' in your address too.');return}
+  if(nums.some(x=>x!==pin)){ab('Your address has a different PIN code. It must be '+pin+' only.');return}
+  const an=nrm(addr),c0=nrm(cityName),cn=[c0].concat(PD.a[c0]||[]);
+  const dn=(rec[1]?rec[1].split('|'):[]),on=(rec[2]?rec[2].split('|'):[]);
+  const hasCity=cn.some(x=>x.length>=3&&wIn(an,x))||dn.some(d=>d.length>=4&&wIn(an,d))||on.some(o=>o.length>=4&&wIn(an,o));
+  if(!hasCity){ab('Your address must be in '+cityName+'. Please write the city name ('+cityName+') in your address.');return}
+  const ar=f.area.value;
+  if(!ar){bad(f.area);$('shipErr').textContent='Please select your area for PIN code '+pin+'.';f.area.focus();return}
+  if(!wIn(an,ar)){ab('Please write your area ('+f.area.options[f.area.selectedIndex].text+') in your address, as per PIN code '+pin+'.');return}
+  if(!window.AIDX){AIDX=new Map();for(const q in PD.p){for(const o of new Set(PD.p[q][2].split('|'))){if(o.length<5)continue;let s=AIDX.get(o);if(!s)AIDX.set(o,s=[]);s.push(q)}}}
+  const GEN=/^(road|nagar|colony|market|station|society|park|bazar|bazaar|chowk|camp|sector|city|town|village|post|office|main|east|west|north|south|new|old|gate|circle|area|bus stand|industrial estate)$/;
+  const own=new Set(cn.concat(dn));
+  let clash=null;
+  AIDX.forEach((qs,o)=>{if(clash||own.has(o)||GEN.test(o)||qs.indexOf(pin)>-1||!wIn(an,o))return;if(qs.every(q=>PD.p[q][0]===rec[0]))clash=[o,qs[0]]});
+  if(clash){ab('“'+clash[0].replace(/\b\w/g,x=>x.toUpperCase())+'” belongs to PIN code '+clash[1]+', not '+pin+'. Please check your address and PIN code.');return}}
  $('shipErr').textContent='';
  const list=ids();let total=0;
  const lines=list.map(id=>{const p=PRODUCTS.find(x=>x.id===id);total+=p.price*cart[id];return `• ${p.name} × ${cart[id]} – ${fmt(p.price*cart[id])}`});
- let msg=`Hi Sol.16 Candles! I’d like to order:\n${lines.join('\n')}\nSubtotal: ${fmt(total)}\n\nName: ${f.name.value.trim()}\nPhone: ${f.phone.value.trim()}\nAddress: ${f.addr.value.trim()}\nCity & pincode: ${f.city.value.trim()}`;
+ let msg=`Hi Sol.16 Candles! I’d like to order:\n${lines.join('\n')}\nSubtotal: ${fmt(total)}\n\nName: ${f.name.value.trim()}\nPhone: ${f.phone.value.trim()}${f.email.value.trim()?'\nEmail: '+f.email.value.trim():''}\nAddress: ${f.addr.value.trim()}\nCity: ${f.city.value.trim()}\nState: ${f.state.value}\nPIN code: ${f.pin.value.trim()}`;
  if(f.gift.value.trim())msg+=`\nGift message: ${f.gift.value.trim()}`;
+ const pm=f.pay.value;
+ msg+=`\nOrder number: ${orderNo}`;
+ msg+=`\nPayment: ${pm==='cod'?'Cash on delivery':pm==='online'?'Card / online (please send payment link)':'UPI (I will pay and send the screenshot)'}`;
  const url=wa(msg);
- $('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Open WhatsApp</a> if it didn’t open.`;
- window.open(url,'_blank','noopener');
+ lastOrder={no:orderNo,date:new Date(),items:list.map(id=>{const p=PRODUCTS.find(x=>x.id===id);return{name:p.name,qty:cart[id],price:p.price}}),total:total,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),addr:f.addr.value.trim(),city:f.city.value.trim(),state:f.state.value,pin:f.pin.value.trim(),pay:pm};
+ let extra='';
+ if(pm==='upi'&&UPI_ID)extra=`<br>Pay ${fmt(total)} to UPI ID <b>${UPI_ID}</b> · <a href="upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=Sol.16%20Candles&am=${total}&cu=INR">Open UPI app</a>`;
+ if(pm==='online'&&ONLINE_PAY_URL)extra=`<br><a href="${ONLINE_PAY_URL}" target="_blank" rel="noopener">Pay online (${fmt(total)})</a>`;
+ if(pm==='cod')extra='<br>Pay in cash on delivery.';
+ $('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Open WhatsApp</a> if it didn’t open.${extra}`;
+ if(!ORDER_KEY){window.open(url,'_blank','noopener');$('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Tap here to send it on WhatsApp</a> if it did not open.${extra}<br><button type="button" class="btn btn-line" data-dl="1" style="margin-top:.6rem;padding:.6rem 1.1rem">Download bill (PDF)</button>`;showThanks();return}
+ const btn=$('checkout');btn.disabled=true;btn.textContent='Placing order…';$('note').textContent='Sending your order…';
+ const phone=f.phone.value.trim();
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:ORDER_KEY,subject:'New order '+orderNo+' - Sol.16 Candles',from_name:'Sol.16 Candles website',name:f.name.value.trim(),phone:phone,email:f.email.value.trim()||undefined,message:'Order '+orderNo+'\n'+msg})})
+  .then(r=>r.json()).then(j=>{if(!j.success)throw new Error('fail');cart={};render();$('ship').hidden=true;$('trkNo').value=orderNo;$('trkPhone').value=phone;try{localStorage.setItem('sol16last',JSON.stringify({no:orderNo,phone:phone}))}catch(e){};$('note').innerHTML=`✓ Order placed! Your order number is <b>${orderNo}</b>. We will contact you on ${esc(phone)} to confirm.${extra}<br><button type="button" class="btn btn-line" data-dl="1" style="margin-top:.6rem;padding:.6rem 1.1rem">Download bill (PDF)</button>`;showThanks()})
+  .catch(()=>{$('note').innerHTML=`Sorry, your order could not be sent. Please try again, or call us on <a href="tel:+917016316947">+91 70163 16947</a>.`})
+  .finally(()=>{btn.textContent=$('ship').hidden?'Place order':'Confirm & place order';btn.disabled=!ids().length});
 };
 let io;
 function observe(){
@@ -573,6 +921,9 @@ function observe(){
  io=io||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
  els.forEach(x=>io.observe(x));
 }
+const progBar=$('progBar');
+function prog(){const h=document.documentElement,m=h.scrollHeight-h.clientHeight;progBar.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+'%'}
+addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
 filters();grid();render();observe();
 </script>
 </body>
