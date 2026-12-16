@@ -304,6 +304,7 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 .fld[hidden]{display:none}
 
 /* more design */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.7rem 0 .2rem}.opts label{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.opts select{display:block;width:100%;margin-top:.25rem;padding:.55rem .5rem;border:1px solid var(--line);border-radius:10px;background:var(--cream,#f7f1ea);font:500 .85rem var(--sans);color:var(--ink,#3b2416);text-transform:none;letter-spacing:0}
 .stats{background:linear-gradient(135deg,#5e3a22,#7a4a2c);color:var(--cream,#f7f1ea);padding:3.2rem var(--pad);position:relative;overflow:hidden}
 .stats::before,.stats::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(232,160,60,.28),transparent 65%);animation:drift 14s ease-in-out infinite alternate}
 .stats::before{left:-90px;top:-120px}.stats::after{right:-80px;bottom:-140px;animation-delay:-6s}
@@ -589,7 +590,7 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 </main>
 
 <section class="stats" id="stats" aria-label="Sol.16 in numbers"><ul>
-  <li><b data-to="12" data-pre="">0</b><span>Handmade candles</span></li>
+  <li><b data-to="13" data-pre="">0</b><span>Handmade candles</span></li>
   <li><b data-to="3" data-pre="">0</b><span>Collections</span></li>
   <li><b data-to="299" data-pre="₹">0</b><span>Starting price</span></li>
   <li><b data-to="1" data-pre="">0</b><span>Home town: Vadodara</span></li>
@@ -657,6 +658,7 @@ const PRODUCTS=[
  {id:'p9',isNew:true,name:'Sculptural Pillar',fam:'Sculptural',price:549,tint:'#f1e0e0',fit:'contain',imgs:['img/p9a.jpg','img/p9b.jpg'],desc:'A tall ribbed pillar candle with a fluted base. Shown in yellow and coral.'},
  {id:'p10',isNew:true,name:'Bubble Cube',fam:'Sculptural',price:299,tint:'#ece8e2',fit:'contain',imgs:['img/p10.jpg'],desc:'A cube candle made of rounded bubbles. Shown in coral and green.'},
  {id:'p11',name:'Cactus Candle',fam:'Sculptural',price:349,tint:'#ece8e2',fit:'contain',imgs:['img/p11.jpg'],desc:'A ribbed cactus-shaped candle.'},
+ {id:'p13',isNew:true,name:'Dawn Pillars',fam:'Sculptural',price:699,tint:'#eadfd3',imgs:['img/p13.jpg'],desc:'Tall ribbed pillar candle with a fluted base, in two sizes. The photo shows sandstone; also available in red and white.',opts:{size:[{n:'Small 20.1 cm',price:699},{n:'Medium 25.1 cm',price:799}],color:['Red','White','Sandstone']}},
  {id:'p12',name:'Fluted Pillar',fam:'Sculptural',price:349,tint:'#ece8e2',fit:'contain',imgs:['img/p12.jpg'],desc:'A short ribbed pillar candle with a pointed top. Shown in orange and blue.'}
 ];
 const $=id=>document.getElementById(id);
@@ -673,24 +675,28 @@ const stk=p=>({low:['low','Only a few left'],out:['out','Sold out']}[p.stock]||[
 $('fcats').innerHTML=fams.slice(1).map(f=>`<li><a href="#shop" data-f="${f}">${f}</a></li>`).join('');
 
 function filters(){$('filters').innerHTML=fams.map(f=>`<button class="chip" aria-pressed="${f===fam}" data-f="${f}">${f}</button>`).join('')}
+function optsHtml(p){if(!p.opts)return '';return `<div class="opts"><label>Size<select data-opt="size">${p.opts.size.map((s,i)=>`<option value="${i}">${s.n}</option>`).join('')}</select></label><label>Colour<select data-opt="color">${p.opts.color.map(c=>`<option>${c}</option>`).join('')}</select></label></div>`}
+function getP(id){const a=String(id).split('~'),p=PRODUCTS.find(x=>x.id===a[0]);if(!p)return null;if(a.length<3)return p;const s=p.opts&&p.opts.size[a[1]];if(!s||!p.opts.color.includes(a[2]))return null;return Object.assign({},p,{id:id,name:p.name+' ('+s.n+', '+a[2]+')',price:s.price})}
+function vkey(base,scope){const p=PRODUCTS.find(x=>x.id===base);if(!p||!p.opts||!scope)return base;return base+'~'+scope.querySelector('[data-opt=size]').value+'~'+scope.querySelector('[data-opt=color]').value}
+document.addEventListener('change',e=>{const o=e.target.closest&&e.target.closest('[data-opt]');if(!o)return;const sc=o.closest('.card,.qvb');if(!sc)return;const k=vkey(sc.dataset.pid,sc),p=getP(k);if(!p)return;const pr=sc.querySelector('.price');if(pr&&pr.firstChild)pr.firstChild.nodeValue=fmt(p.price);const qa=sc.querySelector('[data-qadd]');if(qa)qa.textContent='Add to cart \u00b7 '+fmt(p.price)});
 function grid(){
  let list=PRODUCTS.filter(p=>fam==='All'||p.fam===fam||(fam==='New arrivals'&&p.isNew));if(sort)list=[...list].sort((a,b)=>sort==='lo'?a.price-b.price:b.price-a.price);
  $('grid').innerHTML=list.map(p=>{
   const i=slide[p.id]||0,n=p.imgs.length,[sc,st]=stk(p),out=p.stock==='out';
-  return `<article class="card">
+  return `<article class="card" data-pid="${p.id}">
   <div class="pic" style="--tint:${p.tint}"><img src="${p.imgs[i]}" alt="${p.name} candle" data-qv="${p.id}" loading="lazy" style="object-fit:${p.fit||'cover'}">
    <span class="tag">${p.fam}</span>${p.isNew?'<span class="new">New</span>':''}
    ${n>1?`<div class="dots"><button data-prev="${p.id}" aria-label="Previous photo">‹</button><button data-next="${p.id}" aria-label="Next photo">›</button></div>`:''}</div>
-  <div class="info"><h3><a href="#" data-qv="${p.id}" style="text-decoration:none">${p.name}</a></h3><p>${p.desc}</p>
-   <div class="row"><span class="price">${fmt(p.price)}<small class="stk ${sc}">${st}</small></span><button class="add" data-add="${p.id}" ${out?'disabled':''}>${out?'Sold out':'Add to cart'}</button></div></div>
+  <div class="info"><h3><a href="#" data-qv="${p.id}" style="text-decoration:none">${p.name}</a></h3><p>${p.desc}</p>${optsHtml(p)}
+   <div class="row"><span class="price">${p.opts?'From ':''}${fmt(p.price)}<small class="stk ${sc}">${st}</small></span><button class="add" data-add="${p.id}" ${out?'disabled':''}>${out?'Sold out':'Add to cart'}</button></div></div>
  </article>`}).join('');
 }
-function ids(){return Object.keys(cart).filter(id=>cart[id]>0&&PRODUCTS.some(p=>p.id===id))}
+function ids(){return Object.keys(cart).filter(id=>cart[id]>0&&getP(id))}
 function render(){
  const list=ids();let total=0;
  $('count').textContent=list.reduce((s,id)=>s+cart[id],0);
  $('items').innerHTML=list.length?list.map(id=>{
-  const p=PRODUCTS.find(x=>x.id===id);total+=p.price*cart[id];
+  const p=getP(id);total+=p.price*cart[id];
   return `<div class="line"><img src="${p.imgs[0]}" alt=""><div><b>${p.name}</b>
    <div class="qty"><button data-d="-1" data-id="${id}" aria-label="Remove one">−</button><span>${cart[id]}</span><button data-d="1" data-id="${id}" aria-label="Add one">+</button></div>
    <button class="rm" data-rm="${id}">Remove</button></div><span class="lp">${fmt(p.price*cart[id])}</span></div>`}).join('')
@@ -708,11 +714,11 @@ document.addEventListener('click',e=>{
  const q=e.target.closest('[data-qv]');if(q){e.preventDefault();openQV(q.dataset.qv);return}
  const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
  if(d.th){const p=PRODUCTS.find(x=>x.id===d.th);$('qvi').src=p.imgs[d.i];document.querySelectorAll('.thumbs button').forEach(b=>b.setAttribute('aria-current',b===t))}
- if(d.qadd&&PRODUCTS.find(x=>x.id===d.qadd).stock!=='out'){cart[d.qadd]=(cart[d.qadd]||0)+1;render();$('qv').close();drawer(true)}
+ if(d.qadd&&PRODUCTS.find(x=>x.id===d.qadd).stock!=='out'){const ck=vkey(d.qadd,$('qvg').querySelector('.qvb'));cart[ck]=(cart[ck]||0)+1;render();$('qv').close();drawer(true)}
  if(d.qask){window.open(wa(`Hi Sol.16 Candles! I have a question about ${PRODUCTS.find(x=>x.id===d.qask).name}.`),'_blank','noopener')}
  if(d.f){fam=d.f;filters();grid();observe()}
- if(d.next||d.prev){const id=d.next||d.prev,p=PRODUCTS.find(x=>x.id===id),n=p.imgs.length;slide[id]=((slide[id]||0)+(d.next?1:-1)+n)%n;t.closest('.pic').querySelector('img').src=p.imgs[slide[id]]}
- if(d.add){cart[d.add]=(cart[d.add]||0)+1;render();t.textContent='Added ✓';t.classList.add('done');setTimeout(()=>{t.textContent='Add to cart';t.classList.remove('done')},1400);drawer(true)}
+ if(d.next||d.prev){const id=d.next||d.prev,p=getP(id),n=p.imgs.length;slide[id]=((slide[id]||0)+(d.next?1:-1)+n)%n;t.closest('.pic').querySelector('img').src=p.imgs[slide[id]]}
+ if(d.add){const ak=vkey(d.add,t.closest('.card'));cart[ak]=(cart[ak]||0)+1;render();t.textContent='Added ✓';t.classList.add('done');setTimeout(()=>{t.textContent='Add to cart';t.classList.remove('done')},1400);drawer(true)}
  if(d.d){cart[d.id]=Math.max(0,(cart[d.id]||0)+Number(d.d));render()}
  if(d.rm){delete cart[d.rm];render()}
  if(d.bill){printBill()}
@@ -722,10 +728,10 @@ $('open').onclick=()=>drawer(true);$('close').onclick=()=>{drawer(false);$('open
 document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
 $('sort').onchange=e=>{sort=e.target.value;grid()};
 function openQV(id){
- const p=PRODUCTS.find(x=>x.id===id);
+ const p=getP(id);
  $('qvg').innerHTML=`<div class="qvimg" style="--tint:${p.tint}"><img id="qvi" src="${p.imgs[0]}" alt="${p.name} candle" style="object-fit:${p.fit||'cover'}">
   ${p.imgs.length>1?`<div class="thumbs">${p.imgs.map((s,i)=>`<button data-th="${p.id}" data-i="${i}" aria-current="${i===0}" aria-label="Photo ${i+1}"><img src="${s}" alt=""></button>`).join('')}</div>`:''}</div>
-  <div class="qvb"><span class="eyebrow">${p.fam}</span><h3>${p.name}</h3><span class="price">${fmt(p.price)}</span><p>${p.desc}</p>
+  <div class="qvb" data-pid="${p.id}"><span class="eyebrow">${p.fam}</span><h3>${p.name}</h3><span class="price">${p.opts?'From ':''}${fmt(p.price)}</span><p>${p.desc}</p>${optsHtml(p)}
   <ul><li>Natural soy wax, hand poured</li><li>Made in small batches, so each piece is a little unique</li><li>Read our candle care tips before the first burn</li></ul>
   <div class="ctas"><button class="btn btn-dark" data-qadd="${p.id}">Add to cart · ${fmt(p.price)}</button><button class="btn btn-line" data-qask="${p.id}">Ask a question</button></div></div>`;
  $('qv').showModal();
@@ -905,14 +911,14 @@ $('checkout').onclick=async()=>{
 }
  $('shipErr').textContent='';
  const list=ids();let total=0;
- const lines=list.map(id=>{const p=PRODUCTS.find(x=>x.id===id);total+=p.price*cart[id];return `• ${p.name} × ${cart[id]} – ${fmt(p.price*cart[id])}`});
+ const lines=list.map(id=>{const p=getP(id);total+=p.price*cart[id];return `• ${p.name} × ${cart[id]} – ${fmt(p.price*cart[id])}`});
  let msg=`Hi Sol.16 Candles! I’d like to order:\n${lines.join('\n')}\nSubtotal: ${fmt(total)}\n\nName: ${f.name.value.trim()}\nPhone: ${f.phone.value.trim()}${f.email.value.trim()?'\nEmail: '+f.email.value.trim():''}\nAddress: ${f.addr.value.trim()}\nCity: ${f.city.value.trim()}\nState: ${f.state.value}\nPIN code: ${f.pin.value.trim()}`;
  if(f.gift.value.trim())msg+=`\nGift message: ${f.gift.value.trim()}`;
  const pm=f.pay.value;
  msg+=`\nOrder number: ${orderNo}`;
  msg+=`\nPayment: ${pm==='cod'?'Cash on delivery':pm==='online'?'Card / online (please send payment link)':'UPI (I will pay and send the screenshot)'}`;
  const url=wa(msg);
- lastOrder={no:orderNo,date:new Date(),items:list.map(id=>{const p=PRODUCTS.find(x=>x.id===id);return{name:p.name,qty:cart[id],price:p.price}}),total:total,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),addr:f.addr.value.trim(),city:f.city.value.trim(),state:f.state.value,pin:f.pin.value.trim(),pay:pm};
+ lastOrder={no:orderNo,date:new Date(),items:list.map(id=>{const p=getP(id);return{name:p.name,qty:cart[id],price:p.price}}),total:total,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),addr:f.addr.value.trim(),city:f.city.value.trim(),state:f.state.value,pin:f.pin.value.trim(),pay:pm};
  let extra='';
  if(pm==='upi'&&UPI_ID)extra=`<br>Pay ${fmt(total)} to UPI ID <b>${UPI_ID}</b> · <a href="upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=Sol.16%20Candles&am=${total}&cu=INR">Open UPI app</a>`;
  if(pm==='online'&&ONLINE_PAY_URL)extra=`<br><a href="${ONLINE_PAY_URL}" target="_blank" rel="noopener">Pay online (${fmt(total)})</a>`;
