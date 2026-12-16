@@ -590,9 +590,9 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 </main>
 
 <section class="stats" id="stats" aria-label="Sol.16 in numbers"><ul>
-  <li><b data-to="1" data-pre="">0</b><span>Handmade candles</span></li>
+  <li><b data-to="2" data-pre="">0</b><span>Handmade candles</span></li>
   <li><b data-to="1" data-pre="">0</b><span>Collections</span></li>
-  <li><b data-to="699" data-pre="₹">0</b><span>Starting price</span></li>
+  <li><b data-to="249" data-pre="₹">0</b><span>Starting price</span></li>
   <li><b data-to="1" data-pre="">0</b><span>Home town: Vadodara</span></li>
  </ul></section>
 <footer>
@@ -647,6 +647,7 @@ const UPI_ID='';          // add your UPI ID here, e.g. name@okhdfcbank
 const ONLINE_PAY_URL='';  // add your Razorpay / payment page link here
 const ORDER_KEY='';       // add your free Web3Forms access key here: orders then arrive on your email, not WhatsApp
 const PRODUCTS=[
+ {id:'p14',isNew:true,name:'Aurora Swirl',fam:'Sculptural',price:249,tint:'#e9dccd',fit:'contain',imgs:['img/p14.jpg'],desc:'Swirled soy candle, 9 cm. Available in sage green, blush marble and ivory white. Price is for 1 piece.',opts:{size:[{n:'9 cm',price:249}],color:['Sage Green','Blush Marble','Ivory White']}},
  {id:'p13',isNew:true,name:'Dawn Pillars',fam:'Sculptural',price:699,tint:'#eadfd3',imgs:['img/p13.jpg'],desc:'Tall ribbed pillar candle with a fluted base, in two sizes. The photo shows sandstone; also available in red and white.',opts:{size:[{n:'Small 20.1 cm',price:699},{n:'Medium 25.1 cm',price:799}],color:['Red','White','Sandstone']}},
 ];
 const $=id=>document.getElementById(id);
