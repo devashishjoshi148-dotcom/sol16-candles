@@ -323,6 +323,7 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 .pay label{display:flex;gap:.5rem;align-items:center;cursor:pointer}
 .payhint{margin:.2rem 0 0;font-size:.8rem;color:var(--muted)}
 .err{color:#a3372a;font-size:.82rem;min-height:1em;margin:0}
+.inote{font-size:.82rem;color:#1f6b3f;margin:.8rem 0 0;text-align:center}
 .fld.bad{color:#b3261e}
 .fld.bad input,.fld.bad select,.fld.bad textarea{border-color:#d93025!important;background:#fdeceb;box-shadow:0 0 0 3px rgba(217,48,37,.15);animation:shk .35s}
 .fld.bad::after{content:"This is required";display:block;font-size:.76rem;margin-top:.25rem;color:#b3261e}
@@ -779,6 +780,8 @@ function showThanks(){
  $('thanks').innerHTML=`<div class="confetti">${c}</div><div class="tbox"><svg class="tick" viewBox="0 0 56 56" width="84" height="84" aria-hidden="true"><circle cx="28" cy="28" r="26.5"/><path d="M16 29l8 8 16-17"/></svg><h2>Thank you, ${esc(o.name.split(' ')[0])}!</h2><p>Your order <b>${esc(o.no)}</b> has been placed.</p><p>Total: <b>${fmt(o.total)}</b></p><div class="bprev"><b>Your invoice</b><table>${o.items.map(i=>`<tr><td>${esc(i.name)}</td><td>×${i.qty}</td><td>${fmt(i.price*i.qty)}</td></tr>`).join('')}<tr class="t"><td colspan="2">Total</td><td>${fmt(o.total)}</td></tr></table><p>Deliver to: ${esc(o.addr)}, ${esc(o.city)}, ${esc(o.state)} - ${esc(o.pin)}</p></div><p>We will contact you to confirm.</p><div class="ctas" style="justify-content:center;margin-top:1rem"><button class="btn btn-dark" data-dl="1">Download invoice</button><button class="btn btn-line" data-dl="share">Share invoice</button><button class="btn btn-line" id="thanksClose">Close</button></div></div>`;
  $('thanks').hidden=false;
  $('thanksClose').onclick=()=>{$('thanks').hidden=true};
+ try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote">\u2713 Your invoice is being downloaded automatically. If it does not start, tap "Download invoice".</p>')}catch(e){}
+ setTimeout(()=>{try{downloadBill(false)}catch(e){}},700);
  
 }
 function printBill(){
