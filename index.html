@@ -647,7 +647,7 @@ const UPI_ID='';          // add your UPI ID here, e.g. name@okhdfcbank
 const ONLINE_PAY_URL='';  // add your Razorpay / payment page link here
 const ORDER_KEY='';       // add your free Web3Forms access key here: orders then arrive on your email, not WhatsApp
 const PRODUCTS=[
- {id:'p14',isNew:true,name:'Aurora Swirl',fam:'Sculptural',price:249,tint:'#e9dccd',imgs:['img/p14.jpg'],desc:'Swirled soy candle, 9 cm. Available in sage green, blush marble and ivory white. Price is for 1 piece.',opts:{size:[{n:'9 cm',price:249}],color:['Sage Green','Blush Marble','Ivory White']}},
+ {id:'p14',isNew:true,name:'Aurora Swirl',fam:'Sculptural',price:249,tint:'#e9dccd',imgs:['img/p14.jpg'],cimgs:{'Sage Green':'img/p14-green.jpg','Blush Marble':'img/p14-pink.jpg','Ivory White':'img/p14-ivory.jpg'},desc:'Swirled soy candle, 9 cm. Available in sage green, blush marble and ivory white. Price is for 1 piece.',opts:{size:[{n:'9 cm',price:249}],color:['Sage Green','Blush Marble','Ivory White']}},
  {id:'p13',isNew:true,name:'Dawn Pillars',fam:'Sculptural',price:699,tint:'#eadfd3',imgs:['img/p13.jpg'],desc:'Tall ribbed pillar candle with a fluted base, in two sizes. The photo shows sandstone; also available in red and white.',opts:{size:[{n:'Small 20.1 cm',price:699},{n:'Medium 25.1 cm',price:799}],color:['Red','White','Sandstone']}},
 ];
 const $=id=>document.getElementById(id);
@@ -665,9 +665,9 @@ $('fcats').innerHTML=fams.slice(1).map(f=>`<li><a href="#shop" data-f="${f}">${f
 
 function filters(){$('filters').innerHTML=fams.map(f=>`<button class="chip" aria-pressed="${f===fam}" data-f="${f}">${f}</button>`).join('')}
 function optsHtml(p){if(!p.opts)return '';return `<div class="opts"><label>Size<select data-opt="size">${p.opts.size.map((s,i)=>`<option value="${i}">${s.n}</option>`).join('')}</select></label><label>Colour<select data-opt="color">${p.opts.color.map(c=>`<option>${c}</option>`).join('')}</select></label></div>`}
-function getP(id){const a=String(id).split('~'),p=PRODUCTS.find(x=>x.id===a[0]);if(!p)return null;if(a.length<3)return p;const s=p.opts&&p.opts.size[a[1]];if(!s||!p.opts.color.includes(a[2]))return null;return Object.assign({},p,{id:id,name:p.name+' ('+s.n+', '+a[2]+')',price:s.price})}
+function getP(id){const a=String(id).split('~'),p=PRODUCTS.find(x=>x.id===a[0]);if(!p)return null;if(a.length<3)return p;const s=p.opts&&p.opts.size[a[1]];if(!s||!p.opts.color.includes(a[2]))return null;return Object.assign({},p,{id:id,name:p.name+' ('+s.n+', '+a[2]+')',price:s.price,imgs:(p.cimgs&&p.cimgs[a[2]])?[p.cimgs[a[2]]]:p.imgs})}
 function vkey(base,scope){const p=PRODUCTS.find(x=>x.id===base);if(!p||!p.opts||!scope)return base;return base+'~'+scope.querySelector('[data-opt=size]').value+'~'+scope.querySelector('[data-opt=color]').value}
-document.addEventListener('change',e=>{const o=e.target.closest&&e.target.closest('[data-opt]');if(!o)return;const sc=o.closest('.card,.qvb');if(!sc)return;const k=vkey(sc.dataset.pid,sc),p=getP(k);if(!p)return;const pr=sc.querySelector('.price');if(pr&&pr.firstChild)pr.firstChild.nodeValue=fmt(p.price);const qa=sc.querySelector('[data-qadd]');if(qa)qa.textContent='Add to cart \u00b7 '+fmt(p.price)});
+document.addEventListener('change',e=>{const o=e.target.closest&&e.target.closest('[data-opt]');if(!o)return;const sc=o.closest('.card,.qvb');if(!sc)return;const k=vkey(sc.dataset.pid,sc),p=getP(k);if(!p)return;const pr=sc.querySelector('.price');if(pr&&pr.firstChild)pr.firstChild.nodeValue=fmt(p.price);if(p.cimgs){const im=sc.classList.contains('card')?sc.querySelector('.pic img'):$('qvi');if(im)im.src=p.imgs[0]}const qa=sc.querySelector('[data-qadd]');if(qa)qa.textContent='Add to cart \u00b7 '+fmt(p.price)});
 function grid(){
  let list=PRODUCTS.filter(p=>fam==='All'||p.fam===fam||(fam==='New arrivals'&&p.isNew));if(sort)list=[...list].sort((a,b)=>sort==='lo'?a.price-b.price:b.price-a.price);
  $('grid').innerHTML=list.map(p=>{
