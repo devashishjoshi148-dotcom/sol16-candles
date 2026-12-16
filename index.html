@@ -596,7 +596,7 @@ const UPI_ID='';          // add your UPI ID here, e.g. name@okhdfcbank
 const ONLINE_PAY_URL='';  // add your Razorpay / payment page link here
 const ORDER_KEY='';       // add your free Web3Forms access key here: orders then arrive on your email, not WhatsApp
 const PRODUCTS=[
- {id:'p15',isNew:true,name:'Winter Forest Christmas Tree',fam:'Sculptural',price:399,tint:'#2e2a22',imgs:['img/p15.jpg'],desc:'Layered Christmas tree candle, 9 cm. Available in forest green and sage green.',opts:{size:[{n:'9 cm',price:399}],color:['Forest Green','Sage Green']}},
+ {id:'p15',isNew:true,ar:'4/5',name:'Winter Forest Christmas Tree',fam:'Sculptural',price:399,tint:'#2e2a22',imgs:['img/p15.jpg'],desc:'Layered Christmas tree candle, 9 cm. Available in forest green and sage green.',opts:{size:[{n:'9 cm',price:399}],color:['Forest Green','Sage Green']}},
  {id:'p14',isNew:true,name:'Aurora Swirl',fam:'Sculptural',price:249,tint:'#e9dccd',imgs:['img/p14.jpg'],desc:'Swirled soy candle, 9 cm. Available in sage green, blush marble and ivory white. Price is for 1 piece.',opts:{size:[{n:'9 cm',price:249}],color:['Sage Green','Blush Marble','Ivory White']}},
  {id:'p13',isNew:true,name:'Dawn Pillars',fam:'Sculptural',price:699,tint:'#eadfd3',imgs:['img/p13.jpg'],desc:'Tall ribbed pillar candle with a fluted base, in two sizes. Available in red, white and sandstone.',opts:{size:[{n:'Small 20.1 cm',price:699},{n:'Medium 25.1 cm',price:799}],color:['Red','White','Sandstone']}},
 ];
@@ -623,7 +623,7 @@ function grid(){
  $('grid').innerHTML=list.map(p=>{
   const i=slide[p.id]||0,n=p.imgs.length,[sc,st]=stk(p),out=p.stock==='out';
   return `<article class="card" data-pid="${p.id}">
-  <div class="pic" style="--tint:${p.tint}"><img src="${p.imgs[i]}" alt="${p.name} candle" data-qv="${p.id}" loading="lazy" style="object-fit:${p.fit||'cover'}">
+  <div class="pic" style="--tint:${p.tint};aspect-ratio:${p.ar||'1/1'}"><img src="${p.imgs[i]}" alt="${p.name} candle" data-qv="${p.id}" loading="lazy" style="object-fit:${p.fit||'cover'}">
    <span class="tag">${p.fam}</span>${p.isNew?'<span class="new">New</span>':''}
    ${n>1?`<div class="dots"><button data-prev="${p.id}" aria-label="Previous photo">‹</button><button data-next="${p.id}" aria-label="Next photo">›</button></div>`:''}</div>
   <div class="info"><h3><a href="#" data-qv="${p.id}" style="text-decoration:none">${p.name}</a></h3><p>${p.desc}</p>${optsHtml(p)}
@@ -668,7 +668,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
 $('sort').onchange=e=>{sort=e.target.value;grid()};
 function openQV(id){
  const p=getP(id);
- $('qvg').innerHTML=`<div class="qvimg" style="--tint:${p.tint}"><img id="qvi" src="${p.imgs[0]}" alt="${p.name} candle" style="object-fit:${p.fit||'cover'}">
+ $('qvg').innerHTML=`<div class="qvimg" style="--tint:${p.tint};aspect-ratio:${p.ar||'1/1'}"><img id="qvi" src="${p.imgs[0]}" alt="${p.name} candle" style="object-fit:${p.fit||'cover'}">
   ${p.imgs.length>1?`<div class="thumbs">${p.imgs.map((s,i)=>`<button data-th="${p.id}" data-i="${i}" aria-current="${i===0}" aria-label="Photo ${i+1}"><img src="${s}" alt=""></button>`).join('')}</div>`:''}</div>
   <div class="qvb" data-pid="${p.id}"><span class="eyebrow">${p.fam}</span><h3>${p.name}</h3><span class="price">${p.opts?'From ':''}${fmt(p.price)}</span><p>${p.desc}</p>${optsHtml(p)}
   <ul><li>Natural soy wax, hand poured</li><li>Made in small batches, so each piece is a little unique</li><li>Read our candle care tips before the first burn</li></ul>
