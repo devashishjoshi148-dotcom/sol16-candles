@@ -42,6 +42,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;lett
 .btn-wa{background:var(--wa);color:#fff}
 
 /* announcement + header */
+.ann-mail{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .announce{background:var(--brown);color:var(--sand);text-align:center;font-size:.82rem;letter-spacing:.08em;padding:.55rem 1rem;padding-top:calc(.55rem + env(safe-area-inset-top,0px))}
 header{position:sticky;top:0;z-index:30;background:rgba(247,241,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
@@ -351,7 +352,7 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 </head>
 <body>
 <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
-<div class="announce">Made in Vadodara, Gujarat · Hand poured in small batches · Order online</div>
+<div class="announce">Made in Vadodara, Gujarat · Hand poured in small batches · <a href="mailto:sol.16candle@gmail.com" class="ann-mail">sol.16candle@gmail.com</a></div>
 <header>
  <div class="wrap nav">
   <a class="brand" href="#top">SOL.16<small>Natural soy candles</small></a>
