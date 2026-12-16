@@ -867,7 +867,6 @@ const cbtn=$('checkout'),cl=cbtn.textContent;cbtn.disabled=true;cbtn.textContent
  const pin0=f.pin.value.trim(),rec=PD.p[pin0];
  if(!rec){bad(f.pin,'This PIN code does not exist');$('shipErr').textContent='PIN code '+pin0+' does not exist. Please check it.';f.pin.focus();return}
  if(rec[0]>=0&&PD.s[rec[0]]!==f.state.value){bad(f.pin,'This PIN is not in '+f.state.value);bad(f.state);fl(f.state).classList.add('inv');fl(f.state).dataset.msg='Check state or PIN code';$('shipErr').textContent='PIN code '+pin0+' belongs to '+PD.s[rec[0]]+', not '+f.state.value+'. Please check your state and PIN code.';f.pin.focus();return}
- if(!cityRec(f.city.value,rec)){const dn=(rec[1]||'').split('|')[0].replace(/\b\w/g,x=>x.toUpperCase());bad(f.pin,'This PIN is not for '+f.city.value);fl(cityEl).classList.add('bad','inv');fl(cityEl).dataset.msg='Check city or PIN code';$('shipErr').textContent='PIN code '+pin0+' is for '+dn+(rec[0]>=0?', '+PD.s[rec[0]]:'')+', not '+f.city.value+'. Please check your city and PIN code.';f.pin.focus();return}
  {const addr=f.addr.value.trim(),cityName=f.city.value.trim(),pin=pin0;
   const ab=m=>{bad(f.addr,m);$('shipErr').textContent=m;f.addr.focus();f.addr.scrollIntoView({behavior:'smooth',block:'center'})};
   if(addr.length<10||!/[A-Za-zऀ-෿]{3}/.test(addr)){ab('Please write your full address (house no, street, area).');return}
