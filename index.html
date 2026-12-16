@@ -448,7 +448,7 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
     <label class="fld">Occasion<select name="occasion"><option>Festival / Diwali</option><option>Wedding</option><option>Birthday</option><option>Return gifts</option><option>Corporate gifting</option><option>Baby shower</option><option>Something else</option></select></label>
     <label class="fld">Quantity (approx.)<input name="qty" inputmode="numeric" placeholder="e.g. 25"></label>
     <label class="fld">Needed by<input name="date" type="date"></label>
-    <label class="fld full">Which candles or ideas?<textarea name="msg" placeholder="e.g. Peony bouquets in pastel colours with a thank-you tag"></textarea></label>
+    <label class="fld full">Which candles or ideas?<textarea name="msg" placeholder="e.g. Pillar candles in pastel colours with a thank-you tag"></textarea></label>
     <p class="err full" id="customErr"></p>
     <button class="btn btn-wa" type="submit">Send request on WhatsApp</button>
    </form>
@@ -557,7 +557,7 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
     <label class="fld">Your name<input name="name" autocomplete="name"></label>
     <label class="fld">Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
     <label class="fld full">About which candle?<select name="item" id="enqItem"></select></label>
-    <label class="fld full">Your question<textarea name="msg" placeholder="e.g. Is the Peony bouquet available for delivery to Surat?"></textarea></label>
+    <label class="fld full">Your question<textarea name="msg" placeholder="e.g. Is Dawn Pillars available for delivery to Surat?"></textarea></label>
     <p class="err full" id="enqErr"></p>
     <button class="btn btn-wa" type="submit">Send enquiry on WhatsApp</button>
    </form>
@@ -590,9 +590,9 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 </main>
 
 <section class="stats" id="stats" aria-label="Sol.16 in numbers"><ul>
-  <li><b data-to="11" data-pre="">0</b><span>Handmade candles</span></li>
-  <li><b data-to="3" data-pre="">0</b><span>Collections</span></li>
-  <li><b data-to="299" data-pre="₹">0</b><span>Starting price</span></li>
+  <li><b data-to="1" data-pre="">0</b><span>Handmade candles</span></li>
+  <li><b data-to="1" data-pre="">0</b><span>Collections</span></li>
+  <li><b data-to="699" data-pre="₹">0</b><span>Starting price</span></li>
   <li><b data-to="1" data-pre="">0</b><span>Home town: Vadodara</span></li>
  </ul></section>
 <footer>
@@ -647,17 +647,7 @@ const UPI_ID='';          // add your UPI ID here, e.g. name@okhdfcbank
 const ONLINE_PAY_URL='';  // add your Razorpay / payment page link here
 const ORDER_KEY='';       // add your free Web3Forms access key here: orders then arrive on your email, not WhatsApp
 const PRODUCTS=[
- {id:'p1',name:'Maro',fam:'Bowls & jars',price:799,tint:'#f3e3e3',imgs:['img/p1.jpg'],desc:'A hand-poured bowl candle with a pink bow and three wooden wicks.'},
- {id:'p2',name:'Strawberry Mug',fam:'Bowls & jars',price:999,tint:'#f3e3e3',imgs:['img/p2.jpg'],desc:'A hand-poured candle in a ceramic mug with a strawberry design.'},
- {id:'p8',isNew:true,name:'Sunflower Bloom',fam:'Bowls & jars',price:899,tint:'#efe0cf',imgs:['img/p8.jpg'],desc:'An artisanal scented candle in a glass jar, topped with a sunflower. Net weight 249 g.'},
- {id:'p3',name:'Peony Bloom Bouquet',fam:'Flower bouquets',price:449,tint:'#f6dede',imgs:['img/p3a.jpg','img/p3b.jpg','img/p3c.jpg'],desc:'A peony-shaped candle wrapped in a paper cone with dried flowers.'},
- {id:'p4',isNew:true,name:'Dahlia Bloom Bouquet',fam:'Flower bouquets',price:499,tint:'#e6dcf0',imgs:['img/p4a.jpg','img/p4b.jpg'],desc:'A purple dahlia-shaped candle in a paper cone with dried flowers.'},
- {id:'p5',name:'Sunflower Bouquet',fam:'Flower bouquets',price:449,tint:'#f7e6b8',imgs:['img/p5.jpg'],desc:'A sunflower-shaped candle in a paper cone with dried flowers.'},
- {id:'p6',name:'Daisy Duo Bouquet',fam:'Flower bouquets',price:399,tint:'#efe3cc',imgs:['img/p6.jpg'],desc:'Two daisy candles in a paper cone with dried flowers.'},
- {id:'p7',name:'Diya Flower Candle',fam:'Flower bouquets',price:349,tint:'#f3dcd2',imgs:['img/p7.jpg'],desc:'A flower candle set in a painted clay diya, packed in a gift box.'},
- {id:'p11',name:'Cactus Candle',fam:'Sculptural',price:349,tint:'#ece8e2',fit:'contain',imgs:['img/p11.jpg'],desc:'A ribbed cactus-shaped candle.'},
  {id:'p13',isNew:true,name:'Dawn Pillars',fam:'Sculptural',price:699,tint:'#eadfd3',imgs:['img/p13.jpg'],desc:'Tall ribbed pillar candle with a fluted base, in two sizes. The photo shows sandstone; also available in red and white.',opts:{size:[{n:'Small 20.1 cm',price:699},{n:'Medium 25.1 cm',price:799}],color:['Red','White','Sandstone']}},
- {id:'p12',name:'Fluted Pillar',fam:'Sculptural',price:349,tint:'#ece8e2',fit:'contain',imgs:['img/p12.jpg'],desc:'A short ribbed pillar candle with a pointed top. Shown in orange and blue.'}
 ];
 const $=id=>document.getElementById(id);
 const fmt=n=>CUR+n.toLocaleString('en-IN');
