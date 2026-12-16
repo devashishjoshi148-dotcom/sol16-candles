@@ -487,7 +487,7 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
    <div class="rv">
     <details><summary>How do I place an order?</summary><p>Add candles to your cart, fill in your delivery details and tap “Place order”. Your order reaches us right away and we call you to confirm.</p></details>
     <details><summary>How do I pay?</summary><p>Choose UPI, cash on delivery or card / online while placing your order. We call you to confirm.</p></details>
-    <details><summary>Do you deliver to my city?</summary><p>Send us your city and pincode with your order. We'll confirm delivery options and charges by phone before you pay.</p></details>
+    <details><summary>Do you deliver to my city?</summary><p>Send us your city with your order. We'll confirm delivery options and charges by phone before you pay.</p></details>
     <details><summary>What wax do you use?</summary><p>Our candles are made with natural soy wax and hand poured in small batches.</p></details>
     <details><summary>Can I choose colours or make a custom candle?</summary><p>Yes, ask us! Use the custom order form above or message us with your idea, colours and quantity.</p></details>
     <details><summary>Do you take bulk or gifting orders?</summary><p>Yes. For weddings, festivals, return gifts and corporate gifting, send a custom request and we'll get back with options.</p></details>
@@ -587,7 +587,7 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
   <label class="fld">State<select name="state"><option value="">Select state</option></select></label>
   <label class="fld">City<select name="citysel"><option value="">Select state first</option></select></label>
   <label class="fld" id="cityOtherW" hidden>Your city<input name="city" autocomplete="address-level2"></label>
-  <label class="fld">PIN code<input name="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code"></label>
+  <input type="hidden" name="pin" value="">
   <details><summary>🎁 Add a gift message (optional)</summary><label class="fld" style="margin-top:.5rem">Gift message<textarea name="gift"></textarea></label></details>
   <fieldset class="pay"><legend>Payment</legend>
    <label><input type="radio" name="pay" value="upi" checked> UPI</label>
@@ -735,7 +735,7 @@ function downloadBill(share){
  [['Invoice No.',invNo],['Invoice Date',dd],['Due Date',due],['Order ID',o.no]].forEach((m,k)=>{const px=48+k*mw+12;if(k){x.fillStyle=LN;x.fillRect(48+k*mw,268,1,68)}T(m[0],px,294,'700 12.5px '+F,BR);T(m[1],px,316,'12.5px '+F,MU)});
  // bill / ship
  x.strokeStyle=LN;x.strokeRect(48.5,356.5,697,150);x.fillStyle=LN;x.fillRect(397,356,1,150);
- const addr=o.addr+', '+o.city+', '+o.state+' - '+o.pin;
+ const addr=o.addr+', '+o.city+', '+o.state;
  const block=(px,title,l1,l2,l3)=>{T(title,px,382,'700 12.5px '+F,BR);T(l1+': '+o.name,px,404,'12.5px '+F,MU);T('Phone: '+o.phone,px,424,'12.5px '+F,MU);if(o.email)T('Email: '+o.email,px,444,'12.5px '+F,MU);wrap(l3+': '+addr,330,'12.5px '+F).slice(0,3).forEach((t,k)=>T(t,px,(o.email?464:444)+k*19,'12.5px '+F,MU))};
  block(60,'BILL TO','Customer name','','Billing address');block(409,'SHIP TO','Recipient name','','Shipping address');
  // table
@@ -776,7 +776,7 @@ function showThanks(){
  const o=lastOrder;if(!o)return;drawer(false);
  const cols=['#b88a5c','#5e3a22','#f2b8b0','#1f8f4e','#f4c27a'];
  let c='';for(let k=0;k<44;k++)c+=`<i style="left:${Math.random()*100}%;background:${cols[k%5]};animation-duration:${2.4+Math.random()*2}s;animation-delay:${Math.random()*1.2}s"></i>`;
- $('thanks').innerHTML=`<div class="confetti">${c}</div><div class="tbox"><svg class="tick" viewBox="0 0 56 56" width="84" height="84" aria-hidden="true"><circle cx="28" cy="28" r="26.5"/><path d="M16 29l8 8 16-17"/></svg><h2>Thank you, ${esc(o.name.split(' ')[0])}!</h2><p>Your order <b>${esc(o.no)}</b> has been placed.</p><p>Total: <b>${fmt(o.total)}</b></p><div class="bprev"><b>Your invoice</b><table>${o.items.map(i=>`<tr><td>${esc(i.name)}</td><td>×${i.qty}</td><td>${fmt(i.price*i.qty)}</td></tr>`).join('')}<tr class="t"><td colspan="2">Total</td><td>${fmt(o.total)}</td></tr></table><p>Deliver to: ${esc(o.addr)}, ${esc(o.city)}, ${esc(o.state)} - ${esc(o.pin)}</p></div><p>We will contact you to confirm.</p><div class="ctas" style="justify-content:center;margin-top:1rem"><button class="btn btn-dark" data-dl="1">Download invoice</button><button class="btn btn-line" data-dl="share">Share invoice</button><button class="btn btn-line" id="thanksClose">Close</button></div></div>`;
+ $('thanks').innerHTML=`<div class="confetti">${c}</div><div class="tbox"><svg class="tick" viewBox="0 0 56 56" width="84" height="84" aria-hidden="true"><circle cx="28" cy="28" r="26.5"/><path d="M16 29l8 8 16-17"/></svg><h2>Thank you, ${esc(o.name.split(' ')[0])}!</h2><p>Your order <b>${esc(o.no)}</b> has been placed.</p><p>Total: <b>${fmt(o.total)}</b></p><div class="bprev"><b>Your invoice</b><table>${o.items.map(i=>`<tr><td>${esc(i.name)}</td><td>×${i.qty}</td><td>${fmt(i.price*i.qty)}</td></tr>`).join('')}<tr class="t"><td colspan="2">Total</td><td>${fmt(o.total)}</td></tr></table><p>Deliver to: ${esc(o.addr)}, ${esc(o.city)}, ${esc(o.state)}</p></div><p>We will contact you to confirm.</p><div class="ctas" style="justify-content:center;margin-top:1rem"><button class="btn btn-dark" data-dl="1">Download invoice</button><button class="btn btn-line" data-dl="share">Share invoice</button><button class="btn btn-line" id="thanksClose">Close</button></div></div>`;
  $('thanks').hidden=false;
  $('thanksClose').onclick=()=>{$('thanks').hidden=true};
  
@@ -785,7 +785,7 @@ function printBill(){
  const o=lastOrder;if(!o)return;
  const rows=o.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${fmt(i.price)}</td><td>${fmt(i.price*i.qty)}</td></tr>`).join('');
  const payTxt=o.pay==='cod'?'Cash on delivery':o.pay==='online'?'Card / online':'UPI';
- $('bill').innerHTML=`<h1>Sol.16 Candles</h1><p class="bsub">Natural soy candles · Town House 24, Alembic West, Gorwa, Vadodara, Gujarat · +91 70163 16947</p><h2>Order bill</h2><div class="bmeta"><span>Order no: <b>${esc(o.no)}</b></span><span>Date: ${o.date.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</span></div><p><b>Bill to:</b><br>${esc(o.name)}<br>${esc(o.addr)}<br>${esc(o.city)} - ${esc(o.pin)}<br>Phone: ${esc(o.phone)}</p><table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody>${rows}<tr class="btot"><td colspan="3">Total</td><td>${fmt(o.total)}</td></tr></tbody></table><p>Payment: ${payTxt}</p><p class="bnote">Delivery charges, if any, are confirmed separately. This is an order bill. Thank you for shopping with Sol.16 Candles!</p>`;
+ $('bill').innerHTML=`<h1>Sol.16 Candles</h1><p class="bsub">Natural soy candles · Town House 24, Alembic West, Gorwa, Vadodara, Gujarat · +91 70163 16947</p><h2>Order bill</h2><div class="bmeta"><span>Order no: <b>${esc(o.no)}</b></span><span>Date: ${o.date.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</span></div><p><b>Bill to:</b><br>${esc(o.name)}<br>${esc(o.addr)}<br>${esc(o.city)}, ${esc(o.state)}<br>Phone: ${esc(o.phone)}</p><table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody>${rows}<tr class="btot"><td colspan="3">Total</td><td>${fmt(o.total)}</td></tr></tbody></table><p>Payment: ${payTxt}</p><p class="bnote">Delivery charges, if any, are confirmed separately. This is an order bill. Thank you for shopping with Sol.16 Candles!</p>`;
  try{window.print()}catch(e){}
 }
 try{const lo=JSON.parse(localStorage.getItem('sol16last')||'null');if(lo){$('trkNo').value=lo.no;$('trkPhone').value=lo.phone}}catch(e){}
@@ -853,28 +853,20 @@ $('checkout').onclick=async()=>{
  const bad=(el,msg)=>{const w=fl(el);w.classList.add('bad');if(msg){w.classList.add('inv');w.dataset.msg=msg}};
  clr();
  const cityEl=$('cityOtherW').hidden?f.citysel:f.city;
- const miss=[['name','your name',f.name],['phone','a phone number',f.phone],['addr','the delivery address',f.addr],['state','your state',f.state],['city','your city',cityEl],['pin','a PIN code',f.pin]].filter(([k])=>!f[k].value.trim());
+ const miss=[['name','your name',f.name],['phone','a phone number',f.phone],['addr','the delivery address',f.addr],['state','your state',f.state],['city','your city',cityEl]].filter(([k])=>!f[k].value.trim());
  if(miss.length){miss.forEach(x=>bad(x[2]));$('shipErr').textContent='Please fill the fields marked in red.';miss[0][2].focus();miss[0][2].scrollIntoView({behavior:'smooth',block:'center'});return}
  {const w=f.name.value.trim().split(/\s+/);if(w.length<2||!w.every(x=>/^[A-Za-zऀ-෿][A-Za-zऀ-෿.'’-]*$/.test(x))||w[w.length-1].replace(/[.'’-]/g,'').length<2){bad(f.name,'Enter your full name with surname');$('shipErr').textContent='Please enter your full name with surname (letters only), e.g. Sonal Luna.';f.name.focus();return}}
  if(!/^(?:\+?91|0)?[6-9]\d{9}$/.test(f.phone.value.replace(/[\s-]/g,''))){bad(f.phone,'Enter a valid 10-digit mobile number');$('shipErr').textContent='Please enter a valid 10-digit mobile number.';f.phone.focus();return}
  if(f.email.value.trim()&&!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(f.email.value.trim())){bad(f.email,'Please enter a valid email');$('shipErr').textContent='Please enter a valid email address.';f.email.focus();return}
  if(/^[\d\s\-]+$/.test(f.city.value.trim())||!/[A-Za-zऀ-૿]/.test(f.city.value)){bad(f.city,'Enter your city name, not the PIN');$('shipErr').textContent='Please enter your city name, not the PIN code.';f.city.focus();return}
- if(!/^\d{6}$/.test(f.pin.value.trim())){bad(f.pin,'PIN code must be 6 digits');$('shipErr').textContent='PIN code must be 6 digits.';f.pin.focus();return}
-const cbtn=$('checkout'),cl=cbtn.textContent;cbtn.disabled=true;cbtn.textContent='Checking details…';
- await loadPD();
- cbtn.disabled=false;cbtn.textContent=cl;
- if(!PD){bad(f.pin,'Could not check this PIN code');$('shipErr').textContent='We could not verify your PIN code right now. Please check your internet connection and try again.';return}
- const pin0=f.pin.value.trim(),rec=PD.p[pin0];
- if(!rec){bad(f.pin,'This PIN code does not exist');$('shipErr').textContent='PIN code '+pin0+' does not exist. Please check it.';f.pin.focus();return}
- if(rec[0]>=0&&PD.s[rec[0]]!==f.state.value){bad(f.pin,'This PIN is not in '+f.state.value);bad(f.state);fl(f.state).classList.add('inv');fl(f.state).dataset.msg='Check state or PIN code';$('shipErr').textContent='PIN code '+pin0+' belongs to '+PD.s[rec[0]]+', not '+f.state.value+'. Please check your state and PIN code.';f.pin.focus();return}
- {const addr=f.addr.value.trim(),cityName=f.city.value.trim(),pin=pin0;
+{const addr=f.addr.value.trim(),cityName=f.city.value.trim();
   const ab=m=>{bad(f.addr,m);$('shipErr').textContent=m;f.addr.focus();f.addr.scrollIntoView({behavior:'smooth',block:'center'})};
   if(addr.length<10||!/[A-Za-zऀ-෿]{3}/.test(addr)){ab('Please write your full address (house no, street, area).');return}
 }
  $('shipErr').textContent='';
  const list=ids();let total=0;
  const lines=list.map(id=>{const p=PRODUCTS.find(x=>x.id===id);total+=p.price*cart[id];return `• ${p.name} × ${cart[id]} – ${fmt(p.price*cart[id])}`});
- let msg=`Hi Sol.16 Candles! I’d like to order:\n${lines.join('\n')}\nSubtotal: ${fmt(total)}\n\nName: ${f.name.value.trim()}\nPhone: ${f.phone.value.trim()}${f.email.value.trim()?'\nEmail: '+f.email.value.trim():''}\nAddress: ${f.addr.value.trim()}\nCity: ${f.city.value.trim()}\nState: ${f.state.value}\nPIN code: ${f.pin.value.trim()}`;
+ let msg=`Hi Sol.16 Candles! I’d like to order:\n${lines.join('\n')}\nSubtotal: ${fmt(total)}\n\nName: ${f.name.value.trim()}\nPhone: ${f.phone.value.trim()}${f.email.value.trim()?'\nEmail: '+f.email.value.trim():''}\nAddress: ${f.addr.value.trim()}\nCity: ${f.city.value.trim()}\nState: ${f.state.value}`;
  if(f.gift.value.trim())msg+=`\nGift message: ${f.gift.value.trim()}`;
  const pm=f.pay.value;
  msg+=`\nOrder number: ${orderNo}`;
