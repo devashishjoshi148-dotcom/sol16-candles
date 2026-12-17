@@ -754,6 +754,12 @@ function downloadBill(share){
  if(share&&navigator.canShare){try{const file=new File([blob],fname,{type:'application/pdf'});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Sol.16 Candles invoice'}).catch(()=>{});return}}catch(e){}}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
+function autoSendInvoice(o){
+ if(o.autoSent)return;o.autoSent=true;
+ fetch('/api/send-invoice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:o.no,items:o.items,name:o.name,phone:o.phone,email:o.email,addr:o.addr,city:o.city,state:o.state,pin:o.pin,pay:o.pay})})
+  .then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.ok)return;const b=$('thanks').querySelector('.tbox');if(b&&!$('thanks').hidden)b.insertAdjacentHTML('beforeend','<p class="inote">\u2713 Your invoice has been sent to your WhatsApp ('+esc(o.phone)+').</p>')})
+  .catch(()=>{});
+}
 function showThanks(){
  const o=lastOrder;if(!o)return;drawer(false);
  const cols=['#b88a5c','#5e3a22','#f2b8b0','#1f8f4e','#f4c27a'];
@@ -763,6 +769,7 @@ function showThanks(){
  $('thanksClose').onclick=()=>{$('thanks').hidden=true};
  try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote">\u2713 Your invoice is being downloaded automatically. If it does not start, tap "Download invoice".</p>')}catch(e){}
  setTimeout(()=>{try{downloadBill(false)}catch(e){}},700);
+ autoSendInvoice(o);
  
 }
 const SITE='https://sol16-candles.vercel.app/';
