@@ -752,7 +752,9 @@ function downloadBill(share){
  addS(t+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
  const blob=new Blob(parts,{type:'application/pdf'}),fname=o.no+'-invoice.pdf';
  if(share&&navigator.canShare){try{const file=new File([blob],fname,{type:'application/pdf'});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Sol.16 Candles invoice'}).catch(()=>{});return}}catch(e){}}
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ const anchor=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+ if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(d=>d?d.save({filename:fname,data:blob}):anchor()).catch(()=>{});return}
+ anchor();
 }
 function autoSendInvoice(o){
  if(o.autoSent)return;o.autoSent=true;
