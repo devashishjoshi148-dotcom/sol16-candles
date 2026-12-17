@@ -756,6 +756,9 @@ function downloadBill(share){
  if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(d=>d?d.save({filename:fname,data:blob}):anchor()).catch(e=>{try{const n=document.querySelector('#thanks .inote');if(n)n.innerHTML='Invoice could not be saved here ('+esc(String((e&&e.code)||e||'blocked'))+'). Please open <b>sol16-candles.vercel.app</b> in your browser to download it.'}catch(_){}});return}
  anchor();
 }
+function sendTicket(o){
+ try{fetch('/api/order-ticket',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({no:o.no,items:o.items,name:o.name,phone:o.phone,email:o.email,addr:o.addr,city:o.city,state:o.state,pin:o.pin,pay:o.pay})}).catch(()=>{})}catch(e){}
+}
 function autoSendInvoice(o){
  if(o.autoSent)return;o.autoSent=true;
  fetch('/api/send-invoice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:o.no,items:o.items,name:o.name,phone:o.phone,email:o.email,addr:o.addr,city:o.city,state:o.state,pin:o.pin,pay:o.pay})})
@@ -885,6 +888,7 @@ $('checkout').onclick=async()=>{
  msg+=`\nPayment: ${pm==='cod'?'Cash on delivery':pm==='online'?'Card / online (please send payment link)':'UPI (I will pay and send the screenshot)'}`;
  lastOrder={no:orderNo,date:new Date(),items:list.map(id=>{const p=getP(id);return{name:p.name,qty:cart[id],price:p.price}}),total:total,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),addr:f.addr.value.trim(),city:f.city.value.trim(),state:f.state.value,pin:f.pin.value.trim(),pay:pm};
  msg+=``;
+ sendTicket(lastOrder);
  const url=wa(msg);
  let extra='';
  if(pm==='upi'&&UPI_ID)extra=`<br>Pay ${fmt(total)} to UPI ID <b>${UPI_ID}</b> · <a href="upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=Sol.16%20Candles&am=${total}&cu=INR">Open UPI app</a>`;

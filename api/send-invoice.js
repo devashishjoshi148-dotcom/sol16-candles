@@ -200,3 +200,4 @@ module.exports = async (req, res) => {
 module.exports.buildPdf = buildPdf;
 module.exports.readOrder = readOrder;
 module.exports.jpegInfo = jpegInfo;
+module.exports.getLogo = getLogo;
