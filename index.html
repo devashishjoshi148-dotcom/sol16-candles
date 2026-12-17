@@ -880,12 +880,10 @@ $('checkout').onclick=async()=>{
 }
  $('shipErr').textContent='';
  const list=ids();let total=0;
- const lines=list.map(id=>{const p=getP(id);total+=p.price*cart[id];return `• ${p.name} × ${cart[id]} – ${fmt(p.price*cart[id])}`});
- let msg=`Hi Sol.16 Candles! I’d like to order:\n${lines.join('\n')}\nSubtotal: ${fmt(total)}\n\nName: ${f.name.value.trim()}\nPhone: ${f.phone.value.trim()}${f.email.value.trim()?'\nEmail: '+f.email.value.trim():''}\nAddress: ${f.addr.value.trim()}\nCity: ${f.city.value.trim()}\nState: ${f.state.value}\nPIN code: ${f.pin.value.trim()}`;
+ const lines=list.map(id=>{const p=getP(id);total+=p.price*cart[id];return `${p.name} × ${cart[id]}`});
+ let msg=`New order\nName: ${f.name.value.trim()}\n${lines.join('\n')}`;
  if(f.gift.value.trim())msg+=`\nGift message: ${f.gift.value.trim()}`;
  const pm=f.pay.value;
- msg+=`\nOrder number: ${orderNo}`;
- msg+=`\nPayment: ${pm==='cod'?'Cash on delivery':pm==='online'?'Card / online (please send payment link)':'UPI (I will pay and send the screenshot)'}`;
  lastOrder={no:orderNo,date:new Date(),items:list.map(id=>{const p=getP(id);return{name:p.name,qty:cart[id],price:p.price}}),total:total,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),addr:f.addr.value.trim(),city:f.city.value.trim(),state:f.state.value,pin:f.pin.value.trim(),pay:pm};
  msg+=``;
  sendTicket(lastOrder);
