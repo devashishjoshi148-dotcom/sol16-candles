@@ -1,0 +1,9 @@
+{
+  "name": "sol16-candles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sol.16 Candles website",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}
