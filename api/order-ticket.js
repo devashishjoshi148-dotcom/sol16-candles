@@ -17,6 +17,54 @@ const inr = n => 'Rs. ' + Number(n).toLocaleString('en-IN');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const okMail = s => /^[^\s@<>",;]+@[^\s@<>",;]+\.[A-Za-z]{2,}$/.test(s || '');
 
+// Short owner ticket: candle names + quantities + customer details (no prices).
+const asc = s => String(s).replace(/[×]/g, 'x').replace(/[–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[^\x20-\x7E]/g, '?');
+const pe = s => asc(s).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+function buildTicketPdf(o) {
+  const W = 595, H = 842, ops = [];
+  const T = (s, x, y, sz, bold, col) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${sz} Tf ${col || '0.13 0.13 0.13'} rg ${x} ${(H - y).toFixed(1)} Td (${pe(s)}) Tj ET`);
+  const R = (x, y, w, h, col) => ops.push(`${col} rg ${x} ${(H - y - h).toFixed(1)} ${w} ${h} re f`);
+  const wrap = (s, max) => { const out = []; let l = ''; asc(s).split(' ').forEach(w => { const t = l ? l + ' ' + w : w; if (t.length > max && l) { out.push(l); l = w } else l = t }); if (l) out.push(l); return out };
+  const BR = '0.36 0.22 0.13', MU = '0.48 0.36 0.28';
+  const d = o.date.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  R(36, 36, 523, 64, '0.95 0.92 0.89');
+  T('ORDER TICKET', 52, 66, 22, true, BR);
+  T(o.no, 52, 88, 12, true, MU);
+  T(d, 543 - asc(d).length * 5.4, 88, 10, false, MU);
+  let y = 134;
+  T('CANDLES', 40, y, 10, true, MU); T('QTY', 520, y, 10, true, MU);
+  R(36, y + 8, 523, 1.2, '0.77 0.60 0.42'); y += 34;
+  o.items.forEach(it => {
+    const ls = wrap(it.name, 52);
+    ls.forEach((l, k) => T(l, 40, y + k * 18, 14, k === 0));
+    T('x ' + it.qty, 516, y, 16, true, BR);
+    y += Math.max(1, ls.length) * 18 + 14;
+    R(36, y - 12, 523, 0.6, '0.89 0.83 0.77');
+  });
+  y += 24;
+  T('CUSTOMER', 40, y, 10, true, MU); R(36, y + 8, 523, 1.2, '0.77 0.60 0.42'); y += 34;
+  T(o.name, 40, y, 14, true); y += 22;
+  T('Phone: +91 ' + o.phone, 40, y, 12); y += 22;
+  wrap([o.addr, o.city, o.state].filter(Boolean).join(', ') + (o.pin ? ' - ' + o.pin : ''), 78).forEach(l => { T(l, 40, y, 12); y += 18 });
+  const content = ops.join('\n');
+  const parts = [], offs = []; let len = 0;
+  const add = b => { parts.push(b); len += b.length };
+  const addS = x => add(Buffer.from(x, 'latin1'));
+  const obj = (n, body) => { offs[n] = len; addS(`${n} 0 obj\n${body}\nendobj\n`) };
+  addS('%PDF-1.4\n');
+  obj(1, '<</Type/Catalog/Pages 2 0 R>>');
+  obj(2, '<</Type/Pages/Kids[3 0 R]/Count 1>>');
+  obj(3, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Contents 4 0 R/Resources<</Font<</F1 5 0 R/F2 6 0 R>>>>>>`);
+  obj(4, `<</Length ${Buffer.byteLength(content, 'latin1')}>>\nstream\n${content}\nendstream`);
+  obj(5, '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>');
+  obj(6, '<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>');
+  const xr = len;
+  let t = `xref\n0 7\n0000000000 65535 f \n`;
+  for (let k = 1; k <= 6; k++) t += String(offs[k]).padStart(10, '0') + ' 00000 n \n';
+  addS(t + `trailer\n<</Size 7/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
+  return Buffer.concat(parts);
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   const PASS = process.env.GMAIL_APP_PASSWORD;
@@ -43,15 +91,14 @@ module.exports = async (req, res) => {
     const addr = [o.addr, o.city, o.state].filter(Boolean).join(', ') + (o.pin ? ' - ' + o.pin : '');
     const cust = okMail(o.email) ? o.email : '';
 
+    const ticket = [{ filename: o.no + '-order.pdf', content: buildTicketPdf(o), contentType: 'application/pdf' }];
+    const short = o.items.map(i => `${i.name} x ${i.qty}`);
     const jobs = [tr.sendMail({
       from, to: OWNER, replyTo: cust || undefined,
-      subject: `New order ${o.no} - ${inr(o.total)} - ${o.name}`,
-      text: [`New order ${o.no}`, '', ...lines, `Total: ${inr(o.total)}`, `Payment: ${pm}`, '',
-        `Customer: ${o.name}`, `Phone: +91 ${o.phone}`, cust ? `Email: ${cust}` : 'Email: (not given)', `Address: ${addr}`, '',
-        'The invoice PDF is attached.'].join('\n'),
-      html: `<h2>New order ${esc(o.no)}</h2><p>${lines.map(esc).join('<br>')}<br><b>Total: ${esc(inr(o.total))}</b><br>Payment: ${esc(pm)}</p>`
-        + `<p><b>${esc(o.name)}</b><br>Phone: <a href="tel:+91${o.phone}">+91 ${o.phone}</a><br>Email: ${cust ? esc(cust) : '(not given)'}<br>${esc(addr)}</p><p>The invoice PDF is attached.</p>`,
-      attachments: attach
+      subject: `New order ${o.no} - ${short.join(', ').slice(0, 90)}`,
+      text: [`New order ${o.no}`, '', ...short, '', `${o.name}`, `+91 ${o.phone}`, addr, '', 'Order ticket PDF attached.'].join('\n'),
+      html: `<h3>New order ${esc(o.no)}</h3><p>${short.map(esc).join('<br>')}</p><p><b>${esc(o.name)}</b><br>+91 ${o.phone}<br>${esc(addr)}</p><p>Order ticket PDF attached.</p>`,
+      attachments: ticket
     })];
     if (cust) jobs.push(tr.sendMail({
       from, to: cust, replyTo: OWNER,
@@ -60,6 +107,27 @@ module.exports = async (req, res) => {
       html: `<p>Hi ${esc(o.name.split(' ')[0])},</p><p>Thank you for your order with <b>Sol.16 Candles</b>!</p><p>Order no: <b>${esc(o.no)}</b><br>${lines.map(esc).join('<br>')}<br><b>Total: ${esc(inr(o.total))}</b><br>Payment: ${esc(pm)}</p><p>Your invoice is attached as a PDF. We will contact you on +91 ${o.phone} to confirm your order.</p><p>With love,<br>Sol.16 Candles<br>+91 70163 16947 | sol16-candles.vercel.app | @sol.16candles</p>`,
       attachments: attach
     }));
+    // Optional: also send the short ticket PDF to the owner's WhatsApp (WhatsApp Business Cloud API).
+    // Needs WA_TOKEN + WA_PHONE_ID (same as send-invoice) and an approved template with a document header
+    // named WA_OWNER_TEMPLATE (default: order_ticket) whose body has 2 variables: {{1}} order no, {{2}} customer name.
+    if (process.env.WA_TOKEN && process.env.WA_PHONE_ID) jobs.push((async () => {
+      const auth = { Authorization: 'Bearer ' + process.env.WA_TOKEN }, ver = process.env.WA_API_VERSION || 'v23.0', pid = process.env.WA_PHONE_ID;
+      const fd = new FormData();
+      fd.append('messaging_product', 'whatsapp'); fd.append('type', 'application/pdf');
+      fd.append('file', new Blob([ticket[0].content], { type: 'application/pdf' }), ticket[0].filename);
+      const up = await (await fetch(`https://graph.facebook.com/${ver}/${pid}/media`, { method: 'POST', headers: auth, body: fd })).json();
+      if (!up.id) throw new Error('wa upload ' + JSON.stringify(up.error || up).slice(0, 200));
+      const sent = await (await fetch(`https://graph.facebook.com/${ver}/${pid}/messages`, {
+        method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, auth),
+        body: JSON.stringify({ messaging_product: 'whatsapp', to: process.env.OWNER_WA || '917016316947', type: 'template', template: {
+          name: process.env.WA_OWNER_TEMPLATE || 'order_ticket', language: { code: process.env.WA_LANG || 'en' },
+          components: [
+            { type: 'header', parameters: [{ type: 'document', document: { id: up.id, filename: ticket[0].filename } }] },
+            { type: 'body', parameters: [{ type: 'text', text: o.no }, { type: 'text', text: o.name.split(' ')[0].slice(0, 30) || 'Customer' }] }
+          ] } })
+      })).json();
+      if (!sent.messages) throw new Error('wa send ' + JSON.stringify(sent.error || sent).slice(0, 200));
+    })());
     const rs = await Promise.allSettled(jobs);
     rs.forEach(r => { if (r.status === 'rejected') console.error('order-ticket mail failed', String(r.reason && r.reason.message).slice(0, 200)) });
     if (rs[0].status === 'rejected') return res.status(502).json({ ok: false, error: 'send failed' });
