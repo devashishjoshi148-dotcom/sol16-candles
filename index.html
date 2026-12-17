@@ -765,6 +765,24 @@ function showThanks(){
  setTimeout(()=>{try{downloadBill(false)}catch(e){}},700);
  
 }
+const SITE='https://sol16-candles.vercel.app/';
+const b64e=t=>btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=t=>decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/'))));
+const custNum=ph=>'91'+String(ph).replace(/\D/g,'').slice(-10);
+function invLink(o){return SITE+'#inv='+b64e(JSON.stringify([o.no,+o.date,o.items.map(i=>[i.name,i.qty,i.price]),o.name,o.phone,o.email,o.addr,o.city,o.state,o.pin,o.pay]))}
+function fromInvLink(h){const a=JSON.parse(b64d(h));return{no:String(a[0]),date:new Date(a[1]),items:a[2].map(r=>({name:String(r[0]),qty:+r[1],price:+r[2]})),total:a[2].reduce((t,r)=>t+r[1]*r[2],0),name:String(a[3]),phone:String(a[4]),email:a[5]?String(a[5]):'',addr:String(a[6]),city:String(a[7]),state:String(a[8]),pin:String(a[9]),pay:String(a[10])}}
+function custMsg(o){const pm=o.pay==='cod'?'Cash on delivery':o.pay==='online'?'Card / online':'UPI';return `Hi ${o.name.split(' ')[0]}! Thank you for your order with Sol.16 Candles.\n\nOrder no: ${o.no}\n${o.items.map(i=>`• ${i.name} × ${i.qty} – ${fmt(i.price*i.qty)}`).join('\n')}\nTotal: ${fmt(o.total)}\nPayment: ${pm}\n\nYour invoice (tap to view and download PDF):\n${invLink(o)}\n\nFor any help, reply here. Thank you!`}
+function custWa(o){return `https://wa.me/${custNum(o.phone)}?text=${encodeURIComponent(custMsg(o))}`}
+function showInvoice(o){
+ lastOrder=o;drawer(false);
+ $('thanks').setAttribute('aria-label','Invoice');
+ $('thanks').innerHTML=`<div class="tbox"><h2>Invoice</h2><p>Order <b>${esc(o.no)}</b> · ${o.date.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</p><div class="bprev"><b>${esc(o.name)}</b> · ${esc(o.phone)}<table>${o.items.map(i=>`<tr><td>${esc(i.name)}</td><td>×${i.qty}</td><td>${fmt(i.price*i.qty)}</td></tr>`).join('')}<tr class="t"><td colspan="2">Total</td><td>${fmt(o.total)}</td></tr></table><p>Deliver to: ${esc(o.addr)}, ${esc(o.city)}, ${esc(o.state)} - ${esc(o.pin)}</p></div><div class="ctas" style="justify-content:center;margin-top:1rem;flex-wrap:wrap"><button class="btn btn-dark" data-dl="1">Download invoice (PDF)</button><button class="btn btn-line" data-dl="share">Share PDF</button><a class="btn btn-wa" href="${custWa(o)}" target="_blank" rel="noopener">Send to ${esc(o.name.split(' ')[0])} on WhatsApp</a><button class="btn btn-line" id="thanksClose">Close</button></div></div>`;
+ $('thanks').hidden=false;
+ $('thanksClose').onclick=()=>{$('thanks').hidden=true;$('thanks').setAttribute('aria-label','Order placed');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
+}
+function checkInvHash(){const m=location.hash.match(/^#inv=([A-Za-z0-9_-]+)/);if(!m)return;try{showInvoice(fromInvLink(m[1]))}catch(e){}}
+window.addEventListener('hashchange',checkInvHash);
+setTimeout(checkInvHash,0);
 function printBill(){
  const o=lastOrder;if(!o)return;
  const rows=o.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${fmt(i.price)}</td><td>${fmt(i.price*i.qty)}</td></tr>`).join('');
@@ -856,8 +874,9 @@ $('checkout').onclick=async()=>{
  const pm=f.pay.value;
  msg+=`\nOrder number: ${orderNo}`;
  msg+=`\nPayment: ${pm==='cod'?'Cash on delivery':pm==='online'?'Card / online (please send payment link)':'UPI (I will pay and send the screenshot)'}`;
- const url=wa(msg);
  lastOrder={no:orderNo,date:new Date(),items:list.map(id=>{const p=getP(id);return{name:p.name,qty:cart[id],price:p.price}}),total:total,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),addr:f.addr.value.trim(),city:f.city.value.trim(),state:f.state.value,pin:f.pin.value.trim(),pay:pm};
+ msg+=`\n\nInvoice (PDF): ${invLink(lastOrder)}\n\nSol.16 - send invoice to customer on WhatsApp: ${custWa(lastOrder)}`;
+ const url=wa(msg);
  let extra='';
  if(pm==='upi'&&UPI_ID)extra=`<br>Pay ${fmt(total)} to UPI ID <b>${UPI_ID}</b> · <a href="upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=Sol.16%20Candles&am=${total}&cu=INR">Open UPI app</a>`;
  if(pm==='online'&&ONLINE_PAY_URL)extra=`<br><a href="${ONLINE_PAY_URL}" target="_blank" rel="noopener">Pay online (${fmt(total)})</a>`;
