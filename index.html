@@ -695,7 +695,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let lastOrder=null;
 const invLogo=new Image();invLogo.src='img/invlogo.jpg';
 function downloadBill(share){
- const o=lastOrder;if(!o)return;
+ const o=lastOrder;if(!o)return;if(!share)o.dled=true;
  const W=794,ROW=46,extra=Math.max(0,o.items.length-4)*ROW,H=1123+extra;
  const c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.scale(2,2);
  const BR='#5c3820',MU='#7a5c48',GD='#c49a6c',BG='#f3ebe3',LN='#e3d4c5',F='Arial,Helvetica,sans-serif';
@@ -768,7 +768,7 @@ function showThanks(){
  $('thanks').hidden=false;
  $('thanksClose').onclick=()=>{$('thanks').hidden=true};
  try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote">\u2713 Your invoice is being downloaded automatically. If it does not start, tap "Download invoice".</p>')}catch(e){}
- setTimeout(()=>{try{downloadBill(false)}catch(e){}},700);
+ if(!o.dled)setTimeout(()=>{try{downloadBill(false)}catch(e){}},300);
  autoSendInvoice(o);
  
 }
@@ -889,7 +889,7 @@ $('checkout').onclick=async()=>{
  if(pm==='online'&&ONLINE_PAY_URL)extra=`<br><a href="${ONLINE_PAY_URL}" target="_blank" rel="noopener">Pay online (${fmt(total)})</a>`;
  if(pm==='cod')extra='<br>Pay in cash on delivery.';
  $('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Open WhatsApp</a> if it didn’t open.${extra}`;
- if(!ORDER_KEY){window.open(url,'_blank','noopener');$('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Tap here to send it on WhatsApp</a> if it did not open.${extra}<br><button type="button" class="btn btn-line" data-dl="1" style="margin-top:.6rem;padding:.6rem 1.1rem">Download bill (PDF)</button>`;showThanks();return}
+ if(!ORDER_KEY){try{downloadBill(false)}catch(e){}window.open(url,'_blank','noopener');$('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Tap here to send it on WhatsApp</a> if it did not open.${extra}<br><button type="button" class="btn btn-line" data-dl="1" style="margin-top:.6rem;padding:.6rem 1.1rem">Download bill (PDF)</button>`;showThanks();return}
  const btn=$('checkout');btn.disabled=true;btn.textContent='Placing order…';$('note').textContent='Sending your order…';
  const phone=f.phone.value.trim();
  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:ORDER_KEY,subject:'New order '+orderNo+' - Sol.16 Candles',from_name:'Sol.16 Candles website',name:f.name.value.trim(),phone:phone,email:f.email.value.trim()||undefined,message:'Order '+orderNo+'\n'+msg})})
