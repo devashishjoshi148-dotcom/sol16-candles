@@ -590,6 +590,7 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
  <p class="note" id="note" role="status"></p>
 </aside>
 
+<script src="qr.js"></script>
 <script>
 const CUR='₹', WA_NUMBER='917016316947';
 const UPI_ID='7016316947@ptyes';          // add your UPI ID here, e.g. name@okhdfcbank
@@ -756,6 +757,15 @@ function downloadBill(share){
  if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(d=>d?d.save({filename:fname,data:blob}):anchor()).catch(e=>{try{const n=document.querySelector('#thanks .inote');if(n)n.innerHTML='Invoice could not be saved here ('+esc(String((e&&e.code)||e||'blocked'))+'). Please open <b>sol16-candles.vercel.app</b> in your browser to download it.'}catch(_){}});return}
  anchor();
 }
+function upiQrHtml(o){
+ try{
+  if(!UPI_ID||o.pay!=='upi'||typeof qrcode!=='function')return '';
+  const q=qrcode(0,'M');q.addData('upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent('Sol.16 Candles')+'&am='+o.total+'&cu=INR&tn='+encodeURIComponent(o.no));q.make();
+  const n=q.getModuleCount(),m=4,sz=n+m*2;let d='';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+='M'+(c+m)+' '+(r+m)+'h1v1h-1z';
+  return '<div style="text-align:center;margin-top:.6rem"><svg viewBox="0 0 '+sz+' '+sz+'" width="170" height="170" role="img" aria-label="UPI QR code to pay '+o.total+' rupees" style="background:#fff;border-radius:10px;border:1px solid #e6d9cd" shape-rendering="crispEdges"><path d="'+d+'" fill="#000"/></svg><div style="font-size:.85rem;margin-top:.3rem">Scan with any UPI app to pay '+fmt(o.total)+'</div></div>';
+ }catch(e){return ''}
+}
 function sendTicket(o){
  // Returns a promise: true if the shop owner's email was sent automatically, false otherwise (then we fall back to WhatsApp).
  return new Promise(res=>{
@@ -908,10 +918,10 @@ $('checkout').onclick=async()=>{
    try{localStorage.setItem('sol16last',JSON.stringify({no:lastOrder.no,phone:lastOrder.phone}))}catch(e){}
    $('note').innerHTML=`\u2713 Order placed! Your order number is <b>${orderNo}</b>.${extra}`;
    showThanks();
-   try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote">\u2713 Your order has reached us. We will contact you shortly.</p>'+(extra?'<p class="inote" style="font-size:.95rem">'+extra.replace(/^<br>/,'')+'</p>':''))}catch(e){}
+   try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote">\u2713 Your order has reached us. We will contact you shortly.</p>'+(extra?'<p class="inote" style="font-size:.95rem">'+extra.replace(/^<br>/,'')+upiQrHtml(lastOrder)+'</p>':''))}catch(e){}
    return;
   }
-  window.open(url,'_blank','noopener');$('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Tap here to send it on WhatsApp</a> if it did not open.${extra}<br><button type="button" class="btn btn-line" data-dl="1" style="margin-top:.6rem;padding:.6rem 1.1rem">Download bill (PDF)</button>`;showThanks();try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote"><a href="'+url+'" target="_blank" rel="noopener"><b>Tap here to send your order on WhatsApp</b></a></p>'+(extra?'<p class="inote" style="font-size:.95rem">'+extra.replace(/^<br>/,'')+'</p>':''))}catch(e){}return}
+  window.open(url,'_blank','noopener');$('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Tap here to send it on WhatsApp</a> if it did not open.${extra}<br><button type="button" class="btn btn-line" data-dl="1" style="margin-top:.6rem;padding:.6rem 1.1rem">Download bill (PDF)</button>`;showThanks();try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote"><a href="'+url+'" target="_blank" rel="noopener"><b>Tap here to send your order on WhatsApp</b></a></p>'+(extra?'<p class="inote" style="font-size:.95rem">'+extra.replace(/^<br>/,'')+upiQrHtml(lastOrder)+'</p>':''))}catch(e){}return}
  const btn=$('checkout');btn.disabled=true;btn.textContent='Placing order…';$('note').textContent='Sending your order…';
  const phone=f.phone.value.trim();
  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:ORDER_KEY,subject:'New order '+orderNo+' - Sol.16 Candles',from_name:'Sol.16 Candles website',name:f.name.value.trim(),phone:phone,email:f.email.value.trim()||undefined,message:'Order '+orderNo+'\n'+msg})})
