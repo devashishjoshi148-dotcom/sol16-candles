@@ -103,7 +103,7 @@ function buildPdf(o, logo) {
   [['Subtotal', inr(o.total)], ['Shipping', 'To be confirmed']].forEach((r, k) => { T(r[0], 360, y + k * 18, 9.5, false, MU); T(r[1], 549, y + k * 18, 9.5, false, MU, 'r') });
   R(352, y + 30, 207, 1.2, GD);
   T('GRAND TOTAL', 360, y + 50, 12, true); T(inr(o.total), 549, y + 50, 12, true, BR, 'r');
-  T('Payment status:', 46, y, 9.5, true); T(o.pay === 'cod' ? 'Pending (pay on delivery)' : 'Pending', 130, y, 9.5, false, MU);
+  T('Payment status:', 46, y, 9.5, true); T(o.pay === 'cod' ? 'Pending (pay on delivery)' : o.pay === 'upi' ? 'Paid via UPI (to be verified)' : 'Pending', 130, y, 9.5, false, MU);
   T('Thank you for shopping with SOL.16.', 46, y + 18, 9.5, false, MU);
 
   // footer

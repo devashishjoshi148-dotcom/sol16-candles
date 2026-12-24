@@ -46,6 +46,7 @@ function buildTicketPdf(o) {
   T(o.name, 40, y, 14, true); y += 22;
   T('Phone: +91 ' + o.phone, 40, y, 12); y += 22;
   wrap([o.addr, o.city, o.state].filter(Boolean).join(', ') + (o.pin ? ' - ' + o.pin : ''), 78).forEach(l => { T(l, 40, y, 12); y += 18 });
+  y += 10; T('Payment: ' + (o.pay === 'upi' ? 'UPI - customer says PAID, please verify' : o.pay === 'cod' ? 'Cash on delivery' : 'Card / online'), 40, y, 12, true, BR);
   const content = ops.join('\n');
   const parts = [], offs = []; let len = 0;
   const add = b => { parts.push(b); len += b.length };
@@ -96,7 +97,7 @@ module.exports = async (req, res) => {
     const jobs = [tr.sendMail({
       from, to: OWNER, replyTo: cust || undefined,
       subject: `New order ${o.no} - ${short.join(', ').slice(0, 90)}`,
-      text: [`New order ${o.no}`, '', ...short, '', `${o.name}`, `+91 ${o.phone}`, addr, '', 'Order ticket PDF attached.'].join('\n'),
+      text: [`New order ${o.no}`, '', ...short, '', `${o.name}`, `+91 ${o.phone}`, addr, `Payment: ${o.pay === 'upi' ? 'UPI - customer says paid, please verify' : o.pay === 'cod' ? 'Cash on delivery' : 'Card / online'}`, '', 'Order ticket PDF attached.'].join('\n'),
       html: `<h3>New order ${esc(o.no)}</h3><p>${short.map(esc).join('<br>')}</p><p><b>${esc(o.name)}</b><br>+91 ${o.phone}<br>${esc(addr)}</p><p>Order ticket PDF attached.</p>`,
       attachments: ticket
     })];

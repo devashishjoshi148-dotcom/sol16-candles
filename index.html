@@ -310,6 +310,16 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 .pay legend{font-size:.82rem;letter-spacing:.04em;color:var(--muted);padding:0 .3rem}
 .pay label{display:flex;gap:.5rem;align-items:center;cursor:pointer}
 .payhint{margin:.2rem 0 0;font-size:.8rem;color:var(--muted)}
+.upip{margin-top:.7rem;padding:.9rem;border:1.5px solid var(--gold);border-radius:14px;background:#fffdfa;text-align:center}
+.upip h4{margin:0 0 .15rem;font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--brown)}
+.upip .amt{font-size:1.6rem;font-weight:600;color:var(--brown);margin:.1rem 0 .5rem}
+.upip .apps{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin:.5rem 0}
+.upip .apps a{display:block;padding:.6rem .4rem;border:1px solid var(--gold);border-radius:999px;color:var(--brown);text-decoration:none;font-weight:600;font-size:.92rem;background:#fff}
+.upip .apps a:first-child{background:var(--brown);color:#fff;border-color:var(--brown)}
+.upip .uid{font-size:.9rem;margin:.4rem 0}.upip .uid button{margin-left:.4rem;padding:.2rem .7rem;border:1px solid var(--gold);border-radius:999px;background:#fff;color:var(--brown);cursor:pointer;font:inherit;font-size:.8rem}
+.upip .paid{display:flex;gap:.5rem;align-items:flex-start;text-align:left;margin-top:.7rem;padding:.6rem;border-radius:10px;background:var(--cream);font-size:.92rem}
+.upip .paid input{margin-top:.2rem;flex:none}.upip .paid.bad{outline:2px solid #c0392b;background:#fdecea}
+.upip .qrh{font-size:.8rem;color:var(--muted)}
 .err{color:#a3372a;font-size:.82rem;min-height:1em;margin:0}
 .mailline{margin:.9rem 0 0;font-size:.95rem}.mailline a{color:var(--brown);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .inote{font-size:.82rem;color:#1f6b3f;margin:.8rem 0 0;text-align:center}
@@ -581,6 +591,7 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
    <label><input type="radio" name="pay" value="cod"> Cash on delivery</label>
    <label><input type="radio" name="pay" value="online"> Card / online</label>
    <p class="payhint" id="payHint"></p>
+   <div id="upiPanel" class="upip" hidden></div>
   </fieldset>
   <p class="err" id="shipErr"></p>
  </form>
@@ -681,9 +692,9 @@ $('qv').addEventListener('click',e=>{if(e.target===$('qv'))$('qv').close()});
 const SHIPKEY='sol16ship';
 try{const sv=JSON.parse(localStorage.getItem(SHIPKEY)||'{}');for(const k in sv)if(k!=='city'&&$('ship').elements[k])$('ship').elements[k].value=sv[k]}catch(e){}
 $('ship').addEventListener('input',()=>{$('shipErr').textContent='';const f=$('ship').elements,o={name:f.name.value,phone:f.phone.value,addr:f.addr.value,city:f.city.value,pin:f.pin.value,email:f.email.value};try{localStorage.setItem(SHIPKEY,JSON.stringify(o))}catch(e){}});
-const PAYTXT={upi:UPI_ID?'Pay by UPI right after you place the order. We confirm your order once the payment is received.':'We will call you with the UPI details.',cod:'Pay in cash when your order is delivered.',online:ONLINE_PAY_URL?'Pay by card, UPI or net banking on a secure payment page.':'We will call you to share a secure payment link.'};
+const PAYTXT={upi:UPI_ID?'Pay with your UPI app below, tick "I have paid", then place your order. We verify the payment and confirm.':'We will call you with the UPI details.',cod:'Pay in cash when your order is delivered.',online:ONLINE_PAY_URL?'Pay by card, UPI or net banking on a secure payment page.':'We will call you to share a secure payment link.'};
 function payHint(){$('payHint').textContent=PAYTXT[$('ship').elements.pay.value]}
-$('ship').addEventListener('change',payHint);payHint();
+$('ship').addEventListener('change',()=>{payHint();upiPanel()});payHint();
 const INDIA={};('Andaman and Nicobar Islands:Port Blair|Andhra Pradesh:Visakhapatnam,Vijayawada,Guntur,Nellore,Tirupati,Kurnool,Rajahmundry,Kakinada,Kadapa,Anantapur|Arunachal Pradesh:Itanagar,Naharlagun,Pasighat,Tawang|Assam:Guwahati,Silchar,Dibrugarh,Jorhat,Nagaon,Tezpur|Bihar:Patna,Gaya,Bhagalpur,Muzaffarpur,Darbhanga,Purnia,Arrah|Chandigarh:Chandigarh|Chhattisgarh:Raipur,Bhilai,Bilaspur,Korba,Durg,Raigarh|Dadra and Nagar Haveli and Daman and Diu:Daman,Silvassa,Diu|Delhi:New Delhi,Delhi|Goa:Panaji,Margao,Vasco da Gama,Mapusa,Ponda|Gujarat:Vadodara,Ahmedabad,Surat,Rajkot,Gandhinagar,Bhavnagar,Jamnagar,Junagadh,Anand,Nadiad,Bharuch,Ankleshwar,Mehsana,Morbi,Navsari,Vapi,Valsad,Bhuj,Gandhidham,Porbandar,Surendranagar,Godhra,Palanpur,Patan,Amreli|Haryana:Gurugram,Faridabad,Panipat,Ambala,Karnal,Hisar,Rohtak,Sonipat,Yamunanagar,Panchkula|Himachal Pradesh:Shimla,Dharamshala,Solan,Mandi,Kullu,Manali|Jammu and Kashmir:Srinagar,Jammu,Anantnag,Baramulla|Jharkhand:Ranchi,Jamshedpur,Dhanbad,Bokaro,Hazaribagh,Deoghar|Karnataka:Bengaluru,Mysuru,Hubballi,Mangaluru,Belagavi,Kalaburagi,Davangere,Ballari,Shivamogga,Udupi|Kerala:Thiruvananthapuram,Kochi,Kozhikode,Thrissur,Kollam,Kannur,Alappuzha,Palakkad,Kottayam|Ladakh:Leh,Kargil|Lakshadweep:Kavaratti|Madhya Pradesh:Indore,Bhopal,Jabalpur,Gwalior,Ujjain,Sagar,Rewa,Satna,Ratlam|Maharashtra:Mumbai,Pune,Nagpur,Nashik,Thane,Aurangabad,Solapur,Kolhapur,Amravati,Navi Mumbai,Pimpri-Chinchwad,Nanded,Sangli|Manipur:Imphal,Thoubal,Churachandpur|Meghalaya:Shillong,Tura,Jowai|Mizoram:Aizawl,Lunglei,Champhai|Nagaland:Kohima,Dimapur,Mokokchung|Odisha:Bhubaneswar,Cuttack,Rourkela,Berhampur,Sambalpur,Puri|Puducherry:Puducherry,Karaikal|Punjab:Ludhiana,Amritsar,Jalandhar,Patiala,Bathinda,Mohali,Pathankot|Rajasthan:Jaipur,Jodhpur,Udaipur,Kota,Ajmer,Bikaner,Alwar,Bhilwara,Sikar,Pushkar|Sikkim:Gangtok,Namchi,Pelling|Tamil Nadu:Chennai,Coimbatore,Madurai,Tiruchirappalli,Salem,Tiruppur,Erode,Vellore,Tirunelveli,Thanjavur|Telangana:Hyderabad,Secunderabad,Warangal,Nizamabad,Karimnagar,Khammam|Tripura:Agartala,Dharmanagar,Udaipur (Tripura)|Uttar Pradesh:Lucknow,Kanpur,Varanasi,Agra,Prayagraj,Ghaziabad,Noida,Meerut,Bareilly,Aligarh,Moradabad,Gorakhpur,Mathura,Jhansi|Uttarakhand:Dehradun,Haridwar,Rishikesh,Haldwani,Roorkee,Nainital|West Bengal:Kolkata,Howrah,Durgapur,Siliguri,Asansol,Bardhaman,Kharagpur').split('|').forEach(r=>{const i=r.indexOf(':');INDIA[r.slice(0,i)]=r.slice(i+1).split(',')});
 (function(){const f=$('ship').elements,sSel=f.state,cSel=f.citysel;
  Object.keys(INDIA).forEach(s=>sSel.add(new Option(s,s)));
@@ -729,7 +740,7 @@ function downloadBill(share){
   T(String(k+1),62,my,'12.5px '+F,'#222');T(i.name,104,my,'13px '+F,'#111');T(String(i.qty),470,my,'13px '+F,'#111','center');T(fmt(i.price),514,my,'13px '+F,'#111');T(fmt(i.price*i.qty),634,my,'13px '+F,'#111');y+=ROW});
  // payment + totals
  y+=28;const py=y;
- const pm=o.pay==='cod'?'Cash on delivery':o.pay==='online'?'Card / online':'UPI',ps=o.pay==='cod'?'Pending (pay on delivery)':'Pending';
+ const pm=o.pay==='cod'?'Cash on delivery':o.pay==='online'?'Card / online':'UPI',ps=o.pay==='cod'?'Pending (pay on delivery)':o.pay==='upi'?'Paid via UPI (to be verified)':'Pending';
  T('Payment method:',60,py,'700 12.5px '+F,BR);T(pm,170,py,'12.5px '+F,MU);
  T('Payment status:',60,py+20,'700 12.5px '+F,BR);T(ps,170,py+20,'12.5px '+F,MU);
  T('Notes:',60,py+40,'700 12.5px '+F,BR);T('Thank you for shopping with SOL.16.',108,py+40,'12.5px '+F,MU);
@@ -757,14 +768,35 @@ function downloadBill(share){
  if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(d=>d?d.save({filename:fname,data:blob}):anchor()).catch(e=>{try{const n=document.querySelector('#thanks .inote');if(n)n.innerHTML='Invoice could not be saved here ('+esc(String((e&&e.code)||e||'blocked'))+'). Please open <b>sol16-candles.vercel.app</b> in your browser to download it.'}catch(_){}});return}
  anchor();
 }
-function upiQrHtml(o){
+function upiLink(total,no,scheme){
+ return (scheme||'upi://pay')+'?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent('Sol.16 Candles')+'&am='+total+'&cu=INR&tn='+encodeURIComponent(no);
+}
+function upiQrSvg(total,no){
  try{
-  if(!UPI_ID||o.pay!=='upi'||typeof qrcode!=='function')return '';
-  const q=qrcode(0,'M');q.addData('upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent('Sol.16 Candles')+'&am='+o.total+'&cu=INR&tn='+encodeURIComponent(o.no));q.make();
+  if(typeof qrcode!=='function')return '';
+  const q=qrcode(0,'M');q.addData(upiLink(total,no));q.make();
   const n=q.getModuleCount(),m=4,sz=n+m*2;let d='';
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+='M'+(c+m)+' '+(r+m)+'h1v1h-1z';
-  return '<div style="text-align:center;margin-top:.6rem"><svg viewBox="0 0 '+sz+' '+sz+'" width="170" height="170" role="img" aria-label="UPI QR code to pay '+o.total+' rupees" style="background:#fff;border-radius:10px;border:1px solid #e6d9cd" shape-rendering="crispEdges"><path d="'+d+'" fill="#000"/></svg><div style="font-size:.85rem;margin-top:.3rem">Scan with any UPI app to pay '+fmt(o.total)+'</div></div>';
+  return '<svg viewBox="0 0 '+sz+' '+sz+'" width="160" height="160" role="img" aria-label="UPI QR code to pay '+total+' rupees" style="background:#fff;border-radius:10px;border:1px solid #e6d9cd" shape-rendering="crispEdges"><path d="'+d+'" fill="#000"/></svg>';
  }catch(e){return ''}
+}
+let pendNo='',upiAmt=0;
+function upiPanel(){
+ const el=$('upiPanel');if(!el)return;
+ const f=$('ship'),show=!!UPI_ID&&f.elements.pay.value==='upi'&&!f.hidden;
+ let total=0;ids().forEach(id=>{total+=getP(id).price*cart[id]});
+ if(!show||!total){el.hidden=true;return}
+ el.hidden=false;
+ if(!pendNo)pendNo='SOL16-'+Date.now().toString().slice(-6);
+ if(upiAmt===total&&el.firstChild)return;
+ upiAmt=total;
+ el.innerHTML=`<h4>Pay with UPI</h4><div class="amt">${fmt(total)}</div>
+ <div class="apps"><a href="${upiLink(total,pendNo,'tez://upi/pay')}">Google Pay</a><a href="${upiLink(total,pendNo,'phonepe://pay')}">PhonePe</a><a href="${upiLink(total,pendNo,'paytmmp://pay')}">Paytm</a><a href="${upiLink(total,pendNo)}">Other UPI app</a></div>
+ <div class="qrh">On a computer? Scan this QR with any UPI app</div>${upiQrSvg(total,pendNo)}
+ <div class="uid">UPI ID: <b>${UPI_ID}</b><button type="button" id="upiCopy">Copy</button></div>
+ <label class="paid" id="paidW"><input type="checkbox" name="paid"> <span>I have paid ${fmt(total)} by UPI. Place my order and send me the invoice.</span></label>`;
+ const pc=$('ship').elements.paid;if(pc)pc.onchange=()=>{const w=$('paidW');if(w)w.classList.remove('bad')};
+ const cb=$('upiCopy');if(cb)cb.onclick=()=>{try{navigator.clipboard.writeText(UPI_ID);cb.textContent='Copied'}catch(e){cb.textContent=UPI_ID}};
 }
 function sendTicket(o){
  // Returns a promise: true if the shop owner's email was sent automatically, false otherwise (then we fall back to WhatsApp).
@@ -875,9 +907,9 @@ const wIn=(h,n)=>(' '+h+' ').indexOf(' '+n+' ')>-1;
 async function loadPD(){if(PD)return PD;for(let i=0;i<2&&!PD;i++){try{const r=await fetch('pindata.json');if(!r.ok)throw 0;PD=await r.json()}catch(e){PD=null}}return PD}
 function cityRec(city,rec){const c=nrm(city);if(!c)return false;const ns=[c].concat(PD.a[c]||[]);const ds=rec[1]?rec[1].split('|'):[],os=rec[2]?rec[2].split('|'):[];return ns.some(n=>ds.some(d=>d===n||wIn(d,n))||os.some(o=>o===n||o.indexOf(n+' ')===0))}
 $('checkout').onclick=async()=>{
- if($('ship').hidden){$('ship').hidden=false;$('checkout').textContent='Confirm & place order';$('note').textContent='Please add your delivery details to finish your order.';$('ship').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if($('ship').hidden){$('ship').hidden=false;try{upiPanel()}catch(e){}$('checkout').textContent='Confirm & place order';$('note').textContent='Please add your delivery details to finish your order.';$('ship').scrollIntoView({behavior:'smooth',block:'start'});return}
  const f=$('ship').elements;
- const orderNo='SOL16-'+Date.now().toString().slice(-6);
+ const orderNo=(pendNo&&f.pay.value==='upi'&&UPI_ID)?pendNo:'SOL16-'+Date.now().toString().slice(-6);
  const fl=el=>el.closest('.fld');
  const clr=()=>$('ship').querySelectorAll('.fld.bad').forEach(x=>x.classList.remove('bad','inv'));
  const bad=(el,msg)=>{const w=fl(el);w.classList.add('bad');if(msg){w.classList.add('inv');w.dataset.msg=msg}};
@@ -895,16 +927,17 @@ $('checkout').onclick=async()=>{
   if(addr.length<10||!/[A-Za-zऀ-෿]{3}/.test(addr)){ab('Please write your full address (house no, street, area).');return}
 }
  $('shipErr').textContent='';
+ if(f.pay.value==='upi'&&UPI_ID){const cb=f.paid;if(!cb||!cb.checked){const w=$('paidW');if(w)w.classList.add('bad');$('shipErr').textContent='Please pay by UPI first, then tick "I have paid".';($('paidW')||$('upiPanel')).scrollIntoView({behavior:'smooth',block:'center'});return}}
  const list=ids();let total=0;
  const lines=list.map(id=>{const p=getP(id);total+=p.price*cart[id];return `${p.name} × ${cart[id]}`});
  let msg=`New order\nName: ${f.name.value.trim()}\n${lines.join('\n')}`;
  if(f.gift.value.trim())msg+=`\nGift message: ${f.gift.value.trim()}`;
  const pm=f.pay.value;
- lastOrder={no:orderNo,date:new Date(),items:list.map(id=>{const p=getP(id);return{name:p.name,qty:cart[id],price:p.price}}),total:total,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),addr:f.addr.value.trim(),city:f.city.value.trim(),state:f.state.value,pin:f.pin.value.trim(),pay:pm};
+ lastOrder={no:orderNo,date:new Date(),items:list.map(id=>{const p=getP(id);return{name:p.name,qty:cart[id],price:p.price}}),total:total,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),addr:f.addr.value.trim(),city:f.city.value.trim(),state:f.state.value,pin:f.pin.value.trim(),pay:pm};pendNo='';upiAmt=0;
  msg+=``;
  const url=wa(msg);
  let extra='';
- if(pm==='upi'&&UPI_ID)extra=`<br>Pay ${fmt(total)} to UPI ID <b>${UPI_ID}</b> · <a href="upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=Sol.16%20Candles&am=${total}&cu=INR">Open UPI app</a>`;
+ if(pm==='upi'&&UPI_ID)extra=`<br>\u2713 Paid ${fmt(total)} by UPI. We will verify the payment and confirm your order.`;
  if(pm==='online'&&ONLINE_PAY_URL)extra=`<br><a href="${ONLINE_PAY_URL}" target="_blank" rel="noopener">Pay online (${fmt(total)})</a>`;
  if(pm==='cod')extra='<br>Pay in cash on delivery.';
  $('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Open WhatsApp</a> if it didn’t open.${extra}`;
@@ -918,10 +951,10 @@ $('checkout').onclick=async()=>{
    try{localStorage.setItem('sol16last',JSON.stringify({no:lastOrder.no,phone:lastOrder.phone}))}catch(e){}
    $('note').innerHTML=`\u2713 Order placed! Your order number is <b>${orderNo}</b>.${extra}`;
    showThanks();
-   try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote">\u2713 Your order has reached us. We will contact you shortly.</p>'+(extra?'<p class="inote" style="font-size:.95rem">'+extra.replace(/^<br>/,'')+upiQrHtml(lastOrder)+'</p>':''))}catch(e){}
+   try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote">\u2713 Your order has reached us. We will contact you shortly.</p>'+(extra?'<p class="inote" style="font-size:.95rem">'+extra.replace(/^<br>/,'')+'</p>':''))}catch(e){}
    return;
   }
-  window.open(url,'_blank','noopener');$('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Tap here to send it on WhatsApp</a> if it did not open.${extra}<br><button type="button" class="btn btn-line" data-dl="1" style="margin-top:.6rem;padding:.6rem 1.1rem">Download bill (PDF)</button>`;showThanks();try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote"><a href="'+url+'" target="_blank" rel="noopener"><b>Tap here to send your order on WhatsApp</b></a></p>'+(extra?'<p class="inote" style="font-size:.95rem">'+extra.replace(/^<br>/,'')+upiQrHtml(lastOrder)+'</p>':''))}catch(e){}return}
+  window.open(url,'_blank','noopener');$('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Tap here to send it on WhatsApp</a> if it did not open.${extra}<br><button type="button" class="btn btn-line" data-dl="1" style="margin-top:.6rem;padding:.6rem 1.1rem">Download bill (PDF)</button>`;showThanks();try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote"><a href="'+url+'" target="_blank" rel="noopener"><b>Tap here to send your order on WhatsApp</b></a></p>'+(extra?'<p class="inote" style="font-size:.95rem">'+extra.replace(/^<br>/,'')+'</p>':''))}catch(e){}return}
  const btn=$('checkout');btn.disabled=true;btn.textContent='Placing order…';$('note').textContent='Sending your order…';
  const phone=f.phone.value.trim();
  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:ORDER_KEY,subject:'New order '+orderNo+' - Sol.16 Candles',from_name:'Sol.16 Candles website',name:f.name.value.trim(),phone:phone,email:f.email.value.trim()||undefined,message:'Order '+orderNo+'\n'+msg})})
@@ -936,6 +969,7 @@ function observe(){
  io=io||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
  els.forEach(x=>io.observe(x));
 }
+(function(){const r0=render;render=function(){r0.apply(this,arguments);try{upiPanel()}catch(e){}}})();
 filters();grid();render();observe();
 
 
