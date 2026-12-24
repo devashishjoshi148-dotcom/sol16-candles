@@ -757,7 +757,13 @@ function downloadBill(share){
  anchor();
 }
 function sendTicket(o){
- try{fetch('/api/order-ticket',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({no:o.no,items:o.items,name:o.name,phone:o.phone,email:o.email,addr:o.addr,city:o.city,state:o.state,pin:o.pin,pay:o.pay})}).catch(()=>{})}catch(e){}
+ // Returns a promise: true if the shop owner's email was sent automatically, false otherwise (then we fall back to WhatsApp).
+ return new Promise(res=>{
+  let done=false;const fin=v=>{if(!done){done=true;res(v)}};
+  const t=setTimeout(()=>fin(false),12000);
+  try{fetch('/api/order-ticket',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:o.no,items:o.items,name:o.name,phone:o.phone,email:o.email,addr:o.addr,city:o.city,state:o.state,pin:o.pin,pay:o.pay})})
+   .then(r=>r.ok?r.json():null).then(j=>{clearTimeout(t);fin(!!(j&&j.ok))}).catch(()=>{clearTimeout(t);fin(false)})}catch(e){clearTimeout(t);fin(false)}
+ });
 }
 function autoSendInvoice(o){
  if(o.autoSent)return;o.autoSent=true;
@@ -886,14 +892,26 @@ $('checkout').onclick=async()=>{
  const pm=f.pay.value;
  lastOrder={no:orderNo,date:new Date(),items:list.map(id=>{const p=getP(id);return{name:p.name,qty:cart[id],price:p.price}}),total:total,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),addr:f.addr.value.trim(),city:f.city.value.trim(),state:f.state.value,pin:f.pin.value.trim(),pay:pm};
  msg+=``;
- sendTicket(lastOrder);
  const url=wa(msg);
  let extra='';
  if(pm==='upi'&&UPI_ID)extra=`<br>Pay ${fmt(total)} to UPI ID <b>${UPI_ID}</b> · <a href="upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=Sol.16%20Candles&am=${total}&cu=INR">Open UPI app</a>`;
  if(pm==='online'&&ONLINE_PAY_URL)extra=`<br><a href="${ONLINE_PAY_URL}" target="_blank" rel="noopener">Pay online (${fmt(total)})</a>`;
  if(pm==='cod')extra='<br>Pay in cash on delivery.';
  $('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Open WhatsApp</a> if it didn’t open.${extra}`;
- if(!ORDER_KEY){try{downloadBill(false)}catch(e){}window.open(url,'_blank','noopener');$('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Tap here to send it on WhatsApp</a> if it did not open.${extra}<br><button type="button" class="btn btn-line" data-dl="1" style="margin-top:.6rem;padding:.6rem 1.1rem">Download bill (PDF)</button>`;showThanks();return}
+ if(!ORDER_KEY){
+  try{downloadBill(false)}catch(e){}
+  const pbtn=$('checkout');pbtn.disabled=true;pbtn.textContent='Placing order…';$('note').textContent='Sending your order…';
+  const auto=await sendTicket(lastOrder);
+  pbtn.textContent=$('ship').hidden?'Place order':'Confirm & place order';pbtn.disabled=false;
+  if(auto){
+   cart={};render();$('ship').hidden=true;
+   try{localStorage.setItem('sol16last',JSON.stringify({no:lastOrder.no,phone:lastOrder.phone}))}catch(e){}
+   $('note').innerHTML=`\u2713 Order placed! Your order number is <b>${orderNo}</b>.${extra}`;
+   showThanks();
+   try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote">\u2713 Your order has reached us. We will contact you shortly.</p>')}catch(e){}
+   return;
+  }
+  window.open(url,'_blank','noopener');$('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Tap here to send it on WhatsApp</a> if it did not open.${extra}<br><button type="button" class="btn btn-line" data-dl="1" style="margin-top:.6rem;padding:.6rem 1.1rem">Download bill (PDF)</button>`;showThanks();try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote"><a href="'+url+'" target="_blank" rel="noopener"><b>Tap here to send your order on WhatsApp</b></a></p>')}catch(e){}return}
  const btn=$('checkout');btn.disabled=true;btn.textContent='Placing order…';$('note').textContent='Sending your order…';
  const phone=f.phone.value.trim();
  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:ORDER_KEY,subject:'New order '+orderNo+' - Sol.16 Candles',from_name:'Sol.16 Candles website',name:f.name.value.trim(),phone:phone,email:f.email.value.trim()||undefined,message:'Order '+orderNo+'\n'+msg})})
