@@ -12,6 +12,7 @@
 
 const nodemailer = require('nodemailer');
 const { buildPdf, readOrder, getLogo } = require('./send-invoice');
+const { pack } = require('./_approve');
 const hits = new Map(); // best-effort per-IP limit (per server instance)
 const inr = n => 'Rs. ' + Number(n).toLocaleString('en-IN');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -94,20 +95,16 @@ module.exports = async (req, res) => {
 
     const ticket = [{ filename: o.no + '-order.pdf', content: buildTicketPdf(o), contentType: 'application/pdf' }];
     const short = o.items.map(i => `${i.name} x ${i.qty}`);
+    const { d: ad, s: as } = pack(o);
+    const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'sol16-candles.vercel.app');
+    const link = `https://${host}/api/approve?d=${ad}&s=${as}`;
     const jobs = [tr.sendMail({
       from, to: OWNER, replyTo: cust || undefined,
-      subject: `New order ${o.no} - ${short.join(', ').slice(0, 90)}`,
-      text: [`New order ${o.no}`, '', ...short, '', `${o.name}`, `+91 ${o.phone}`, addr, `Payment: ${o.pay === 'upi' ? 'UPI - customer says paid, please verify' : o.pay === 'cod' ? 'Cash on delivery' : 'Card / online'}`, '', 'Order ticket PDF attached.'].join('\n'),
-      html: `<h3>New order ${esc(o.no)}</h3><p>${short.map(esc).join('<br>')}</p><p><b>${esc(o.name)}</b><br>+91 ${o.phone}<br>${esc(addr)}</p><p>Order ticket PDF attached.</p>`,
+      subject: `Approve order ${o.no} - ${short.join(', ').slice(0, 90)}`,
+      text: [`New order ${o.no}`, '', ...short, '', `${o.name}`, `+91 ${o.phone}`, addr, `Payment: ${o.pay === 'upi' ? 'UPI - customer says paid, please verify' : o.pay === 'cod' ? 'Cash on delivery' : 'Card / online'}`, '', 'APPROVE or DECLINE this order: ' + link, '', 'Order ticket PDF attached.'].join('\n'),
+      html: `<h3>New order ${esc(o.no)}</h3><p>${short.map(esc).join('<br>')}</p><p><b>${esc(o.name)}</b><br>+91 ${o.phone}<br>${esc(addr)}</p><p><a href="${link}" style="display:inline-block;background:#1f8f4e;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Approve or decline this order</a></p><p>Order ticket PDF attached.</p>`,
       attachments: ticket
     })];
-    if (cust) jobs.push(tr.sendMail({
-      from, to: cust, replyTo: OWNER,
-      subject: `Your Sol.16 Candles invoice - order ${o.no}`,
-      text: `Hi ${o.name.split(' ')[0]},\n\nThank you for your order with Sol.16 Candles!\n\nOrder no: ${o.no}\n${lines.join('\n')}\nTotal: ${inr(o.total)}\nPayment: ${pm}\n\nYour invoice is attached as a PDF. We will contact you on +91 ${o.phone} to confirm your order.\n\nWith love,\nSol.16 Candles\n+91 70163 16947 | sol16-candles.vercel.app | @sol.16candles`,
-      html: `<p>Hi ${esc(o.name.split(' ')[0])},</p><p>Thank you for your order with <b>Sol.16 Candles</b>!</p><p>Order no: <b>${esc(o.no)}</b><br>${lines.map(esc).join('<br>')}<br><b>Total: ${esc(inr(o.total))}</b><br>Payment: ${esc(pm)}</p><p>Your invoice is attached as a PDF. We will contact you on +91 ${o.phone} to confirm your order.</p><p>With love,<br>Sol.16 Candles<br>+91 70163 16947 | sol16-candles.vercel.app | @sol.16candles</p>`,
-      attachments: attach
-    }));
     // Optional: also send the short ticket PDF to the owner's WhatsApp (WhatsApp Business Cloud API).
     // Needs WA_TOKEN + WA_PHONE_ID (same as send-invoice) and an approved template with a document header
     // named WA_OWNER_TEMPLATE (default: order_ticket) whose body has 2 variables: {{1}} order no, {{2}} customer name.
@@ -132,7 +129,7 @@ module.exports = async (req, res) => {
     const rs = await Promise.allSettled(jobs);
     rs.forEach(r => { if (r.status === 'rejected') console.error('order-ticket mail failed', String(r.reason && r.reason.message).slice(0, 200)) });
     if (rs[0].status === 'rejected') return res.status(502).json({ ok: false, error: 'send failed' });
-    return res.status(200).json({ ok: true, customer: cust ? rs[1].status === 'fulfilled' : false });
+    return res.status(200).json({ ok: true, awaitingApproval: true });
   } catch (e) {
     console.error('order-ticket failed', e.message);
     return res.status(502).json({ ok: false, error: 'send failed' });

@@ -826,12 +826,9 @@ function showThanks(){
  const o=lastOrder;if(!o)return;drawer(false);
  const cols=['#b88a5c','#5e3a22','#f2b8b0','#1f8f4e','#f4c27a'];
  let c='';for(let k=0;k<44;k++)c+=`<i style="left:${Math.random()*100}%;background:${cols[k%5]};animation-duration:${2.4+Math.random()*2}s;animation-delay:${Math.random()*1.2}s"></i>`;
- $('thanks').innerHTML=`<div class="confetti">${c}</div><div class="tbox"><svg class="tick" viewBox="0 0 56 56" width="84" height="84" aria-hidden="true"><circle cx="28" cy="28" r="26.5"/><path d="M16 29l8 8 16-17"/></svg><h2>Thank you, ${esc(o.name.split(' ')[0])}!</h2><p>Your order <b>${esc(o.no)}</b> has been placed.</p><p>Total: <b>${fmt(o.total)}</b></p><div class="bprev"><b>Your invoice</b><table>${o.items.map(i=>`<tr><td>${esc(i.name)}</td><td>×${i.qty}</td><td>${fmt(i.price*i.qty)}</td></tr>`).join('')}<tr class="t"><td colspan="2">Total</td><td>${fmt(o.total)}</td></tr></table><p>Deliver to: ${esc(o.addr)}, ${esc(o.city)}, ${esc(o.state)} - ${esc(o.pin)}</p></div><p>We will contact you to confirm.</p><div class="ctas" style="justify-content:center;margin-top:1rem"><button class="btn btn-dark" data-dl="1">Download invoice</button><button class="btn btn-line" data-dl="share">Share invoice (PDF)</button><button class="btn btn-line" id="thanksClose">Close</button></div></div>`;
+ $('thanks').innerHTML=`<div class="confetti">${c}</div><div class="tbox"><svg class="tick" viewBox="0 0 56 56" width="84" height="84" aria-hidden="true"><circle cx="28" cy="28" r="26.5"/><path d="M16 29l8 8 16-17"/></svg><h2>Thank you, ${esc(o.name.split(' ')[0])}!</h2><p>Your order request <b>${esc(o.no)}</b> has been sent to us for approval.</p><p>Total: <b>${fmt(o.total)}</b></p><div class="bprev"><b>Your order</b><table>${o.items.map(i=>`<tr><td>${esc(i.name)}</td><td>×${i.qty}</td><td>${fmt(i.price*i.qty)}</td></tr>`).join('')}<tr class="t"><td colspan="2">Total</td><td>${fmt(o.total)}</td></tr></table><p>Deliver to: ${esc(o.addr)}, ${esc(o.city)}, ${esc(o.state)} - ${esc(o.pin)}</p></div><p>We will check and approve your order shortly. After approval your order is placed and your invoice is sent to you.</p><div class="ctas" style="justify-content:center;margin-top:1rem"><button class="btn btn-dark" id="thanksClose">Close</button></div></div>`;
  $('thanks').hidden=false;
  $('thanksClose').onclick=()=>{$('thanks').hidden=true};
- try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote">\u2713 Your invoice is being downloaded automatically. If it does not start, tap "Download invoice".</p>')}catch(e){}
- if(!o.dled)setTimeout(()=>{try{downloadBill(false)}catch(e){}},300);
- autoSendInvoice(o);
  
 }
 const SITE='https://sol16-candles.vercel.app/';
@@ -939,7 +936,7 @@ $('checkout').onclick=async()=>{
  if(f.pay.value==='upi'&&UPI_ID){const cb=f.paid;if(!cb||!cb.checked){const w=$('paidW');if(w)w.classList.add('bad');$('shipErr').textContent='Please pay by UPI first, then tick "I have paid".';($('paidW')||$('upiPanel')).scrollIntoView({behavior:'smooth',block:'center'});return}}
  const list=ids();let total=0;
  const lines=list.map(id=>{const p=getP(id);total+=p.price*cart[id];return `${p.name} × ${cart[id]}`});
- let msg=`New order\nName: ${f.name.value.trim()}\n${lines.join('\n')}`;
+ let msg=`New order request\nName: ${f.name.value.trim()}\n${lines.join('\n')}`;
  if(f.gift.value.trim())msg+=`\nGift message: ${f.gift.value.trim()}`;
  const pm=f.pay.value;
  lastOrder={no:orderNo,date:new Date(),items:list.map(id=>{const p=getP(id);return{name:p.name,qty:cart[id],price:p.price}}),total:total,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),addr:f.addr.value.trim(),city:f.city.value.trim(),state:f.state.value,pin:f.pin.value.trim(),pay:pm};pendNo='';upiAmt=0;
@@ -951,19 +948,18 @@ $('checkout').onclick=async()=>{
  if(pm==='cod')extra='<br>Pay in cash on delivery.';
  $('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Open WhatsApp</a> if it didn’t open.${extra}`;
  if(!ORDER_KEY){
-  try{downloadBill(false)}catch(e){}
   const pbtn=$('checkout');pbtn.disabled=true;pbtn.textContent='Placing order…';$('note').textContent='Sending your order…';
   const auto=await sendTicket(lastOrder);
   pbtn.textContent=$('ship').hidden?'Place order':'Confirm & place order';pbtn.disabled=false;
   if(auto){
    cart={};render();$('ship').hidden=true;
    try{localStorage.setItem('sol16last',JSON.stringify({no:lastOrder.no,phone:lastOrder.phone}))}catch(e){}
-   $('note').innerHTML=`\u2713 Order placed! Your order number is <b>${orderNo}</b>.${extra}`;
+   $('note').innerHTML=`\u2713 Order request sent! Your order number is <b>${orderNo}</b>.${extra}`;
    showThanks();
-   try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote">\u2713 Your order has reached us. We will contact you shortly.</p>'+(extra?'<p class="inote" style="font-size:.95rem">'+extra.replace(/^<br>/,'')+'</p>':''))}catch(e){}
+   try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote">\u2713 Your request has reached us. Your order is placed once we approve it.</p>'+(extra?'<p class="inote" style="font-size:.95rem">'+extra.replace(/^<br>/,'')+'</p>':''))}catch(e){}
    return;
   }
-  window.open(url,'_blank','noopener');$('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Tap here to send it on WhatsApp</a> if it did not open.${extra}<br><button type="button" class="btn btn-line" data-dl="1" style="margin-top:.6rem;padding:.6rem 1.1rem">Download bill (PDF)</button>`;showThanks();try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote"><a href="'+url+'" target="_blank" rel="noopener"><b>Tap here to send your order on WhatsApp</b></a></p>'+(extra?'<p class="inote" style="font-size:.95rem">'+extra.replace(/^<br>/,'')+'</p>':''))}catch(e){}return}
+  window.open(url,'_blank','noopener');$('note').innerHTML=`Order ready. <a href="${url}" target="_blank" rel="noopener">Tap here to send it on WhatsApp</a> if it did not open.${extra}`;showThanks();try{$('thanks').querySelector('.tbox').insertAdjacentHTML('beforeend','<p class="inote"><a href="'+url+'" target="_blank" rel="noopener"><b>Tap here to send your order on WhatsApp</b></a></p>'+(extra?'<p class="inote" style="font-size:.95rem">'+extra.replace(/^<br>/,'')+'</p>':''))}catch(e){}return}
  const btn=$('checkout');btn.disabled=true;btn.textContent='Placing order…';$('note').textContent='Sending your order…';
  const phone=f.phone.value.trim();
  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:ORDER_KEY,subject:'New order '+orderNo+' - Sol.16 Candles',from_name:'Sol.16 Candles website',name:f.name.value.trim(),phone:phone,email:f.email.value.trim()||undefined,message:'Order '+orderNo+'\n'+msg})})
