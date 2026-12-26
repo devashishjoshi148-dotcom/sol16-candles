@@ -147,6 +147,7 @@ section.block{padding:clamp(3.5rem,8vw,6.5rem) 0}
 .stk.in{color:#2a7a4b}.stk.low{color:#b5651d}.stk.out{color:#a3372a}
 .add:disabled{opacity:.45;cursor:not-allowed}
 .tl{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;text-align:center;font-size:.8rem;color:var(--muted)}
+.tl li.on{color:var(--brown);font-weight:600}.tl li.on::before{background:#1f8f4e}
 .tl li::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--gold);margin:0 auto .5rem}
 .trkres{grid-column:1/-1;background:var(--sand);border-radius:14px;padding:1rem 1.1rem}
 .trkres[hidden]{display:none}
@@ -606,6 +607,8 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 <script src="qr.js"></script>
 <script>
 const CUR='₹', WA_NUMBER='917016316947';
+// Order tracking: paste the 'Publish to web > CSV' link of your Google Sheet here (columns: order no, status, note).
+const TRACK_SHEET_URL='';
 const UPI_ID='';          // add your UPI ID here, e.g. name@okhdfcbank
 const ONLINE_PAY_URL='';  // add your Razorpay / payment page link here
 const ORDER_KEY='';       // add your free Web3Forms access key here: orders then arrive on your email, not WhatsApp
@@ -859,8 +862,25 @@ function printBill(){
 try{const lo=JSON.parse(localStorage.getItem('sol16last')||'null');if(lo){$('trkNo').value=lo.no;$('trkPhone').value=lo.phone}}catch(e){}
 $('trackForm').onsubmit=e=>{
  e.preventDefault();const no=$('trkNo').value.trim().toUpperCase(),ph=$('trkPhone').value.trim();
- if(!no||!ph){$('trkErr').textContent='Please enter your order number and phone number.';return}
+ if(!no||(!TRACK_SHEET_URL&&!ph)){$('trkErr').textContent=TRACK_SHEET_URL?'Please enter your order number.':'Please enter your order number and phone number.';return}
  $('trkErr').textContent='';
+ if(TRACK_SHEET_URL){
+  const mm=`Hi Sol.16 Candles! Please update me on my order.\nOrder number: ${no}`;
+  const STG=['placed','confirmed','packed','out for delivery','delivered'],AL={approved:1,pending:0,dispatched:3,shipped:3,completed:4,complete:4};
+  const stageOf=t=>{t=String(t||'').toLowerCase().trim();let i=STG.indexOf(t);if(i<0&&AL[t]!=null)i=AL[t];if(i<0)i=STG.findIndex(x=>t.includes(x));return i};
+  const csv=tx=>{const rows=[];let r=[],c='',q=false;for(let k=0;k<tx.length;k++){const ch=tx[k];if(q){if(ch=='"'){if(tx[k+1]=='"'){c+='"';k++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&tx[k+1]=='\n')k++;r.push(c);c='';rows.push(r);r=[]}else c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows};
+  $('trkRes').hidden=false;$('trkMsg').textContent='Checking your order\u2026';
+  fetch(TRACK_SHEET_URL+(TRACK_SHEET_URL.includes('?')?'&':'?')+'t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(tx=>{
+   const row=csv(tx).find(x=>String(x[0]||'').trim().toUpperCase()===no);
+   const lis=document.querySelectorAll('#track .tl li');lis.forEach(l=>l.classList.remove('on'));
+   if(!row){$('trkMsg').innerHTML=`We could not find <b>${esc(no)}</b> yet. If you ordered just now, we may still be approving it. Please check again in a little while, or <a href="${wa(mm)}" target="_blank" rel="noopener">message us on WhatsApp</a>.`;return}
+   const st=String(row[1]||'').trim(),i=stageOf(st);lis.forEach((l,k)=>{if(k<=i)l.classList.add('on')});
+   const note=String(row[2]||'').trim();
+   const nh=/^https?:\/\//i.test(note)?`<br><a href="${esc(note)}" target="_blank" rel="noopener">Track your parcel</a>`:(note?'<br>'+esc(note):'');
+   $('trkMsg').innerHTML=`Order <b>${esc(no)}</b>: <b>${esc(i>=0?['Order placed','Confirmed','Packed','Out for delivery','Delivered'][i]:(st||'In progress'))}</b>${nh}`;
+  }).catch(()=>{window.open(wa(mm),'_blank','noopener');$('trkMsg').innerHTML=`Could not check right now. We opened WhatsApp so you can ask us directly.`});
+  return;
+ }
  const m=`Hi Sol.16 Candles! Please update me on my order.\nOrder number: ${no}\nPhone: ${ph}`;
  const done=()=>{$('trkRes').hidden=false;$('trkMsg').innerHTML=`Request received for order <b>${esc(no)}</b>. We will update you on ${esc(ph)}.`};
  if(!ORDER_KEY){window.open(wa(m),'_blank','noopener');done();return}

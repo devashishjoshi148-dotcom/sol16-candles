@@ -1,0 +1,4 @@
+Order number,Status,Note (optional)
+SOL16-123456,Packed,Will be shipped tomorrow
+SOL16-654321,Out for delivery,https://example.com/courier-tracking-link
+SOL16-111111,Delivered,
