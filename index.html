@@ -485,7 +485,7 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
    <div class="rv"><span class="eyebrow">Good to know</span><h2>Frequently asked questions</h2><p>Can't find your answer? Message us on WhatsApp and we'll help.</p></div>
    <div class="rv">
     <details><summary>How do I place an order?</summary><p>Add candles to your cart, fill in your delivery details and tap “Place order”. Your order reaches us right away and we call you to confirm.</p></details>
-    <details><summary>How do I pay?</summary><p>Choose UPI, cash on delivery or card / online while placing your order. We call you to confirm.</p></details>
+    <details><summary>How do I pay?</summary><p>Choose cash on delivery or card / online while placing your order. We call you to confirm.</p></details>
     <details><summary>Do you deliver to my city?</summary><p>Send us your city with your order. We'll confirm delivery options and charges by phone before you pay.</p></details>
     <details><summary>What wax do you use?</summary><p>Our candles are made with natural soy wax and hand poured in small batches.</p></details>
     <details><summary>Can I choose colours or make a custom candle?</summary><p>Yes, ask us! Use the custom order form above or message us with your idea, colours and quantity.</p></details>
@@ -591,11 +591,9 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
   <label class="fld" id="cityOtherW" hidden>Your city<input name="city" autocomplete="address-level2"></label>
   <details><summary>🎁 Add a gift message (optional)</summary><label class="fld" style="margin-top:.5rem">Gift message<textarea name="gift"></textarea></label></details>
   <fieldset class="pay"><legend>Payment</legend>
-   <label><input type="radio" name="pay" value="upi" checked> UPI</label>
-   <label><input type="radio" name="pay" value="cod"> Cash on delivery</label>
+   <label><input type="radio" name="pay" value="cod" checked> Cash on delivery</label>
    <label><input type="radio" name="pay" value="online"> Card / online</label>
    <p class="payhint" id="payHint"></p>
-   <div id="upiPanel" class="upip" hidden></div>
   </fieldset>
   <p class="err" id="shipErr"></p>
  </form>
@@ -608,7 +606,7 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 <script src="qr.js"></script>
 <script>
 const CUR='₹', WA_NUMBER='917016316947';
-const UPI_ID='7016316947@ptyes';          // add your UPI ID here, e.g. name@okhdfcbank
+const UPI_ID='';          // add your UPI ID here, e.g. name@okhdfcbank
 const ONLINE_PAY_URL='';  // add your Razorpay / payment page link here
 const ORDER_KEY='';       // add your free Web3Forms access key here: orders then arrive on your email, not WhatsApp
 const PRODUCTS=[
