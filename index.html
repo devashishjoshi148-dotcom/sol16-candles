@@ -319,7 +319,11 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 .upip .uid{font-size:.9rem;margin:.4rem 0}.upip .uid button{margin-left:.4rem;padding:.2rem .7rem;border:1px solid var(--gold);border-radius:999px;background:#fff;color:var(--brown);cursor:pointer;font:inherit;font-size:.8rem}
 .upip .paid{display:flex;gap:.5rem;align-items:flex-start;text-align:left;margin-top:.7rem;padding:.6rem;border-radius:10px;background:var(--cream);font-size:.92rem}
 .upip .paid input{margin-top:.2rem;flex:none}.upip .paid.bad{outline:2px solid #c0392b;background:#fdecea}
-.upip .qrh{font-size:.8rem;color:var(--muted)}
+.upip .qrh{font-size:.8rem;color:var(--muted);margin:.3rem 0}
+.upip .cprow{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin:.4rem 0}.upip .cprow button{padding:.6rem .3rem;border-radius:999px;border:1px solid var(--brown);background:var(--brown);color:#fff;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer}.upip .cprow button+button{background:#fff;color:var(--brown)}
+.upip .steps li{margin:.15rem 0;padding:0}.upip .steps{text-align:left;margin:.5rem 0;padding-left:1.3rem;font-size:.9rem;line-height:1.5}
+.upip .apps a:first-child{background:#fff;color:var(--brown);border-color:var(--gold)}
+.upip .wash{display:block;margin-top:.6rem;font-size:.85rem;color:#1f8f4e;font-weight:600}
 .err{color:#a3372a;font-size:.82rem;min-height:1em;margin:0}
 .mailline{margin:.9rem 0 0;font-size:.95rem}.mailline a{color:var(--brown);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .inote{font-size:.82rem;color:#1f6b3f;margin:.8rem 0 0;text-align:center}
@@ -790,13 +794,20 @@ function upiPanel(){
  if(!pendNo)pendNo='SOL16-'+Date.now().toString().slice(-6);
  if(upiAmt===total&&el.firstChild)return;
  upiAmt=total;
+ const waMsg=encodeURIComponent('Order '+pendNo+': I paid '+fmt(total)+' by UPI. Screenshot attached.');
  el.innerHTML=`<h4>Pay with UPI</h4><div class="amt">${fmt(total)}</div>
+ <div class="uid">UPI ID: <b>${UPI_ID}</b></div>
+ <div class="cprow"><button type="button" id="upiCopy">Copy UPI ID</button><button type="button" id="amtCopy">Copy amount ${fmt(total)}</button></div>
+ <ol class="steps"><li>Open GPay / PhonePe / Paytm</li><li>Choose <b>Pay to UPI ID</b>, paste the ID</li><li>Enter <b>${fmt(total)}</b> and pay</li></ol>
+ <div class="qrh">Or scan this QR with any UPI app. On one phone? Take a screenshot and pick it from the gallery inside your UPI app.</div>${upiQrSvg(total,pendNo)}
+ <div class="qrh" style="margin-top:.6rem">Or try opening your app directly:</div>
  <div class="apps"><a href="${upiLink(total,pendNo,'tez://upi/pay')}">Google Pay</a><a href="${upiLink(total,pendNo,'phonepe://pay')}">PhonePe</a><a href="${upiLink(total,pendNo,'paytmmp://pay')}">Paytm</a><a href="${upiLink(total,pendNo)}">Other UPI app</a></div>
- <div class="qrh">On a computer? Scan this QR with any UPI app</div>${upiQrSvg(total,pendNo)}
- <div class="uid">UPI ID: <b>${UPI_ID}</b><button type="button" id="upiCopy">Copy</button></div>
+ <div class="qrh">If the app says <i>payment failed</i> or <i>limit exceeded</i>, use Copy UPI ID or the QR above. This is the most reliable way.</div>
+ <a class="wash" href="https://wa.me/917016316947?text=${waMsg}" target="_blank" rel="noopener">After paying, send the payment screenshot on WhatsApp</a>
  <label class="paid" id="paidW"><input type="checkbox" name="paid"> <span>I have paid ${fmt(total)} by UPI. Place my order and send me the invoice.</span></label>`;
  const pc=$('ship').elements.paid;if(pc)pc.onchange=()=>{const w=$('paidW');if(w)w.classList.remove('bad')};
- const cb=$('upiCopy');if(cb)cb.onclick=()=>{try{navigator.clipboard.writeText(UPI_ID);cb.textContent='Copied'}catch(e){cb.textContent=UPI_ID}};
+ const cp=(id,txt,lab)=>{const x=$(id);if(x)x.onclick=()=>{const done=()=>{x.textContent='Copied \u2713'};try{navigator.clipboard.writeText(txt).then(done,()=>{x.textContent=txt})}catch(e){x.textContent=txt}}};
+ cp('upiCopy',UPI_ID);cp('amtCopy',String(total));
 }
 function sendTicket(o){
  // Returns a promise: true if the shop owner's email was sent automatically, false otherwise (then we fall back to WhatsApp).
