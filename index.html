@@ -350,6 +350,18 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
+/* ===== LIGHT MOTION (remove this block to switch off) ===== */
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+.hero>.rv:first-child>*{animation:up .8s both}
+.hero>.rv:first-child>*:nth-child(2){animation-delay:.12s}.hero>.rv:first-child>*:nth-child(3){animation-delay:.24s}.hero>.rv:first-child>*:nth-child(4){animation-delay:.36s}
+.grid .card{animation:up .6s both}
+.grid .card:nth-child(2){animation-delay:.08s}.grid .card:nth-child(3){animation-delay:.16s}.grid .card:nth-child(4){animation-delay:.24s}.grid .card:nth-child(n+5){animation-delay:.3s}
+.btn,.add,.chip,.cartbtn{transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.btn:hover,.add:hover,.chip:hover,.cartbtn:hover{transform:translateY(-2px)}
+.btn:active,.add:active,.cartbtn:active{transform:scale(.96)}
+.n.pop{animation:pop .45s}
+@media (prefers-reduced-motion:reduce){.hero>.rv:first-child>*,.grid .card,.n.pop{animation:none!important}}
 </style>
 </head>
 <body>
@@ -996,6 +1008,7 @@ function observe(){
  els.forEach(x=>io.observe(x));
 }
 (function(){const r0=render;render=function(){r0.apply(this,arguments);try{upiPanel()}catch(e){}}})();
+(function(){const c=document.getElementById('count');if(!c||!window.MutationObserver)return;let last=c.textContent;new MutationObserver(()=>{if(c.textContent!==last&&+c.textContent>+last){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}last=c.textContent}).observe(c,{childList:true,characterData:true,subtree:true})})();
 filters();grid();render();observe();
 
 
