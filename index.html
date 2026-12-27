@@ -398,7 +398,7 @@ dialog.qv[open]{animation:zoomin .35s}
 @media (prefers-reduced-motion:reduce){.ember,.flameico,.divider .fl,.grid .card .pic img,.line{animation:none!important}.divider path.ln{stroke-dashoffset:0;transition:none}.divider .fl{opacity:1}.btn-dark::after{display:none}}
 /* ===== MOVING STRIP ===== */
 @keyframes mq{to{transform:translateX(-50%)}}
-.strip{background:#3b2416;color:#f1e3cf;overflow:hidden;font-size:.76rem;letter-spacing:.07em;white-space:nowrap;border-bottom:1px solid rgba(232,199,119,.25)}
+.strip{margin:0;background:#3b2416;color:#f1e3cf;overflow:hidden;font-size:.76rem;letter-spacing:.07em;white-space:nowrap;border-bottom:1px solid rgba(232,199,119,.25)}
 .strip .track{display:flex;width:max-content;animation:mq 34s linear infinite}
 .strip:hover .track{animation-play-state:paused}
 .strip .seg{display:flex;align-items:center;gap:2rem;padding:.42rem 1rem}
@@ -419,7 +419,6 @@ dialog.qv[open]{animation:zoomin .35s}
   <div class="hr"><a class="newlink" href="#shop" data-f="New arrivals">New arrivals</a><button class="cartbtn" id="open" aria-label="Open cart">Cart <span class="n" id="count">0</span></button></div>
  </div>
 </header>
-<div class="strip" id="strip" aria-label="Sol.16 Candles contact details"><div class="track"></div></div>
 
 <main id="top">
  <section class="wrap hero">
@@ -444,6 +443,7 @@ dialog.qv[open]{animation:zoomin .35s}
  </div>
 
 
+<div class="strip" id="strip" aria-label="Sol.16 Candles contact details"><div class="track"></div></div>
  <section class="block" id="shop">
   <div class="wrap">
    <div class="head rv">
