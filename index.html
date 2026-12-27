@@ -352,7 +352,7 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
 /* ===== LIGHT MOTION (remove this block to switch off) ===== */
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
 .hero>.rv:first-child>*{animation:up .8s both}
 .hero>.rv:first-child>*:nth-child(2){animation-delay:.12s}.hero>.rv:first-child>*:nth-child(3){animation-delay:.24s}.hero>.rv:first-child>*:nth-child(4){animation-delay:.36s}
 .grid .card{animation:up .6s both}
@@ -360,7 +360,22 @@ details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
 .btn,.add,.chip,.cartbtn{transition:transform .2s,box-shadow .2s,background .2s,color .2s}
 .btn:hover,.add:hover,.chip:hover,.cartbtn:hover{transform:translateY(-2px)}
 .btn:active,.add:active,.cartbtn:active{transform:scale(.96)}
-.n.pop{animation:pop .45s}
+.n.pop{animation:bump .45s}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes dropin{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes zoomin{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(59,36,22,.35)}50%{box-shadow:0 0 0 7px rgba(59,36,22,0)}}
+@keyframes dotp{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+body{animation:fadein .7s}
+.announce{animation:dropin .6s .1s both}
+header{transition:box-shadow .3s}header.sc{box-shadow:0 10px 26px -18px rgba(59,36,22,.55)}
+.new{animation:glow 2.6s infinite}
+dialog.qv[open]{animation:zoomin .35s}
+.tl li::before{animation:dotp 2.6s infinite}.tl li:nth-child(2)::before{animation-delay:.3s}.tl li:nth-child(3)::before{animation-delay:.6s}.tl li:nth-child(4)::before{animation-delay:.9s}.tl li:nth-child(5)::before{animation-delay:1.2s}
+.steps .rv:nth-child(2),.grid .rv:nth-child(2){transition-delay:.12s}.steps .rv:nth-child(3){transition-delay:.24s}
+.card:hover .pic img{transform:scale(1.08)}
+.add.done{background:#1f8f4e!important;color:#fff}
+@media (prefers-reduced-motion:reduce){body,.announce,.new,dialog.qv[open],.tl li::before{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.hero>.rv:first-child>*,.grid .card,.n.pop{animation:none!important}}
 </style>
 </head>
@@ -1009,6 +1024,8 @@ function observe(){
 }
 (function(){const r0=render;render=function(){r0.apply(this,arguments);try{upiPanel()}catch(e){}}})();
 (function(){const c=document.getElementById('count');if(!c||!window.MutationObserver)return;let last=c.textContent;new MutationObserver(()=>{if(c.textContent!==last&&+c.textContent>+last){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}last=c.textContent}).observe(c,{childList:true,characterData:true,subtree:true})})();
+document.addEventListener('click',e=>{const b=e.target.closest('.add[data-add]');if(b&&!b.disabled&&!b.classList.contains('done')){const t=b.textContent;b.classList.add('done');b.textContent='Added \u2713';setTimeout(()=>{b.classList.remove('done');b.textContent=t},1100)}});
+window.addEventListener('scroll',()=>{const h=document.querySelector('header');if(h)h.classList.toggle('sc',window.scrollY>8)},{passive:true});
 filters();grid();render();observe();
 
 
