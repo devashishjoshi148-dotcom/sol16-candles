@@ -1,0 +1,20 @@
+/* Styles used only when the site runs as the installed app (html.app) */
+#appnav,#offline{display:none}
+#offline.on{display:block;position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:45;background:#3b2416;color:#f7f1ea;border-radius:12px;padding:.8rem 1rem;font-size:.92rem;line-height:1.4;text-align:center}
+.app body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px));overscroll-behavior-y:contain}
+.app .fab,.app .announce,.app .strip,.app .cartbtn{display:none}
+.app header{padding-top:env(safe-area-inset-top,0px)}
+.app .nav{height:60px}
+.app #appnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fffdfa;border-top:1px solid #e3d4c5;padding-bottom:env(safe-area-inset-bottom,0px)}
+#appnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;min-height:64px;padding:0;border:0;background:none;color:#7d604c;font:500 .8rem/1 'Jost',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#appnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#appnav [aria-current]{color:#5e3a22;font-weight:600}
+#appnav [aria-current] svg{fill:#efe4d8}
+#appnav b{position:absolute;top:7px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#5e3a22;color:#fffdfa;font:600 .72rem/18px 'Jost',system-ui,sans-serif;text-align:center}
+#appnav b[hidden]{display:none}
+/* Shorter logo banner so the headline and Shop button show on the first screen */
+.app .hero{padding-top:1.2rem;gap:1.4rem}
+.app .heroart .main{aspect-ratio:13/11;box-shadow:none}
+.app .heroart .main img{object-position:50% 52%}
+.app .hero h1{font-size:2.5rem;margin:.8rem 0 .8rem}
+.app .hero p{margin-bottom:1.2rem}

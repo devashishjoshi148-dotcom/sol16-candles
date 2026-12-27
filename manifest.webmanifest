@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "Sol.16 Candles",
+  "short_name": "Sol.16",
+  "description": "Natural soy candles, hand poured in small batches in Vadodara. Shop, order and track your order.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0e6dd",
+  "theme_color": "#5e3a22",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Shop candles", "url": "/?source=app#shop", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Track my order", "url": "/?source=app#track", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
