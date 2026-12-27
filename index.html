@@ -407,10 +407,37 @@ dialog.qv[open]{animation:zoomin .35s}
 .strip svg{width:24px;height:24px;flex:none;color:#e8c777}
 .strip .sp{color:#e8c777;opacity:.7}
 @media (prefers-reduced-motion:reduce){.strip{overflow-x:auto}.strip .track{animation:none}}
+/* ===== OPENING INTRO (remove this block, the #intro div and its JS to switch off) ===== */
+@keyframes inOut{0%,84%{opacity:1;visibility:visible;transform:scale(1);filter:none}100%{opacity:0;visibility:hidden;transform:scale(1.12);filter:blur(8px)}}
+@keyframes inGlow{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}35%{opacity:0}60%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes inFlame{0%{opacity:0;transform:scale(0) translateY(10px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes inFlick{0%,100%{transform:scale(1,1) rotate(-1deg)}50%{transform:scale(.94,1.07) rotate(1.4deg)}}
+@keyframes inRise{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.9}100%{opacity:0;transform:translateY(-190px) translateX(var(--dx)) scale(1)}}
+@keyframes inLet{0%{opacity:0;transform:translateY(26px);filter:blur(10px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes inFade{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes inLine{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+#intro{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 38%,#3a2214 0%,#1d0f08 55%,#0d0603 100%);color:#f1e3cf;overflow:hidden;cursor:pointer;animation:inOut 4.6s cubic-bezier(.7,0,.3,1) forwards}
+#intro .glow{position:absolute;left:50%;top:38%;width:min(120vw,820px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,196,110,.42) 0%,rgba(232,160,70,.16) 32%,transparent 66%);animation:inGlow 2.4s ease-out .5s backwards}
+#intro svg.candle{position:relative;width:min(34vw,150px);height:auto;margin-bottom:1.4rem;overflow:visible}
+#intro .fl{transform-box:fill-box;transform-origin:50% 100%;animation:inFlame 1.2s cubic-bezier(.2,.9,.3,1.2) .6s backwards,inFlick 1.7s ease-in-out 1.8s infinite}
+#intro .sp{position:absolute;left:50%;top:38%;width:5px;height:5px;margin-left:var(--x);border-radius:50%;background:#ffd58a;box-shadow:0 0 8px 2px rgba(255,200,110,.8);opacity:0;animation:inRise 2.6s ease-out var(--d) infinite}
+#intro .name{position:relative;display:flex;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(2.6rem,11vw,5rem);letter-spacing:.14em;line-height:1;padding-left:.14em;background:linear-gradient(100deg,#c79a55 10%,#fbe7b4 45%,#c79a55 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#intro .name span{display:inline-block;animation:inLet .9s cubic-bezier(.2,.8,.2,1) calc(1.3s + var(--i)*.09s) backwards}
+#intro .rule{width:min(60vw,240px);height:1px;margin:1rem 0 .9rem;background:linear-gradient(90deg,transparent,#e8c777,transparent);transform-origin:center;animation:inLine 1s ease-out 2.2s backwards}
+#intro .sub{font-size:clamp(.7rem,2.6vw,.85rem);letter-spacing:.42em;text-transform:uppercase;color:#d9bf94;padding-left:.42em;animation:inFade 1s ease-out 2.4s backwards}
+#intro .itg{margin-top:.6rem;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(1rem,3.6vw,1.25rem);color:#b99a6d;animation:inFade 1s ease-out 2.7s backwards}
+#intro .skip{position:absolute;bottom:1.4rem;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(241,227,207,.45);animation:inFade 1s ease-out 1.5s backwards}
+@media (prefers-reduced-motion:reduce){#intro{animation:inOut 1.2s linear forwards;animation-delay:.6s}#intro *{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.hero>.rv:first-child>*,.grid .card,.n.pop{animation:none!important}}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="glow"></div><i class="sp" style="--x:-28px;--d:1.9s"></i><i class="sp" style="--x:18px;--d:2.3s"></i><i class="sp" style="--x:-8px;--d:2.8s"></i><i class="sp" style="--x:34px;--d:3.1s"></i><i class="sp" style="--x:-40px;--d:3.4s"></i><i class="sp" style="--x:6px;--d:3.7s"></i>
+<svg class="candle" viewBox="0 0 60 130"><defs><linearGradient id="inw" x1="0" x2="1"><stop offset="0" stop-color="#e9d6b4"/><stop offset=".5" stop-color="#fbf0d9"/><stop offset="1" stop-color="#d4bb90"/></linearGradient><radialGradient id="inf" cx="50%" cy="75%" r="70%"><stop offset="0" stop-color="#fff6c9"/><stop offset=".45" stop-color="#ffc462"/><stop offset="1" stop-color="#e8782a"/></radialGradient></defs>
+<rect x="10" y="62" width="40" height="66" rx="5" fill="url(#inw)"/><ellipse cx="30" cy="62" rx="20" ry="4" fill="#f6e8cb"/><rect x="29" y="44" width="2" height="18" rx="1" fill="#3b2416"/>
+<g class="fl"><path d="M30 6c3 9 12 15 12 27a12 12 0 0 1-24 0c0-6 3-9 5-13 1 4 3 6 5 6 0-8-3-12 2-20z" fill="url(#inf)"/><ellipse cx="30" cy="36" rx="4" ry="7" fill="#fffbe6" opacity=".85"/></g></svg>
+<div class="name"><span style="--i:0">S</span><span style="--i:1">O</span><span style="--i:2">L</span><span style="--i:3">.</span><span style="--i:4">1</span><span style="--i:5">6</span></div>
+<div class="rule"></div><div class="sub">Candles</div><div class="itg">Hand poured in Vadodara</div><div class="skip">Tap to enter</div></div>
 <div class="announce">Made in Vadodara, Gujarat · Hand poured in small batches · <a href="mailto:sol.16candle@gmail.com" class="ann-mail">sol.16candle@gmail.com</a></div>
 <header>
  <div class="wrap nav">
@@ -1074,6 +1101,15 @@ window.addEventListener('scroll',()=>{const h=document.querySelector('header');i
  const items=['<span class="it">'+FL+'Sol.16 Candles</span>','<a href="https://www.instagram.com/sol.16candles" target="_blank" rel="noopener">'+IG+'@sol.16candles</a>','<a href="https://wa.me/917016316947" target="_blank" rel="noopener">'+WA+'+91 70163 16947</a>','<a href="mailto:sol.16candle@gmail.com">'+ML+'sol.16candle@gmail.com</a>'];
  const seg='<div class="seg">'+items.concat(items).map(x=>x+SP).join('')+'</div>';
  t.innerHTML=seg+seg.replace('class="seg"','class="seg" aria-hidden="true"').replace(/<a /g,'<a tabindex="-1" ');
+})();
+(function(){const el=document.getElementById('intro');if(!el)return;
+ let seen=false;try{seen=sessionStorage.getItem('sol16intro')==='1'}catch(e){}
+ const kill=()=>{try{el.remove()}catch(e){}};
+ if(seen){kill();return}
+ try{sessionStorage.setItem('sol16intro','1')}catch(e){}
+ el.addEventListener('click',()=>{el.style.transition='opacity .45s';el.style.opacity='0';el.style.pointerEvents='none';setTimeout(kill,480)});
+ el.addEventListener('animationend',e=>{if(e.target===el)kill()});
+ setTimeout(kill,5200);
 })();
 filters();grid();render();observe();
 
