@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sol.16 Orders</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#3b2416">
+<link rel="manifest" href="/owner/owner.webmanifest">
+<link rel="icon" href="/icons/owner-192.png"><link rel="apple-touch-icon" href="/icons/owner-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f7f1ea;--card:#fffdfa;--ink:#3b2416;--mute:#73563f;--line:#e3d4c5;--brown:#5e3a22;--green:#1b7d44;--red:#a3372a;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Jost,system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #b88a5c;outline-offset:2px}
+main,.top>div{max-width:640px;margin:0 auto;padding:0 16px}
+.top{background:var(--ink);color:#f7e9d6;padding:calc(14px + env(safe-area-inset-top,0px)) 0 16px}
+.top>div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top h1{font-size:1.7rem}.top p{margin:2px 0 0;font-size:.92rem;color:#dcc4a4}
+.top button{background:none;border:1px solid #7d604c;border-radius:999px;min-height:44px;padding:0 16px}
+.b{min-height:48px;border-radius:12px;border:1.5px solid var(--brown);background:none;color:var(--brown);font-weight:600;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.b.go{background:var(--green);border-color:var(--green);color:#fff}.b.main{background:var(--brown);color:#fff}.b.no{border-color:var(--red);color:var(--red)}
+.b:disabled{opacity:.55}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 12px}
+.chips button{flex:none;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 16px}
+.chips [aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:#fff}
+.o{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;padding:14px 16px}
+.o .hd{display:flex;justify-content:space-between;gap:10px}.o .hd b{font-size:1.12rem;font-weight:600}
+.o small,.mute{color:var(--mute);font-size:.9rem}
+.o ul{list-style:none;margin:10px 0;padding:10px 0;border-block:1px solid var(--line)}
+.o li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}.o li span:last-child{flex:none}
+.st{font-weight:600}.st.pending{color:#94500f}.st.declined{color:var(--red)}.st.delivered{color:var(--green)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.warn{background:#fbe6d3;border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:.94rem}
+.o p{margin:6px 0;overflow-wrap:anywhere}
+label{display:block;font-size:.92rem;color:var(--mute);margin-top:12px}
+input,select{display:block;width:100%;min-height:48px;margin-top:4px;border:1px solid #cdb8a4;border-radius:10px;background:#fff;color:var(--ink);padding:0 12px;font-size:16px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--brown);font-weight:500}
+.p{display:grid;grid-template-columns:84px 1fr;gap:14px}.p img{width:84px;height:84px;object-fit:cover;border-radius:12px}
+.empty{text-align:center;padding:56px 20px;color:var(--mute)}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{min-height:62px;border:0;background:none;color:var(--mute);font-weight:500}
+nav [aria-current]{color:var(--brown);font-weight:600;box-shadow:inset 0 3px var(--brown)}
+nav b{background:#94500f;color:#fff;border-radius:99px;padding:1px 8px;font-size:.82rem;margin-left:4px}
+#login{max-width:400px;margin:0 auto;padding:12vh 20px}#login img{width:88px;border-radius:20px;margin-bottom:18px}#login h1{font-size:2.1rem}#login .b{width:100%;margin-top:14px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:608px;margin:0 auto;background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;z-index:9}
+.err{color:var(--red);min-height:1.5em;margin:10px 0 0}
+</style>
+</head>
+<body>
+<form id="login" hidden>
+ <img src="/icons/owner-192.png" alt=""><h1>Sol.16 Orders</h1><p class="mute">For the shop owner only.</p>
+ <input type="text" name="username" value="owner" autocomplete="username" hidden>
+ <label>Password<input type="password" id="pw" autocomplete="current-password" required></label>
+ <p class="err" id="lerr" role="alert"></p><button class="b main">Sign in</button>
+</form>
+<div id="app" hidden>
+ <div class="top"><div><div><h1>Sol.16 Orders</h1><p id="sum"></p></div><button id="out">Sign out</button></div></div>
+ <main id="view"></main>
+ <nav aria-label="Menu"><button data-tab="orders">Orders <b id="badge" hidden></b></button><button data-tab="candles">Candles</button></nav>
+</div>
+<div id="toast" role="status" hidden></div>
+<script src="/products.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+const NAMES = { pending: 'New', confirmed: 'Approved', packed: 'Packed', out: 'Out for delivery', delivered: 'Delivered', declined: 'Declined' };
+const NEXT = { confirmed: ['packed', 'Mark packed'], packed: ['out', 'Out for delivery'], out: ['delivered', 'Mark delivered'] };
+const PAY = { cod: 'Cash on delivery', online: 'Card / online', upi: 'UPI' };
+const GROUPS = { New: ['pending'], 'In progress': ['confirmed', 'packed', 'out'], Done: ['delivered'], Declined: ['declined'] };
+let orders = [], cat = {}, tab = 'orders', group = 'New', armed = '', armT, loaded = false;
+
+async function api(action, body) {
+  let r, j;
+  try { r = await fetch('/api/owner', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ action }, body)) }); j = await r.json() }
+  catch (e) { return { ok: false, error: 'net' } }
+  if (j.error === 'login') showLogin();
+  return j;
+}
+const WHY = { net: 'No internet. Please try again.', wrong: 'Wrong password.', wait: 'Too many tries. Please wait 15 minutes.', gone: 'This order was deleted.', bad: 'Please enter whole rupee prices.' };
+const why = j => j.error === 'setup' ? 'Setup is not finished in Vercel: ' + [!j.db && 'connect the database', !j.password && 'add OWNER_PASSWORD (8 or more characters)'].filter(Boolean).join(' and ') + ', then redeploy.' : WHY[j.error] || 'Something went wrong. Please try again.';
+let tT; function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(tT); tT = setTimeout(() => $('toast').hidden = true, 4000) }
+function showLogin() { loaded = false; $('app').hidden = true; $('login').hidden = false }
+
+$('login').onsubmit = async e => {
+  e.preventDefault(); $('lerr').textContent = '';
+  const j = await api('login', { password: $('pw').value });
+  if (!j.ok) { $('lerr').textContent = why(j); return }
+  $('pw').value = ''; load();
+};
+$('out').onclick = async () => { const j = await api('logout'); if (j.ok) { orders = []; showLogin() } else toast(why(j)) };
+
+async function load(quiet) {
+  const j = await api('load');
+  if (!j.ok) { if (j.error === 'login') return; if (!loaded) { showLogin(); $('lerr').textContent = why(j) } else if (!quiet) toast(why(j)); return }
+  const before = new Set(orders.map(o => o.id)), changed = JSON.stringify([orders, cat]) !== JSON.stringify([j.orders, j.catalog]);
+  if (loaded && j.orders.some(o => !before.has(o.id) && o.status === 'pending')) toast('New order received');
+  orders = j.orders; cat = j.catalog; const first = !loaded; loaded = true;
+  $('login').hidden = true; $('app').hidden = false;
+  // don't redraw while the owner is typing in a box
+  if (first || (changed && !/^(INPUT|SELECT)$/.test(document.activeElement.tagName) && tab === 'orders')) draw(); else head();
+}
+function head() {
+  const n = orders.filter(o => o.status === 'pending').length, now = new Date();
+  const m = orders.filter(o => !['pending', 'declined'].includes(o.status) && new Date(o.ts).getMonth() === now.getMonth() && new Date(o.ts).getFullYear() === now.getFullYear());
+  $('badge').hidden = !n; $('badge').textContent = n;
+  $('sum').textContent = `This month: ${m.length} approved, ${inr(m.reduce((t, o) => t + o.total, 0))}`;
+}
+function draw() {
+  head(); armed = '';
+  document.querySelectorAll('nav button').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  tab === 'orders' ? drawOrders() : drawCandles();
+}
+const waMsg = o => {
+  const f = o.name.split(' ')[0], t = { pending: 'we have received your order', confirmed: 'your order is approved and placed', packed: 'your order is packed', out: 'your order is out for delivery', delivered: 'your order is delivered. We hope you love it', declined: 'sorry, we could not take your order right now' }[o.status];
+  return `https://wa.me/91${o.phone}?text=` + encodeURIComponent(`Hi ${f}, ${t}.\nOrder: ${o.no}\nTotal: ${inr(o.total)}${o.note ? '\n' + o.note : ''}\nSol.16 Candles`);
+};
+function card(o) {
+  const next = NEXT[o.status], when = new Date(o.ts).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  return `<article class="o" data-id="${esc(o.id)}"><div class="hd"><div><b>${esc(o.name)}</b><br><small>${esc(o.no)}, ${when}</small></div><div style="text-align:right"><b>${inr(o.total)}</b><br><small class="st ${o.status}">${NAMES[o.status]}</small></div></div>
+  <ul>${o.items.map(i => `<li><span>${esc(i.name)}${i.qty > 1 ? `<br><small>${inr(i.price)} each</small>` : ''}</span><span>× ${i.qty}</span></li>`).join('')}</ul>
+  <p>${esc([o.addr, o.city, o.state].filter(Boolean).join(', '))} - ${esc(o.pin)}</p><p class="mute">${PAY[o.pay] || ''}, +91 ${esc(o.phone)}</p>
+  ${o.gift ? `<p><b>Gift message:</b> ${esc(o.gift)}</p>` : ''}${o.priceAlert ? '<p class="warn">Check the price: it is different from the shop price at the time of order.</p>' : ''}
+  <div class="row"><a class="b" href="tel:+91${esc(o.phone)}">Call</a><a class="b" href="${esc(waMsg(o))}" target="_blank" rel="noopener">WhatsApp</a></div>
+  ${o.status === 'pending' ? '<div class="row"><button class="b go" data-to="confirmed">Approve</button><button class="b no" data-to="declined" data-ask="Tap again to decline">Decline</button></div>' : next ? `<div class="row"><button class="b main" data-to="${next[0]}">${next[1]}</button></div>` : ''}
+  ${o.status === 'pending' ? '' : `<details><summary>Note, tracking link and changes</summary>
+   <label>Note or courier link (customer sees this when tracking)<input data-note maxlength="300" value="${esc(o.note)}"></label>
+   <label>Status<select data-set>${Object.keys(NAMES).filter(s => s !== 'pending').map(s => `<option value="${s}"${s === o.status ? ' selected' : ''}>${NAMES[s]}</option>`).join('')}</select></label>
+   <div class="row"><button class="b main" data-save>Save</button><button class="b no" data-del data-ask="Tap again to delete forever">Delete order</button></div></details>`}</article>`;
+}
+function drawOrders() {
+  const of = g => orders.filter(o => GROUPS[g].includes(o.status)), list = of(group);
+  $('view').innerHTML = `<div class="chips">${Object.keys(GROUPS).map(g => `<button data-g="${g}" aria-pressed="${g === group}">${g} (${of(g).length})</button>`).join('')}</div>` +
+    (list.map(card).join('') || `<p class="empty">${group === 'New' ? 'No new orders right now. They appear here by themselves.' : 'Nothing here yet.'}</p>`);
+}
+function drawCandles() {
+  $('view').innerHTML = '<p class="mute" style="padding:14px 0 4px;margin:0">Changes show on the website and in the app at once.</p>' + PRODUCTS.map(p => {
+    const c = cat[p.id] || { prices: [], stock: p.stock || '' }, sizes = p.opts ? p.opts.size : [{ n: 'Price', price: p.price }];
+    return `<form class="o" data-pid="${p.id}"><div class="p"><img src="/${p.imgs[0]}" alt=""><div><h2>${esc(p.name)}</h2>
+    <label>Stock<select name="stock">${[['', 'In stock'], ['low', 'Only a few left'], ['out', 'Sold out']].map(s => `<option value="${s[0]}"${s[0] === c.stock ? ' selected' : ''}>${s[1]}</option>`).join('')}</select></label></div></div>
+    ${sizes.map((s, i) => `<label>${esc(s.n)}: price in ₹<input name="price" type="number" inputmode="numeric" min="1" max="100000" step="1" required value="${c.prices[i] || s.price}"></label>`).join('')}
+    <div class="row"><button class="b main">Save</button></div></form>`;
+  }).join('');
+}
+async function change(btn, id, body, done) {
+  btn.disabled = true; const j = await api('status', Object.assign({ id }, body)); btn.disabled = false;
+  if (!j.ok) { toast(why(j)); return }
+  orders = orders.map(o => o.id === id ? j.order : o); document.activeElement.blur(); draw();
+  toast(done + (j.sent ? j.sent.mailed ? '. Customer emailed.' : '. No email sent, please tell them on WhatsApp.' : ''));
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b || !$('app').contains(b)) return; const d = b.dataset;
+  if (d.tab) { tab = d.tab; draw(); scrollTo(0, 0); return }
+  if (d.g) { group = d.g; draw(); return }
+  const box = b.closest('[data-id]'); if (!box) return; const id = box.dataset.id;
+  if (d.ask && armed !== b) { armed = b; const t = b.textContent; b.textContent = d.ask; clearTimeout(armT); armT = setTimeout(() => { b.textContent = t; armed = '' }, 4000); return }
+  if (d.to) { await change(b, id, { status: d.to }, NAMES[d.to]); return }
+  if ('save' in d) { await change(b, id, { status: box.querySelector('[data-set]').value, note: box.querySelector('[data-note]').value }, 'Saved'); return }
+  if ('del' in d) { const j = await api('delete', { id }); if (j.ok) { orders = orders.filter(o => o.id !== id); draw(); toast('Order deleted') } else toast(why(j)) }
+});
+document.addEventListener('submit', async e => {
+  const f = e.target; if (!f.dataset.pid) return; e.preventDefault();
+  const b = f.querySelector('button'); b.disabled = true;
+  const j = await api('catalog', { id: f.dataset.pid, stock: f.elements.stock.value, prices: [...f.querySelectorAll('[name=price]')].map(i => +i.value) });
+  b.disabled = false; if (j.ok) { cat = j.catalog; toast('Saved. The shop is updated.') } else toast(why(j));
+});
+setInterval(() => { if (loaded && !document.hidden) load(true) }, 30000);
+document.addEventListener('visibilitychange', () => { if (loaded && !document.hidden) load(true) });
+load();
+</script>
+</body>
+</html>

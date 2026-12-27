@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /owner/
 
 Sitemap: https://sol16-candles.vercel.app/sitemap.xml

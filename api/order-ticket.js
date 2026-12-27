@@ -13,6 +13,7 @@
 const nodemailer = require('nodemailer');
 const { buildPdf, readOrder, getLogo } = require('./send-invoice');
 const { pack } = require('./_approve');
+const store = require('./_store');
 const hits = new Map(); // best-effort per-IP limit (per server instance)
 const inr = n => 'Rs. ' + Number(n).toLocaleString('en-IN');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -70,7 +71,7 @@ function buildTicketPdf(o) {
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   const PASS = process.env.GMAIL_APP_PASSWORD;
-  if (!PASS) return res.status(503).json({ ok: false, error: 'not configured' });
+  if (!PASS && !store.ready()) return res.status(503).json({ ok: false, error: 'not configured' });
   const USER = process.env.GMAIL_USER || 'sol.16candle@gmail.com';
   const OWNER = process.env.ORDER_EMAIL_TO || USER;
 
@@ -82,6 +83,14 @@ module.exports = async (req, res) => {
   let o;
   try { o = readOrder(typeof req.body === 'string' ? JSON.parse(req.body) : req.body) }
   catch (e) { return res.status(400).json({ ok: false, error: e.message }) }
+
+  // Save the order for the owner app first. If the email then fails, the order is still not lost.
+  let saved = false;
+  if (store.ready()) {
+    try { Object.assign(o, await store.addOrder(o)); saved = true; }
+    catch (e) { console.error('order save failed', String(e.message).slice(0, 200)) }
+  }
+  if (!PASS) return saved ? res.status(200).json({ ok: true, awaitingApproval: true }) : res.status(502).json({ ok: false, error: 'save failed' });
 
   try {
     const pdf = buildPdf(o, await getLogo()), fname = o.no + '-invoice.pdf';
@@ -101,8 +110,8 @@ module.exports = async (req, res) => {
     const jobs = [tr.sendMail({
       from, to: OWNER, replyTo: cust || undefined,
       subject: `Approve order ${o.no} - ${short.join(', ').slice(0, 90)}`,
-      text: [`New order ${o.no}`, '', ...short, '', `${o.name}`, `+91 ${o.phone}`, addr, `Payment: ${o.pay === 'upi' ? 'UPI - customer says paid, please verify' : o.pay === 'cod' ? 'Cash on delivery' : 'Card / online'}`, '', 'APPROVE or DECLINE this order: ' + link, '', 'Order ticket PDF attached.'].join('\n'),
-      html: `<h3>New order ${esc(o.no)}</h3><p>${short.map(esc).join('<br>')}</p><p><b>${esc(o.name)}</b><br>+91 ${o.phone}<br>${esc(addr)}</p><p><a href="${link}" style="display:inline-block;background:#1f8f4e;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Approve or decline this order</a></p><p>Order ticket PDF attached.</p>`,
+      text: [`New order ${o.no}`, '', ...short, '', `${o.name}`, `+91 ${o.phone}`, addr, ...(o.gift ? ['Gift message: ' + o.gift] : []), ...(o.priceAlert ? ['CHECK PRICE: a price in this order is different from the shop price.'] : []), `Payment: ${o.pay === 'upi' ? 'UPI - customer says paid, please verify' : o.pay === 'cod' ? 'Cash on delivery' : 'Card / online'}`, '', 'APPROVE or DECLINE this order: ' + link, '', 'Order ticket PDF attached.'].join('\n'),
+      html: `<h3>New order ${esc(o.no)}</h3><p>${short.map(esc).join('<br>')}</p><p><b>${esc(o.name)}</b><br>+91 ${o.phone}<br>${esc(addr)}</p>${o.gift ? `<p>Gift message: ${esc(o.gift)}</p>` : ''}${o.priceAlert ? '<p><b>Check price:</b> a price in this order is different from the shop price.</p>' : ''}<p><a href="${link}" style="display:inline-block;background:#1f8f4e;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Approve or decline this order</a></p><p>Order ticket PDF attached.</p>`,
       attachments: ticket
     })];
     // Optional: also send the short ticket PDF to the owner's WhatsApp (WhatsApp Business Cloud API).
@@ -128,10 +137,11 @@ module.exports = async (req, res) => {
     })());
     const rs = await Promise.allSettled(jobs);
     rs.forEach(r => { if (r.status === 'rejected') console.error('order-ticket mail failed', String(r.reason && r.reason.message).slice(0, 200)) });
-    if (rs[0].status === 'rejected') return res.status(502).json({ ok: false, error: 'send failed' });
+    if (rs[0].status === 'rejected' && !saved) return res.status(502).json({ ok: false, error: 'send failed' });
     return res.status(200).json({ ok: true, awaitingApproval: true });
   } catch (e) {
     console.error('order-ticket failed', e.message);
+    if (saved) return res.status(200).json({ ok: true, awaitingApproval: true });
     return res.status(502).json({ ok: false, error: 'send failed' });
   }
 };

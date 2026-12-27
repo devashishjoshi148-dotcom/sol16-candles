@@ -694,6 +694,7 @@ dialog.qv[open]{animation:zoomin .35s}
 </aside>
 
 <script src="qr.js"></script>
+<script src="/products.js"></script>
 <script>
 const CUR='₹', WA_NUMBER='917016316947';
 // Order tracking: paste the 'Publish to web > CSV' link of your Google Sheet here (columns: order no, status, note).
@@ -701,13 +702,6 @@ const TRACK_SHEET_URL='';
 const UPI_ID='';          // add your UPI ID here, e.g. name@okhdfcbank
 const ONLINE_PAY_URL='';  // add your Razorpay / payment page link here
 const ORDER_KEY='';       // add your free Web3Forms access key here: orders then arrive on your email, not WhatsApp
-const PRODUCTS=[
- {id:'p17',isNew:true,name:'Chakras',fam:'Sculptural',price:199,tint:'#efe4d2',imgs:['img/p17.jpg'],desc:'Hand poured soy wax daisy flower candle, presented on a SOL.16 gift card. Weight 21 g. Available in all colours. Price is for 1 piece.',opts:{size:[{n:'21 g',price:199}],color:['Peach','Red','Orange','Yellow','Green','Blue','Indigo','Violet']}},
- {id:'p16',isNew:true,name:'Soleil Bloom',fam:'Jar candles',price:699,tint:'#efe4d2',imgs:['img/p16.jpg'],desc:'Soy candle in a clear glass jar, topped with a hand made sunflower and scented with warm Arabian oud. Weight 500 g, height 6 cm, diameter 9 cm. Colour: ivory. Price is for 1 piece.',opts:{size:[{n:'6 cm high, 9 cm wide',price:699}],color:['Ivory']}},
- {id:'p15',isNew:true,ar:'822/1174',name:'Winter Forest Christmas Tree',fam:'Sculptural',price:399,tint:'#2e2a22',imgs:['img/p15.jpg'],desc:'Layered Christmas tree candle, 9 cm. Available in forest green and sage green.',opts:{size:[{n:'9 cm',price:399}],color:['Forest Green','Sage Green']}},
- {id:'p14',isNew:true,name:'Aurora Swirl',fam:'Sculptural',price:249,tint:'#e9dccd',imgs:['img/p14.jpg'],desc:'Swirled soy candle, 9 cm. Available in sage green, blush marble and ivory white. Price is for 1 piece.',opts:{size:[{n:'9 cm',price:249}],color:['Sage Green','Blush Marble','Ivory White']}},
- {id:'p13',isNew:true,name:'Dawn Pillars',fam:'Sculptural',price:699,tint:'#eadfd3',imgs:['img/p13.jpg'],desc:'Tall ribbed pillar candle with a fluted base, in two sizes. Available in red, white and sandstone.',opts:{size:[{n:'Small 20.1 cm',price:699},{n:'Medium 25.1 cm',price:799}],color:['Red','White','Sandstone']}},
-];
 const $=id=>document.getElementById(id);
 const fmt=n=>CUR+n.toLocaleString('en-IN');
 const wa=t=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
@@ -906,7 +900,7 @@ function sendTicket(o){
  return new Promise(res=>{
   let done=false;const fin=v=>{if(!done){done=true;res(v)}};
   const t=setTimeout(()=>fin(false),12000);
-  try{fetch('/api/order-ticket',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:o.no,items:o.items,name:o.name,phone:o.phone,email:o.email,addr:o.addr,city:o.city,state:o.state,pin:o.pin,pay:o.pay})})
+  try{fetch('/api/order-ticket',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gift:o.gift,no:o.no,items:o.items,name:o.name,phone:o.phone,email:o.email,addr:o.addr,city:o.city,state:o.state,pin:o.pin,pay:o.pay})})
    .then(r=>r.ok?r.json():null).then(j=>{clearTimeout(t);fin(!!(j&&j.ok))}).catch(()=>{clearTimeout(t);fin(false)})}catch(e){clearTimeout(t);fin(false)}
  });
 }
@@ -951,8 +945,9 @@ function printBill(){
  try{window.print()}catch(e){}
 }
 try{const lo=JSON.parse(localStorage.getItem('sol16last')||'null');if(lo){$('trkNo').value=lo.no;$('trkPhone').value=lo.phone}}catch(e){}
-$('trackForm').onsubmit=e=>{
+$('trackForm').onsubmit=async e=>{
  e.preventDefault();const no=$('trkNo').value.trim().toUpperCase(),ph=$('trkPhone').value.trim();
+ if(no&&ph&&window.liveTrack&&await window.liveTrack(no,ph))return;
  if(!no||(!TRACK_SHEET_URL&&!ph)){$('trkErr').textContent=TRACK_SHEET_URL?'Please enter your order number.':'Please enter your order number and phone number.';return}
  $('trkErr').textContent='';
  if(TRACK_SHEET_URL){
@@ -1050,7 +1045,7 @@ $('checkout').onclick=async()=>{
  let msg=`New order request\nName: ${f.name.value.trim()}\n${lines.join('\n')}`;
  if(f.gift.value.trim())msg+=`\nGift message: ${f.gift.value.trim()}`;
  const pm=f.pay.value;
- lastOrder={no:orderNo,date:new Date(),items:list.map(id=>{const p=getP(id);return{name:p.name,qty:cart[id],price:p.price}}),total:total,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),addr:f.addr.value.trim(),city:f.city.value.trim(),state:f.state.value,pin:f.pin.value.trim(),pay:pm};pendNo='';upiAmt=0;
+ lastOrder={no:orderNo,date:new Date(),items:list.map(id=>{const p=getP(id);return{name:p.name,qty:cart[id],price:p.price}}),total:total,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),addr:f.addr.value.trim(),city:f.city.value.trim(),state:f.state.value,pin:f.pin.value.trim(),gift:f.gift.value.trim(),pay:pm};pendNo='';upiAmt=0;
  msg+=``;
  const url=wa(msg);
  let extra='';
@@ -1119,6 +1114,7 @@ filters();grid();render();observe();
 
 
 </script>
+<script src="/live.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

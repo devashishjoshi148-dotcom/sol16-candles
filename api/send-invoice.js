@@ -32,7 +32,7 @@ function readOrder(b) {
     no, phone, items, pay,
     total: items.reduce((t, i) => t + i.qty * i.price, 0),
     name: clean(b.name, 60) || 'Customer', email: clean(b.email, 80),
-    addr: clean(b.addr, 200), city: clean(b.city, 50), state: clean(b.state, 50), pin: clean(b.pin, 6),
+    addr: clean(b.addr, 200), city: clean(b.city, 50), state: clean(b.state, 50), pin: clean(b.pin, 6), gift: clean(b.gift, 300),
     date: new Date()
   };
 }

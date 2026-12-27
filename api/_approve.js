@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const secret = () => crypto.createHash('sha256').update('sol16-approve:' + (process.env.APPROVE_SECRET || process.env.GMAIL_APP_PASSWORD || '')).digest();
 const b64 = b => Buffer.from(b).toString('base64url');
 function pack(o) {
-  const d = b64(JSON.stringify({ no: o.no, phone: o.phone, items: o.items, pay: o.pay, name: o.name, email: o.email, addr: o.addr, city: o.city, state: o.state, pin: o.pin, ts: Date.now() }));
+  const d = b64(JSON.stringify({ id: o.id, gift: o.gift, no: o.no, phone: o.phone, items: o.items, pay: o.pay, name: o.name, email: o.email, addr: o.addr, city: o.city, state: o.state, pin: o.pin, ts: Date.now() }));
   return { d, s: crypto.createHmac('sha256', secret()).update(d).digest('base64url') };
 }
 function unpack(d, s) {
